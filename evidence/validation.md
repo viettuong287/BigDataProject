@@ -1,6 +1,6 @@
 # Kiểm chứng dữ liệu đã nạp vào Neon
 
-Thời điểm: 2026-11-30 17:06:33 · Script: `loader/validate.py`
+Thời điểm: 2026-12-01 08:18:04 · Script: `loader/validate.py`
 
 ## 1. Số dòng Parquet vs Postgres — 23/23 khớp
 
@@ -38,23 +38,23 @@ SQL nằm trong `sql/90_anchor_checks.sql`.
 
 | Kiểm tra | Kỳ vọng | Thực tế (Neon) | Kết quả | Thời gian truy vấn (ms) |
 |---|---:|---:|---|---:|
-| Gold SUM(revenue) – agg_sales_monthly | 13494400.74 | 13,494,400.74 | ĐẠT | 37.3 |
-| Gold SUM(price) – fact_order_items (is_valid_sale) | 13494400.74 | 13,494,400.74 | ĐẠT | 187.1 |
-| kpi_monthly có 20 tháng | 20 | 20 | ĐẠT | 40.5 |
-| kpi_monthly không chứa 2016 và 2018-09 | 0 | 0 | ĐẠT | 51.6 |
-| Tổng revenue kpi_monthly (nhỏ hơn gold vì cắt tháng rỗng) | info | 13,449,529.68 | INFO | 43.1 |
-| Tháng đỉnh doanh thu | 2017-11 | 2017-11 | ĐẠT | 41.0 |
-| MoM tháng đỉnh (%) | 52.06 | 52.06 | ĐẠT | 36.9 |
-| Review đơn trễ | 2.56 | 2.56 | ĐẠT | 37.0 |
-| Review đơn đúng hạn | 4.29 | 4.29 | ĐẠT | 68.9 |
-| Số khách mua lại (frequency ≥ 2) | 2887 | 2,887 | ĐẠT | 92.6 |
-| Tổng khách thật (customer_unique_id) | 94983 | 94,983 | ĐẠT | 150.4 |
-| Tỷ lệ khách mua lại (%) | 3.04 | 3.04 | ĐẠT | 43.2 |
-| Tỷ lệ frequency = 1 (%) | 96.96 | 96.96 | ĐẠT | 47.4 |
-| Seller watchlist | 153 | 153 | ĐẠT | 42.1 |
-| Số seller tạo ≤80% doanh thu | 539 | 539 | ĐẠT | 44.4 |
-| Nhất quán: SUM(revenue) v_orders = SUM(revenue) kpi_monthly | 0 | 0 | ĐẠT | 247.0 |
-| Nhất quán: COUNT đơn v_orders = SUM(orders) kpi_monthly | 0 | 0 | ĐẠT | 94.2 |
-| Nhất quán: SUM(revenue) v_sales_items = SUM(revenue) kpi_monthly | 0 | 0 | ĐẠT | 158.7 |
-| Nhất quán: tổng khách theo segment = tổng khách RFM | 94983 | 94,983 | ĐẠT | 167.0 |
-| Số dòng gợi ý quyết định | 7 | 7 | ĐẠT | 133.6 |
+| Gold SUM(revenue) – agg_sales_monthly | 13494400.74 | 13,494,400.74 | ĐẠT | 31.5 |
+| Gold SUM(price) – fact_order_items (is_valid_sale) | 13494400.74 | 13,494,400.74 | ĐẠT | 62.2 |
+| kpi_monthly có 20 tháng | 20 | 20 | ĐẠT | 32.5 |
+| kpi_monthly không chứa 2016 và 2018-09 | 0 | 0 | ĐẠT | 31.4 |
+| Tổng revenue kpi_monthly (nhỏ hơn gold vì cắt tháng rỗng) | info | 13,449,529.68 | INFO | 32.1 |
+| Tháng đỉnh doanh thu | 2017-11 | 2017-11 | ĐẠT | 34.4 |
+| MoM tháng đỉnh (%) | 52.06 | 52.06 | ĐẠT | 34.3 |
+| Review đơn trễ | 2.56 | 2.56 | ĐẠT | 32.7 |
+| Review đơn đúng hạn | 4.29 | 4.29 | ĐẠT | 31.8 |
+| Số khách mua lại (frequency ≥ 2) | 2887 | 2,887 | ĐẠT | 93.1 |
+| Tổng khách thật (customer_unique_id) | 94983 | 94,983 | ĐẠT | 143.4 |
+| Tỷ lệ khách mua lại (%) | 3.04 | 3.04 | ĐẠT | 39.8 |
+| Tỷ lệ frequency = 1 (%) | 96.96 | 96.96 | ĐẠT | 41.5 |
+| Seller watchlist | 153 | 153 | ĐẠT | 32.8 |
+| Số seller tạo ≤80% doanh thu | 539 | 539 | ĐẠT | 32.4 |
+| Nhất quán: SUM(revenue) v_orders = SUM(revenue) kpi_monthly | 0 | 0 | ĐẠT | 114.8 |
+| Nhất quán: COUNT đơn v_orders = SUM(orders) kpi_monthly | 0 | 0 | ĐẠT | 87.6 |
+| Nhất quán: SUM(revenue) v_sales_items = SUM(revenue) kpi_monthly | 0 | 0 | ĐẠT | 153.5 |
+| Nhất quán: tổng khách theo segment = tổng khách RFM | 94983 | 94,983 | ĐẠT | 101.6 |
+| Số dòng gợi ý quyết định | 7 | 7 | ĐẠT | 112.3 |

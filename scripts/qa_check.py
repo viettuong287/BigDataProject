@@ -348,7 +348,7 @@ def main() -> None:
         scenario("TC18", "Lọc Khoảng thời gian 2018 + Bang khách hàng SP (tab 1)",
                  "Permalink: time_range 2018-01-01:2018-09-01, customer_state=SP; mở tab 1 ở 1440 và 1280 px",
                  "Thẻ doanh thu giảm so với không lọc; bảng KPI chỉ còn tháng 2018; thẻ KPI không chồng chữ",
-                 {**time_range("2018-01-01 : 2018-09-01"), **select("customerst", "customer_state", ["SP"])}, 0, chk1)
+                 {**time_range("2018-01-01 : 2018-09-01"), **select("customerst", "customer_state_label", ["SP (São Paulo)"])}, 0, chk1)
 
         cats = ["bed_bath_table", "health_beauty", "watches_gifts"]
 
@@ -383,7 +383,7 @@ def main() -> None:
         scenario("TC21", "Lọc Phân khúc RFM (Champions/Loyal/At Risk) + bang RJ (tab 4)",
                  "Permalink: rfm_segment ∈ {Champions, Loyal, At Risk}, customer_state=RJ; mở tab 4 ở 1440 và 1280 px",
                  "Thẻ 'Khách hàng (RFM)' giảm; donut chỉ còn 3 phân khúc; thẻ KPI không chồng chữ",
-                 {**select("rfmsegment", "rfm_segment", segs), **select("customerst", "customer_state", ["RJ"])}, 3, chk4)
+                 {**select("rfmsegment", "rfm_segment", segs), **select("customerst", "customer_state_label", ["RJ (Rio de Janeiro)"])}, 3, chk4)
 
         def chk5(st, kpis):
             tot = next((k["value"] for k in kpis if k["title"] == "Số người bán"), "")
@@ -408,7 +408,7 @@ def main() -> None:
         def t_clear():
             data.reset()
             goto_dash(page, permalink(ctx, headers, {**time_range("2018-01-01 : 2018-09-01"),
-                                                    **select("customerst", "customer_state", ["SP"])}, 0))
+                                                    **select("customerst", "customer_state_label", ["SP (São Paulo)"])}, 0))
             wait_rendered(page)
             before = kpi_value(page, "Doanh thu")
             page.locator(".filter-clear-all-button").click()
@@ -433,7 +433,7 @@ def main() -> None:
             data.reset()
             ctl = page.locator('form:has-text("Bang khách hàng") .ant-select-selector').first
             ctl.click()
-            page.keyboard.type("SP")
+            page.keyboard.type("SP (")
             page.wait_for_timeout(1500)
             page.keyboard.press("Enter")
             page.keyboard.press("Escape")

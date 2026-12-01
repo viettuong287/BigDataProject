@@ -75,6 +75,18 @@ columns:
   description: null
   python_date_format: null
   extra: null
+- column_name: customer_state
+  verbose_name: "M\xE3 bang kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
 - column_name: pareto_class
   verbose_name: "Nh\xF3m Pareto danh m\u1EE5c"
   is_dttm: false
@@ -147,18 +159,6 @@ columns:
   description: null
   python_date_format: null
   extra: null
-- column_name: customer_state
-  verbose_name: "Bang kh\xE1ch h\xE0ng"
-  is_dttm: false
-  is_active: true
-  type: TEXT
-  advanced_data_type: null
-  groupby: true
-  filterable: true
-  expression: ''
-  description: null
-  python_date_format: null
-  extra: null
 - column_name: seller_id
   verbose_name: "M\xE3 ng\u01B0\u1EDDi b\xE1n"
   is_dttm: false
@@ -180,6 +180,18 @@ columns:
   groupby: true
   filterable: true
   expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_state_label
+  verbose_name: "Bang kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
   description: null
   python_date_format: null
   extra: null

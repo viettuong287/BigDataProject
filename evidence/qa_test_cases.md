@@ -1,6 +1,6 @@
 # Kết quả kiểm thử QA (tự động)
 
-Chạy lúc 01/12/2026 07:48 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
+Chạy lúc 01/12/2026 08:34 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
 
 **Tổng: 41 ca – PASS 41, FAIL 0, KNOWN 0.**
 

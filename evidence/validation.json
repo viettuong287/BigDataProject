@@ -147,7 +147,7 @@
       "sql": "SELECT SUM(revenue) FROM gold.agg_sales_monthly;",
       "got": "13494400.74",
       "status": "ĐẠT",
-      "ms": 37.3
+      "ms": 31.5
     },
     {
       "name": "Gold SUM(price) – fact_order_items (is_valid_sale)",
@@ -156,7 +156,7 @@
       "sql": "SELECT SUM(price) FROM gold.fact_order_items WHERE is_valid_sale;",
       "got": "13494400.74",
       "status": "ĐẠT",
-      "ms": 187.1
+      "ms": 62.2
     },
     {
       "name": "kpi_monthly có 20 tháng",
@@ -165,7 +165,7 @@
       "sql": "SELECT COUNT(*) FROM analytics.kpi_monthly;",
       "got": 20,
       "status": "ĐẠT",
-      "ms": 40.5
+      "ms": 32.5
     },
     {
       "name": "kpi_monthly không chứa 2016 và 2018-09",
@@ -174,7 +174,7 @@
       "sql": "SELECT COUNT(*) FROM analytics.kpi_monthly\nWHERE purchase_year = 2016 OR (purchase_year = 2018 AND purchase_month >= 9);",
       "got": 0,
       "status": "ĐẠT",
-      "ms": 51.6
+      "ms": 31.4
     },
     {
       "name": "Tổng revenue kpi_monthly (nhỏ hơn gold vì cắt tháng rỗng)",
@@ -183,7 +183,7 @@
       "sql": "SELECT SUM(revenue) FROM analytics.kpi_monthly;",
       "got": "13449529.68",
       "status": "INFO",
-      "ms": 43.1
+      "ms": 32.1
     },
     {
       "name": "Tháng đỉnh doanh thu",
@@ -192,7 +192,7 @@
       "sql": "SELECT month_label FROM presentation.v_kpi_monthly ORDER BY revenue DESC LIMIT 1;",
       "got": "2017-11",
       "status": "ĐẠT",
-      "ms": 41.0
+      "ms": 34.4
     },
     {
       "name": "MoM tháng đỉnh (%)",
@@ -201,7 +201,7 @@
       "sql": "SELECT revenue_mom_pct FROM presentation.v_kpi_monthly ORDER BY revenue DESC LIMIT 1;",
       "got": "52.06",
       "status": "ĐẠT",
-      "ms": 36.9
+      "ms": 34.3
     },
     {
       "name": "Review đơn trễ",
@@ -210,7 +210,7 @@
       "sql": "SELECT avg_review FROM analytics.insight_late_vs_review WHERE delivery = 'late';",
       "got": 2.56,
       "status": "ĐẠT",
-      "ms": 37.0
+      "ms": 32.7
     },
     {
       "name": "Review đơn đúng hạn",
@@ -219,7 +219,7 @@
       "sql": "SELECT avg_review FROM analytics.insight_late_vs_review WHERE delivery = 'on_time';",
       "got": 4.29,
       "status": "ĐẠT",
-      "ms": 68.9
+      "ms": 31.8
     },
     {
       "name": "Số khách mua lại (frequency ≥ 2)",
@@ -228,7 +228,7 @@
       "sql": "SELECT COUNT(*) FROM analytics.rfm_scores WHERE frequency >= 2;",
       "got": 2887,
       "status": "ĐẠT",
-      "ms": 92.6
+      "ms": 93.1
     },
     {
       "name": "Tổng khách thật (customer_unique_id)",
@@ -237,7 +237,7 @@
       "sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM analytics.rfm_scores;",
       "got": 94983,
       "status": "ĐẠT",
-      "ms": 150.4
+      "ms": 143.4
     },
     {
       "name": "Tỷ lệ khách mua lại (%)",
@@ -246,7 +246,7 @@
       "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE frequency >= 2) / COUNT(*), 2) FROM analytics.rfm_scores;",
       "got": "3.04",
       "status": "ĐẠT",
-      "ms": 43.2
+      "ms": 39.8
     },
     {
       "name": "Tỷ lệ frequency = 1 (%)",
@@ -255,7 +255,7 @@
       "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE frequency = 1) / COUNT(*), 2) FROM analytics.rfm_scores;",
       "got": "96.96",
       "status": "ĐẠT",
-      "ms": 47.4
+      "ms": 41.5
     },
     {
       "name": "Seller watchlist",
@@ -264,7 +264,7 @@
       "sql": "SELECT COUNT(*) FROM analytics.seller_watchlist;",
       "got": 153,
       "status": "ĐẠT",
-      "ms": 42.1
+      "ms": 32.8
     },
     {
       "name": "Số seller tạo ≤80% doanh thu",
@@ -273,7 +273,7 @@
       "sql": "SELECT COUNT(*) FROM analytics.seller_pareto WHERE cumulative_share_pct <= 80;",
       "got": 539,
       "status": "ĐẠT",
-      "ms": 44.4
+      "ms": 32.4
     },
     {
       "name": "Nhất quán: SUM(revenue) v_orders = SUM(revenue) kpi_monthly",
@@ -282,7 +282,7 @@
       "sql": "SELECT (SELECT SUM(revenue) FROM presentation.v_orders) - (SELECT SUM(revenue) FROM analytics.kpi_monthly);",
       "got": "0.00",
       "status": "ĐẠT",
-      "ms": 247.0
+      "ms": 114.8
     },
     {
       "name": "Nhất quán: COUNT đơn v_orders = SUM(orders) kpi_monthly",
@@ -291,7 +291,7 @@
       "sql": "SELECT (SELECT COUNT(*) FROM presentation.v_orders) - (SELECT SUM(orders) FROM analytics.kpi_monthly);",
       "got": "0",
       "status": "ĐẠT",
-      "ms": 94.2
+      "ms": 87.6
     },
     {
       "name": "Nhất quán: SUM(revenue) v_sales_items = SUM(revenue) kpi_monthly",
@@ -300,7 +300,7 @@
       "sql": "SELECT (SELECT SUM(revenue) FROM presentation.v_sales_items) - (SELECT SUM(revenue) FROM analytics.kpi_monthly);",
       "got": "0.00",
       "status": "ĐẠT",
-      "ms": 158.7
+      "ms": 153.5
     },
     {
       "name": "Nhất quán: tổng khách theo segment = tổng khách RFM",
@@ -309,7 +309,7 @@
       "sql": "SELECT SUM(customers) FROM presentation.v_rfm_segments;",
       "got": "94983",
       "status": "ĐẠT",
-      "ms": 167.0
+      "ms": 101.6
     },
     {
       "name": "Số dòng gợi ý quyết định",
@@ -318,7 +318,7 @@
       "sql": "SELECT COUNT(*) FROM presentation.v_decision_hints;",
       "got": 7,
       "status": "ĐẠT",
-      "ms": 133.6
+      "ms": 112.3
     }
   ]
 }

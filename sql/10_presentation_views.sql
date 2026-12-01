@@ -57,6 +57,7 @@ SELECT o.order_id,
        date_trunc('month', o.purchase_date)::date               AS month_date,
        to_char(date_trunc('month', o.purchase_date), 'YYYY-MM') AS month_label,
        o.customer_state,
+       COALESCE(o.customer_state || ' (' || s.state_name || ')', o.customer_state) AS customer_state_label,
        s.state_name,
        s.iso_code,
        s.region,
@@ -101,6 +102,7 @@ SELECT o.order_id,
        date_trunc('month', o.purchase_date)::date               AS month_date,
        to_char(date_trunc('month', o.purchase_date), 'YYYY-MM') AS month_label,
        o.customer_state,
+       COALESCE(o.customer_state || ' (' || s.state_name || ')', o.customer_state) AS customer_state_label,
        s.state_name,
        s.region,
        o.customer_city,
@@ -192,6 +194,7 @@ SELECT i.order_id,
        p.category_label,
        p.pareto_class,
        i.customer_state,
+       COALESCE(i.customer_state || ' (' || s.state_name || ')', i.customer_state) AS customer_state_label,
        s.state_name,
        s.region,
        i.customer_city,
@@ -216,7 +219,9 @@ WHERE i.is_valid_sale
 -- Chủ đề 3. Địa lý & logistics
 -- =====================================================================
 CREATE VIEW presentation.v_state_logistics AS
-SELECT l.customer_state, d.state_name, d.region, d.iso_code,
+SELECT l.customer_state,
+       l.customer_state || ' (' || d.state_name || ')' AS customer_state_label,
+       d.state_name, d.region, d.iso_code,
        l.orders, l.customers, l.revenue, l.gmv, l.avg_order_value, l.avg_freight,
        l.freight_pct_of_revenue, l.avg_delivery_days, l.late_delivery_pct, l.avg_review_score,
        l.revenue_share_pct, l.revenue_rank
@@ -232,7 +237,9 @@ FROM analytics.insight_distance;
 -- Chủ đề 4. Khách hàng, RFM, giữ chân
 -- =====================================================================
 CREATE VIEW presentation.v_rfm_customers AS
-SELECT c.customer_unique_id, c.customer_state, d.state_name, d.region, d.iso_code,
+SELECT c.customer_unique_id, c.customer_state,
+       COALESCE(c.customer_state || ' (' || d.state_name || ')', c.customer_state) AS customer_state_label,
+       d.state_name, d.region, d.iso_code,
        c.first_purchase_date, c.last_purchase_date,
        c.recency_days, c.frequency, c.monetary, c.avg_order_value,
        c.r_score, c.f_score, c.m_score, c.rfm_segment,
@@ -292,7 +299,9 @@ FROM presentation.v_category_pareto p
 LEFT JOIN analytics.repeat_categories rc USING (category);
 
 CREATE VIEW presentation.v_repeat_states AS
-SELECT r.customer_state, d.state_name, d.region, r.repeat_customers, r.avg_frequency, r.avg_monetary, r.avg_aov
+SELECT r.customer_state,
+       COALESCE(r.customer_state || ' (' || d.state_name || ')', r.customer_state) AS customer_state_label,
+       d.state_name, d.region, r.repeat_customers, r.avg_frequency, r.avg_monetary, r.avg_aov
 FROM analytics.repeat_states r
 LEFT JOIN presentation.dim_state d USING (customer_state);
 

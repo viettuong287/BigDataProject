@@ -92,7 +92,8 @@ VERBOSE = {
     "freight_to_revenue_pct": "Phí vận chuyển/doanh thu (%)",
     "pct_of_category_year": "% doanh thu năm của danh mục",
     # Địa lý & logistics
-    "customer_state": "Bang khách hàng",
+    "customer_state": "Mã bang khách hàng",
+    "customer_state_label": "Bang khách hàng",
     "state_name": "Tên bang",
     "region": "Vùng",
     "iso_code": "Mã ISO bang",
@@ -213,7 +214,7 @@ TEXT_COLS = {
     "month_label", "month_date", "purchase_date", "order_purchase_timestamp",
     "first_purchase_date", "last_purchase_date", "first_sale_date", "last_sale_date", "loaded_at",
     "category", "category_label", "pareto_class",
-    "customer_state", "state_name", "region", "iso_code", "customer_city",
+    "customer_state", "customer_state_label", "state_name", "region", "iso_code", "customer_city",
     "seller_state", "seller_state_name", "seller_region", "seller_city",
     "order_status", "is_valid_sale", "is_late", "review_has_comment", "is_black_friday_month",
     "main_payment_type", "installment_band", "installment_label",
@@ -679,7 +680,7 @@ Gõ bất kỳ **`order_id`**, **`customer_unique_id`**, **`seller_id`**, **`pro
 # Native filter: giữ nguyên thứ tự & ID (NATIVE_FILTER-01monthdate .. 07sellerstat) để tương thích permalink; thêm 08monthlabel.
 FILTERS = [
     ("Khoảng thời gian", "filter_time", None, "month_date", "Dữ liệu Olist: 2017-01-01 → 2018-08-31"),
-    ("Bang khách hàng", "filter_select", "v_state_logistics", "customer_state", "Mã bang 2 ký tự (SP, RJ, ...) – tự thu hẹp khi chọn Vùng"),
+    ("Bang khách hàng", "filter_select", "v_state_logistics", "customer_state_label", "Mã & tên bang (SP (São Paulo), ...) – tự thu hẹp khi chọn Vùng"),
     ("Vùng", "filter_select", "v_state_logistics", "region", "5 vùng địa lý Brazil"),
     ("Danh mục", "filter_select", "v_category_pareto", "category", "Danh mục sản phẩm (74 danh mục)"),
     ("Phân khúc RFM", "filter_select", "v_rfm_segments", "rfm_segment", "Nhãn CRM theo luật RFM"),

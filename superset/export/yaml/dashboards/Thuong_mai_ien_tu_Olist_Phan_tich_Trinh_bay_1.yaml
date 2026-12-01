@@ -1648,8 +1648,8 @@ metadata:
     name: "Bang kh\xE1ch h\xE0ng"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "M\xE3 bang 2 k\xFD t\u1EF1 (SP, RJ, ...) \u2013 t\u1EF1 thu h\u1EB9\
-      p khi ch\u1ECDn V\xF9ng"
+    description: "M\xE3 & t\xEAn bang (SP (S\xE3o Paulo), ...) \u2013 t\u1EF1 thu\
+      \ h\u1EB9p khi ch\u1ECDn V\xF9ng"
     cascadeParentIds:
     - NATIVE_FILTER-03region
     defaultDataMask:
@@ -1719,7 +1719,7 @@ metadata:
     - TAB-t8
     targets:
     - column:
-        name: customer_state
+        name: customer_state_label
       datasetUuid: 1f671144-69dc-4c01-a388-d5be955f3986
     controlValues:
       enableEmptyFilter: false
