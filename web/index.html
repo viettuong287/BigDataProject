@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olist Insight · Từ Parquet đến quyết định kinh doanh</title>
-  <meta name="description" content="Tầng trình bày dữ liệu thương mại điện tử Olist: Neon serverless Postgres, semantic layer SQL và dashboard Apache Superset.">
+  <meta name="description" content="Tầng trình bày dữ liệu thương mại điện tử Olist: Neon serverless Postgres, semantic layer SQL, tra cứu 505k+ dòng và dashboard Apache Superset.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +25,15 @@
     <nav class="nav-links" aria-label="Điều hướng chính">
       <a href="#tinh-nang">Tính năng</a>
       <a href="#insight">Insight</a>
+      <a href="#tra-cuu">Tra cứu</a>
       <a href="#pipeline">Pipeline</a>
       <a href="#bang-gia">Bảng giá</a>
       <a href="#doi-ngu">Đội ngũ</a>
     </nav>
-    <a class="btn btn-sm btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Mở dashboard</a>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-ghost nav-lookup-btn" href="#tra-cuu">Tra cứu</a>
+      <a class="btn btn-sm btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Mở dashboard</a>
+    </div>
   </header>
 
   <main id="top">
@@ -44,6 +48,7 @@
         </p>
         <div class="cta">
           <a class="btn btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Xem dashboard 7 tab</a>
+          <a class="btn btn-ghost" href="#tra-cuu">Tra cứu dữ liệu</a>
           <a class="btn btn-ghost" href="#pipeline">Cách hệ thống chạy</a>
         </div>
         <ul class="hero-facts" id="hero-facts">
@@ -81,6 +86,7 @@
           <span><i class="sw sw-rev"></i>Doanh thu (R$)</span>
           <span><i class="sw sw-ord"></i>Số đơn</span>
           <span><i class="sw sw-bf"></i>Tháng Black Friday</span>
+          <span class="legend-hint">· Di chuột hoặc bấm cột tháng để xem chi tiết</span>
         </div>
 
         <div class="kpis">
@@ -159,26 +165,114 @@
       <header class="section-head">
         <span class="eyebrow">Insight từ dữ liệu thật</span>
         <h2>Những gì dashboard nói với ban điều hành</h2>
-        <p>Số liệu bên dưới được xuất trực tiếp từ Neon lúc <span id="gen-at">–</span>.</p>
+        <p>Số liệu bên dưới được xuất trực tiếp từ Neon lúc <span id="gen-at">–</span>. <b>Bấm vào bất kỳ mục nào</b> để tra cứu chi tiết ngay bên dưới.</p>
       </header>
       <div class="grid insights">
         <article class="card glass">
           <h3>Top danh mục theo doanh thu</h3>
-          <ul class="bars" id="ins-cat"></ul>
+          <ul class="bars interactive-list" id="ins-cat"></ul>
         </article>
         <article class="card glass">
           <h3>Bang dẫn đầu &amp; tỷ lệ giao trễ</h3>
-          <ul class="bars" id="ins-state"></ul>
+          <ul class="bars interactive-list" id="ins-state"></ul>
         </article>
         <article class="card glass">
           <h3>Phân khúc khách hàng RFM</h3>
           <div class="stack" id="ins-rfm"></div>
-          <ul class="stack-legend" id="ins-rfm-l"></ul>
+          <ul class="stack-legend interactive-list" id="ins-rfm-l"></ul>
         </article>
         <article class="card glass">
-          <h3>Cảnh báo ưu tiên cao</h3>
-          <ol class="hints" id="ins-hints"></ol>
+          <h3>Cảnh báo &amp; gợi ý quyết định (7 luật)</h3>
+          <ol class="hints interactive-list" id="ins-hints"></ol>
         </article>
+      </div>
+    </section>
+
+    <!-- UNIVERSAL SEARCH & LOOKUP -->
+    <section class="section" id="tra-cuu">
+      <header class="section-head">
+        <span class="eyebrow">Tra cứu trực tuyến</span>
+        <h2>Tra cứu &amp; Tìm kiếm Dữ liệu Toàn sàn — <span id="lookup-total-rows">505.592</span> dòng</h2>
+        <p>Tìm tức thì theo mã đơn, mã khách RFM, seller, sản phẩm, thành phố, bang Brazil, danh mục tiếng Việt/Anh, tháng hoặc trạng thái SLA.</p>
+      </header>
+
+      <div class="lookup-shell glass">
+        <form class="lookup-bar" id="lookup-form" role="search" autocomplete="off">
+          <div class="lookup-input-wrap">
+            <svg class="lookup-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="lookup-q"
+              placeholder="Nhập mã đơn, khách, seller, SP, thành phố, danh mục (VD: sao paulo, sức khoẻ, ĐỎ, 2017-11, boleto)…"
+              aria-label="Từ khoá tra cứu dữ liệu Olist"
+            >
+          </div>
+          <div class="lookup-bar-btns">
+            <button type="submit" class="btn btn-sm btn-primary" id="lookup-btn">Tìm kiếm</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="lookup-clear">Xoá</button>
+          </div>
+        </form>
+
+        <div class="lookup-chips" aria-label="Gợi ý tra cứu nhanh">
+          <span class="chips-label">Gợi ý nhanh:</span>
+          <button type="button" class="chip" data-q="SP" data-type="all">SP · São Paulo</button>
+          <button type="button" class="chip" data-q="AC" data-type="all">AC · Acre</button>
+          <button type="button" class="chip" data-q="health_beauty" data-type="all">health_beauty</button>
+          <button type="button" class="chip" data-q="art" data-type="all">art · Nghệ thuật</button>
+          <button type="button" class="chip" data-q="Champions" data-type="customers">Champions</button>
+          <button type="button" class="chip" data-q="At Risk" data-type="customers">At Risk</button>
+          <button type="button" class="chip chip-warn" data-q="ĐỎ" data-type="sellers">SLA ĐỎ (75)</button>
+          <button type="button" class="chip" data-q="giao trễ" data-type="all">Giao trễ</button>
+          <button type="button" class="chip" data-q="2017-11" data-type="all">2017-11 · Black Friday</button>
+          <button type="button" class="chip" data-q="boleto" data-type="orders">boleto</button>
+        </div>
+
+        <div class="lookup-tabs" id="lookup-tabs" role="tablist" aria-label="Nhóm dữ liệu tra cứu">
+          <button type="button" role="tab" class="ltab active" data-type="all" aria-selected="true">Tất cả <span class="cnt" data-cnt="all">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="orders" aria-selected="false">Đơn hàng <span class="cnt" data-cnt="orders">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="customers" aria-selected="false">Khách hàng RFM <span class="cnt" data-cnt="customers">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="sellers" aria-selected="false">Người bán <span class="cnt" data-cnt="sellers">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="items" aria-selected="false">Sản phẩm <span class="cnt" data-cnt="items">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="categories" aria-selected="false">Danh mục (74) <span class="cnt" data-cnt="categories">74</span></button>
+          <button type="button" role="tab" class="ltab" data-type="states" aria-selected="false">Bang (27) <span class="cnt" data-cnt="states">27</span></button>
+          <button type="button" role="tab" class="ltab" data-type="months" aria-selected="false">KPI Tháng <span class="cnt" data-cnt="months">–</span></button>
+          <button type="button" role="tab" class="ltab" data-type="hints" aria-selected="false">Luật cảnh báo <span class="cnt" data-cnt="hints">7</span></button>
+        </div>
+
+        <div class="lookup-meta">
+          <span class="lookup-status" id="lookup-status">Đang kết nối kho dữ liệu…</span>
+          <span class="lookup-engine" id="lookup-engine">Parquet Engine</span>
+        </div>
+
+        <div class="lookup-table-wrap">
+          <table class="lookup-table" aria-label="Kết quả tra cứu dữ liệu">
+            <thead>
+              <tr>
+                <th>Nhóm</th>
+                <th>Thực thể &amp; Định danh</th>
+                <th>Phân loại / SLA</th>
+                <th class="num">Doanh thu / Giá trị</th>
+                <th>Chỉ số vận hành</th>
+                <th class="act">Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="lookup-tbody">
+              <tr><td colspan="6" class="lookup-empty">Đang tải dữ liệu mặc định…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lookup-pager">
+          <span class="pager-info" id="lookup-range">Hiển thị 0 kết quả</span>
+          <div class="pager-btns">
+            <button type="button" class="btn btn-sm btn-ghost" id="lookup-prev" disabled>← Trước</button>
+            <span class="pager-page" id="lookup-page">1 / 1</span>
+            <button type="button" class="btn btn-sm btn-ghost" id="lookup-next" disabled>Sau →</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -249,6 +343,25 @@
       </div>
     </section>
   </main>
+
+  <!-- DETAIL MODAL / DRAWER -->
+  <div class="modal-backdrop" id="lookup-modal" hidden aria-hidden="true">
+    <div class="modal-dialog glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <div class="modal-head-left">
+          <button type="button" class="btn btn-sm btn-ghost" id="modal-back" hidden>← Quay lại</button>
+          <span class="etype-pill" id="modal-type">Chi tiết</span>
+          <h3 id="modal-title">Đang tải…</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Đóng hộp thoại">✕</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot">
+        <span class="modal-foot-note">Bấm vào mã đơn, khách, seller, danh mục hoặc bang bất kỳ để đào sâu (drill-down)</span>
+        <a class="btn btn-sm btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Mở dashboard Superset ↗</a>
+      </footer>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer" id="doi-ngu">

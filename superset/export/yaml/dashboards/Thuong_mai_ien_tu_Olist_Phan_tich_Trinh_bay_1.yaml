@@ -26,26 +26,29 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \ .ant-tabs-content-holder, #GRID_ID, #GRID_ID .ant-tabs-content-holder {\n  background:\
   \ transparent !important;\n}\n\n/* ---- Thanh ti\xEAu \u0111\u1EC1 dashboard (sticky):\
   \ k\xEDnh t\u1ED1i ---- */\n#app > div > div:has(.dashboard-header-container) {\n\
-  \  background: rgba(7, 11, 26, 0.72) !important;\n  backdrop-filter: blur(16px)\
+  \  background: rgba(7, 11, 26, 0.78) !important;\n  backdrop-filter: blur(16px)\
   \ saturate(140%);\n  -webkit-backdrop-filter: blur(16px) saturate(140%);\n  border-bottom:\
-  \ 1px solid var(--oi-line);\n}\n.dashboard-header-container, .header-with-actions\
-  \ { background: transparent !important; border: 0 !important; }\n.header-with-actions\
-  \ .title-panel, .header-with-actions .dynamic-title, .header-with-actions .editable-title\
-  \ input {\n  color: #fff !important;\n  font-family: var(--oi-font) !important;\n\
-  \  font-weight: 800 !important;\n  letter-spacing: -0.01em;\n}\n.header-with-actions\
-  \ .title-panel { font-size: 22px; }\n.header-with-actions .title-panel .ant-tag\
-  \ {\n  background: rgba(52, 211, 153, 0.12) !important; border: 1px solid rgba(52,\
-  \ 211, 153, 0.35) !important;\n  color: #a7f3d0 !important; border-radius: 999px;\
-  \ font-weight: 600;\n}\n.header-with-actions .title-panel .fave-unfave-icon .anticon,\n\
-  .header-with-actions .title-panel .fave-unfave-icon svg { color: var(--oi-muted)\
-  \ !important; }\n/* thanh metadata (ng\u01B0\u1EDDi s\u1EEDa, th\u1EDDi gian) */\n\
-  .header-with-actions .title-panel > div > div:last-child {\n  background: rgba(255,\
-  \ 255, 255, 0.06) !important; border: 1px solid var(--oi-line); border-radius: 999px;\n\
-  \  color: var(--oi-muted) !important;\n}\n.header-with-actions .title-panel > div\
-  \ > div:last-child * { color: var(--oi-muted) !important; }\n.header-with-actions\
-  \ .right-button-panel .ant-btn {\n  background: rgba(255, 255, 255, 0.1) !important;\
-  \ border: 1px solid var(--oi-line) !important;\n  color: var(--oi-text) !important;\
-  \ border-radius: 999px !important; font-weight: 600;\n}\n.header-with-actions .right-button-panel\
+  \ 1px solid var(--oi-line);\n  padding-bottom: 6px;\n}\n.dashboard-content,\n.dashboard-component-tabs\
+  \ > .ant-tabs > .ant-tabs-content-holder,\n.dashboard-component-tabs-content > .ant-tabs\
+  \ > .ant-tabs-content-holder,\n#GRID_ID .ant-tabs-content-holder {\n  padding-top:\
+  \ 12px !important;\n}\n.dashboard-header-container, .header-with-actions { background:\
+  \ transparent !important; border: 0 !important; }\n.header-with-actions .title-panel,\
+  \ .header-with-actions .dynamic-title, .header-with-actions .editable-title input\
+  \ {\n  color: #fff !important;\n  font-family: var(--oi-font) !important;\n  font-weight:\
+  \ 800 !important;\n  letter-spacing: -0.01em;\n}\n.header-with-actions .title-panel\
+  \ { font-size: 22px; }\n.header-with-actions .title-panel .ant-tag {\n  background:\
+  \ rgba(52, 211, 153, 0.12) !important; border: 1px solid rgba(52, 211, 153, 0.35)\
+  \ !important;\n  color: #a7f3d0 !important; border-radius: 999px; font-weight: 600;\n\
+  }\n.header-with-actions .title-panel .fave-unfave-icon .anticon,\n.header-with-actions\
+  \ .title-panel .fave-unfave-icon svg { color: var(--oi-muted) !important; }\n/*\
+  \ thanh metadata (ng\u01B0\u1EDDi s\u1EEDa, th\u1EDDi gian) */\n.header-with-actions\
+  \ .title-panel > div > div:last-child {\n  background: rgba(255, 255, 255, 0.06)\
+  \ !important; border: 1px solid var(--oi-line); border-radius: 999px;\n  color:\
+  \ var(--oi-muted) !important;\n}\n.header-with-actions .title-panel > div > div:last-child\
+  \ * { color: var(--oi-muted) !important; }\n.header-with-actions .right-button-panel\
+  \ .ant-btn {\n  background: rgba(255, 255, 255, 0.1) !important; border: 1px solid\
+  \ var(--oi-line) !important;\n  color: var(--oi-text) !important; border-radius:\
+  \ 999px !important; font-weight: 600;\n}\n.header-with-actions .right-button-panel\
   \ .ant-btn:hover { background: rgba(255, 255, 255, 0.18) !important; }\n.header-with-actions\
   \ .right-button-panel .ant-btn .anticon, .header-with-actions .right-button-panel\
   \ .ant-btn svg {\n  color: var(--oi-text) !important;\n}\n\n/* ---- Tab: d\u1EA3\
@@ -97,10 +100,14 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \ 211, 153, 0.16), transparent 70%),\n    radial-gradient(260px 160px at 100% 100%,\
   \ rgba(99, 102, 241, 0.2), transparent 70%),\n    rgba(255, 255, 255, 0.06) !important;\n\
   \  border: 1px solid var(--oi-line) !important;\n  box-shadow: var(--oi-shadow),\
-  \ inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;\n}\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"\
-  big_number\"]) .header-title,\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"\
+  \ inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;\n}\n@media (max-width: 1360px)\
+  \ {\n  .dashboard-component-chart-holder:has([data-test-viz-type^=\"big_number\"\
+  ]) {\n    padding-left: 10px !important;\n    padding-right: 10px !important;\n\
+  \  }\n}\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"big_number\"\
+  ]) .header-title,\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"\
   big_number\"]) .header-title a {\n  color: var(--oi-muted) !important;\n  font-weight:\
-  \ 600 !important;\n  font-size: 13px !important;\n  line-height: 1.35 !important;\n\
+  \ 600 !important;\n  font-size: clamp(10.5px, 0.9vw, 13px) !important;\n  line-height:\
+  \ 1.35 !important;\n  word-break: normal !important;\n  overflow-wrap: normal !important;\n\
   }\n/* Ti\xEAu \u0111\u1EC1 th\u1EBB KPI 1 d\xF2ng: chi\u1EC1u cao ti\xEAu \u0111\
   \u1EC1 c\u1ED1 \u0111\u1ECBnh n\xEAn Superset t\xEDnh \u0111\xFAng chi\u1EC1u cao\
   \ ph\u1EA7n s\u1ED1, kh\xF4ng ch\u1ED3ng ch\u1EEF\n   (khi c\xF3 b\u1ED9 l\u1ECD\
@@ -119,27 +126,32 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \  right: -4px;\n  margin: 0 !important;\n}\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"\
   big_number\"]) .header-title .editable-title,\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"\
   big_number\"]) .header-title a { white-space: nowrap !important; }\n.superset-legacy-chart-big-number\
-  \ .subheader-line {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow:\
-  \ ellipsis;\n}\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"big_number\"\
-  ]) .header-controls .dot { background-color: var(--oi-muted) !important; }\n.superset-legacy-chart-big-number\
+  \ .subheader-line {\n  white-space: nowrap !important;\n  word-break: normal !important;\n\
+  \  overflow-wrap: normal !important;\n  overflow: hidden;\n  text-overflow: ellipsis;\n\
+  }\n.dashboard-component-chart-holder:has([data-test-viz-type^=\"big_number\"]) .header-controls\
+  \ .dot { background-color: var(--oi-muted) !important; }\n.superset-legacy-chart-big-number\
   \ .header-line {\n  color: #fff !important;\n  font-family: var(--oi-font) !important;\n\
   \  font-weight: 800 !important;\n  letter-spacing: -0.02em;\n  font-variant-numeric:\
-  \ tabular-nums;\n}\n.superset-legacy-chart-big-number .subheader-line,\n.superset-legacy-chart-big-number\
-  \ .kicker { color: #a7f3d0 !important; font-family: var(--oi-font) !important; }\n\
-  \n/* ---- Kh\u1ED1i markdown: k\xEDnh t\u1ED1i, ti\xEAu \u0111\u1EC1 gradient, code\
-  \ nh\u01B0 landing ---- */\n.dashboard-markdown .dashboard-component-chart-holder\
-  \ {\n  background:\n    radial-gradient(360px 220px at 0% 0%, rgba(99, 102, 241,\
-  \ 0.22), transparent 70%),\n    rgba(255, 255, 255, 0.06) !important;\n  border:\
-  \ 1px solid var(--oi-line) !important;\n  box-shadow: var(--oi-shadow), inset 0\
-  \ 1px 0 rgba(255, 255, 255, 0.08) !important;\n  color: var(--oi-text) !important;\n\
-  \  padding: 20px 22px !important;\n  font-family: var(--oi-font);\n  line-height:\
-  \ 1.6;\n}\n.dashboard-markdown .dashboard-component-chart-holder h3 {\n  margin-top:\
-  \ 0;\n  font-weight: 800;\n  background: linear-gradient(90deg, var(--oi-green),\
-  \ var(--oi-indigo) 60%, #f472b6);\n  -webkit-background-clip: text;\n  background-clip:\
-  \ text;\n  color: transparent !important;\n}\n.dashboard-markdown .dashboard-component-chart-holder\
-  \ p,\n.dashboard-markdown .dashboard-component-chart-holder li { color: #c7cfe6\
-  \ !important; }\n.dashboard-markdown .dashboard-component-chart-holder strong {\
-  \ color: #fff !important; }\n.dashboard-markdown .dashboard-component-chart-holder\
+  \ tabular-nums;\n  white-space: nowrap !important;\n  word-break: normal !important;\n\
+  \  overflow-wrap: normal !important;\n  font-size: clamp(12px, 1.3vw, 26px);\n}\n\
+  @media (max-width: 1360px) {\n  .dashboard-component-chart-holder:has([data-test-viz-type=\"\
+  big_number_total\"]) .superset-legacy-chart-big-number .header-line {\n    font-size:\
+  \ clamp(12px, 1.25vw, 20px) !important;\n  }\n}\n.superset-legacy-chart-big-number\
+  \ .subheader-line,\n.superset-legacy-chart-big-number .kicker { color: #a7f3d0 !important;\
+  \ font-family: var(--oi-font) !important; }\n\n/* ---- Kh\u1ED1i markdown: k\xED\
+  nh t\u1ED1i, ti\xEAu \u0111\u1EC1 gradient, code nh\u01B0 landing ---- */\n.dashboard-markdown\
+  \ .dashboard-component-chart-holder {\n  background:\n    radial-gradient(360px\
+  \ 220px at 0% 0%, rgba(99, 102, 241, 0.22), transparent 70%),\n    rgba(255, 255,\
+  \ 255, 0.06) !important;\n  border: 1px solid var(--oi-line) !important;\n  box-shadow:\
+  \ var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;\n  color:\
+  \ var(--oi-text) !important;\n  padding: 20px 22px !important;\n  font-family: var(--oi-font);\n\
+  \  line-height: 1.6;\n}\n.dashboard-markdown .dashboard-component-chart-holder h3\
+  \ {\n  margin-top: 0;\n  font-weight: 800;\n  background: linear-gradient(90deg,\
+  \ var(--oi-green), var(--oi-indigo) 60%, #f472b6);\n  -webkit-background-clip: text;\n\
+  \  background-clip: text;\n  color: transparent !important;\n}\n.dashboard-markdown\
+  \ .dashboard-component-chart-holder p,\n.dashboard-markdown .dashboard-component-chart-holder\
+  \ li { color: #c7cfe6 !important; }\n.dashboard-markdown .dashboard-component-chart-holder\
+  \ strong { color: #fff !important; }\n.dashboard-markdown .dashboard-component-chart-holder\
   \ em { color: #a7f3d0; }\n.dashboard-markdown .dashboard-component-chart-holder\
   \ code {\n  font-family: ui-monospace, \"Cascadia Code\", Consolas, monospace;\n\
   \  font-size: 0.85em;\n  padding: 0.1em 0.4em;\n  border-radius: 6px;\n  background:\
@@ -149,9 +161,13 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   i ---- */\n#app > div > div:has(.filter-apply-button) div.open:has(> div .filter-apply-button)\
   \ {\n  background: rgba(255, 255, 255, 0.05) !important;\n  border-right: 1px solid\
   \ var(--oi-line) !important;\n  backdrop-filter: blur(18px) saturate(140%);\n  -webkit-backdrop-filter:\
-  \ blur(18px) saturate(140%);\n}\n#app > div > div:has(.filter-apply-button) * {\
-  \ border-color: var(--oi-line); }\n#app > div > div:has(.filter-apply-button) div:has(>\
-  \ .filter-apply-button) {\n  background: rgba(7, 11, 26, 0.6) !important;\n  border-top:\
+  \ blur(18px) saturate(140%);\n}\n#app > div > div:has(.filter-apply-button) div.open:has(>\
+  \ div .filter-apply-button) > div:has(+ div > .filter-apply-button),\n[data-test=\"\
+  filter-bar\"] div.open > div:has(+ div > .filter-apply-button) {\n  padding-bottom:\
+  \ 92px !important;\n}\n#app > div > div:has(.filter-apply-button) * { border-color:\
+  \ var(--oi-line); }\n#app > div > div:has(.filter-apply-button) div:has(> .filter-apply-button)\
+  \ {\n  background: rgba(7, 11, 26, 0.88) !important;\n  backdrop-filter: blur(12px)\
+  \ saturate(140%);\n  -webkit-backdrop-filter: blur(12px) saturate(140%);\n  border-top:\
   \ 1px solid var(--oi-line) !important;\n}\n#app > div > div:has(.filter-apply-button)\
   \ h3,\n#app > div > div:has(.filter-apply-button) h4,\n#app > div > div:has(.filter-apply-button)\
   \ label,\n#app > div > div:has(.filter-apply-button) .ant-form-item-label > label,\n\
@@ -165,8 +181,17 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \ .ant-input,\n#app > div > div:has(.filter-apply-button) div:has(> .date-label-content)\
   \ {\n  background: rgba(0, 0, 0, 0.25) !important;\n  border: 1px solid var(--oi-line)\
   \ !important;\n  border-radius: 12px !important;\n  color: var(--oi-text) !important;\n\
-  }\n#app > div > div:has(.filter-apply-button) .ant-select-selection-placeholder,\n\
-  #app > div > div:has(.filter-apply-button) .date-label-content,\n#app > div > div:has(.filter-apply-button)\
+  }\n#app > div > div:has(.filter-apply-button) .ant-select-selection-search-input,\n\
+  #app > div > div:has(.filter-apply-button) .ant-picker-input > input,\n#app > div\
+  \ > div:has(.filter-apply-button) input,\n[data-test=\"filter-bar\"] .ant-select-selection-search-input,\n\
+  [data-test=\"filter-bar\"] .ant-picker-input > input,\n[data-test=\"filter-bar\"\
+  ] input {\n  color: var(--oi-text) !important;\n  caret-color: var(--oi-green) !important;\n\
+  }\n#app > div > div:has(.filter-apply-button) input::placeholder,\n#app > div >\
+  \ div:has(.filter-apply-button) .ant-picker-input > input::placeholder,\n[data-test=\"\
+  filter-bar\"] input::placeholder,\n[data-test=\"filter-bar\"] .ant-picker-input\
+  \ > input::placeholder {\n  color: var(--oi-muted) !important;\n}\n#app > div >\
+  \ div:has(.filter-apply-button) .ant-select-selection-placeholder,\n#app > div >\
+  \ div:has(.filter-apply-button) .date-label-content,\n#app > div > div:has(.filter-apply-button)\
   \ div:has(> .date-label-content) .anticon { color: var(--oi-muted) !important; }\n\
   #app > div > div:has(.filter-apply-button) .ant-select-selection-item,\n#app > div\
   \ > div:has(.filter-apply-button) .ant-select-selection-overflow-item .ant-tag {\n\
@@ -182,11 +207,42 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \ {\n  background: rgba(255, 255, 255, 0.08) !important;\n  color: var(--oi-muted)\
   \ !important;\n  box-shadow: none;\n}\n.filter-apply-button span { color: inherit\
   \ !important; }\n.filter-clear-all-button, .filter-clear-all-button span { color:\
-  \ var(--oi-muted) !important; }\n\n/* thanh cu\u1ED9n m\u1EA3nh, t\xF4ng t\u1ED1\
+  \ var(--oi-muted) !important; }\n\n/* ---- \xD4 t\xECm ki\u1EBFm tr\xEAn m\u1ECD\
+  i b\u1EA3ng (Table chart & modal Drill to detail / View as table) ---- */\n.dt-global-filter\
+  \ {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: #334155\
+  \ !important;\n  font-weight: 600;\n  font-size: 13px;\n}\n.dt-global-filter input.form-control,\n\
+  .form-inline input.form-control {\n  background: #f8fafc !important;\n  border:\
+  \ 1.5px solid #cbd5e1 !important;\n  border-radius: 8px !important;\n  color: #0f172a\
+  \ !important;\n  caret-color: #6366f1 !important;\n  padding: 4px 10px !important;\n\
+  \  height: 30px !important;\n  min-width: 170px;\n  font-weight: 500;\n  box-shadow:\
+  \ 0 1px 2px rgba(15, 23, 42, 0.04) !important;\n  transition: border-color 0.15s\
+  \ ease, box-shadow 0.15s ease, background-color 0.15s ease;\n}\n.dt-global-filter\
+  \ input.form-control::placeholder,\n.form-inline input.form-control::placeholder\
+  \ {\n  color: #64748b !important;\n  opacity: 1 !important;\n}\n.dt-global-filter\
+  \ input.form-control:focus,\n.form-inline input.form-control:focus {\n  background:\
+  \ #ffffff !important;\n  border-color: #6366f1 !important;\n  box-shadow: 0 0 0\
+  \ 3px rgba(99, 102, 241, 0.2) !important;\n  outline: none !important;\n}\n\n/*\
+  \ ---- C\xF4 l\u1EADp m\xE0u ch\u1EEF t\u1ED1i (#0f172a) cho Ant Design portals\
+  \ & thanh s\u1EEDa dashboard (n\u1EC1n s\xE1ng) ---- */\n.ant-modal,\n.ant-modal-content,\n\
+  .ant-modal-header,\n.ant-modal-title,\n.ant-modal-body,\n.ant-popover,\n.ant-popover-inner,\n\
+  .ant-popover-title,\n.ant-popover-inner-content,\n.ant-dropdown-menu,\n.ant-select-dropdown,\n\
+  .ant-picker-dropdown,\n.dashboard-builder-sidepane {\n  color: #0f172a;\n}\n:is(.ant-modal-content,\
+  \ .ant-popover-inner, .ant-dropdown-menu, .ant-select-dropdown, .ant-picker-panel-container,\
+  \ .dashboard-builder-sidepane)\n  :is(h1, h2, h3, h4, h5, label, p, span, div, li,\
+  \ a, td, th, input, textarea):not(.ant-btn-primary):not(.ant-btn-primary *):not(.ant-tag):not(.ant-tag\
+  \ *):not(.ant-badge *):not(.ant-picker-cell-in-view.ant-picker-cell-selected *):not(.ant-picker-cell-in-view.ant-picker-cell-range-start\
+  \ *):not(.ant-picker-cell-in-view.ant-picker-cell-range-end *):not(.ant-radio-button-wrapper-checked):not(.ant-radio-button-wrapper-checked\
+  \ *) {\n  color: #0f172a;\n}\n:is(.ant-modal-content, .ant-popover-inner, .dashboard-builder-sidepane)\
+  \ .ant-btn-primary,\n:is(.ant-modal-content, .ant-popover-inner, .dashboard-builder-sidepane)\
+  \ .ant-btn-primary span {\n  color: #ffffff !important;\n}\n:is(.ant-select-dropdown)\
+  \ .ant-select-item-option-content {\n  color: #0f172a !important;\n}\n:is(.ant-dropdown-menu)\
+  \ .ant-dropdown-menu-item,\n:is(.ant-dropdown-menu) .ant-dropdown-menu-submenu-title\
+  \ {\n  color: #0f172a !important;\n}\n\n/* thanh cu\u1ED9n m\u1EA3nh, t\xF4ng t\u1ED1\
   i */\n::-webkit-scrollbar { width: 10px; height: 10px; }\n::-webkit-scrollbar-thumb\
   \ { background: rgba(148, 163, 184, 0.45); border-radius: 99px; border: 2px solid\
   \ transparent; background-clip: padding-box; }\n::-webkit-scrollbar-track { background:\
-  \ transparent; }\n"
+  \ transparent; }\n\n.dashboard-component-tabs .ant-tabs-nav .ant-tabs-tab { padding:\
+  \ 4px 5px !important; font-size: 11.5px !important; margin: 0 !important; }\n"
 slug: olist-presentation
 certified_by: null
 certification_details: null
@@ -229,17 +285,33 @@ position:
     children: []
     id: CHART-cat_season
     meta:
-      chartId: 13
+      chartId: 81
       height: 60
-      sliceName: "M\xF9a v\u1EE5 2017: % doanh thu n\u0103m theo th\xE1ng (top 12\
-        \ danh m\u1EE5c)"
-      uuid: 76a68075-adbe-4778-b8d4-d97adf7dbc44
+      sliceName: "M\xF9a v\u1EE5 2017: % doanh thu n\u0103m theo th\xE1ng (l\u1ECD\
+        c \u0111\u01B0\u1EE3c c\u1EA3 74 danh m\u1EE5c)"
+      uuid: e090ada2-14cf-4313-bdf7-c23e27a1457f
       width: 7
     parents:
     - ROOT_ID
     - TABS-main
     - TAB-t2
     - ROW-t2r2
+    type: CHART
+  CHART-cat_table:
+    children: []
+    id: CHART-cat_table
+    meta:
+      chartId: 82
+      height: 58
+      sliceName: "B\u1EA3ng tra c\u1EE9u 74 danh m\u1EE5c s\u1EA3n ph\u1EA9m (doanh\
+        \ thu, ph\xED v\u1EADn chuy\u1EC3n & nh\xF3m Pareto)"
+      uuid: 3e9902ae-e81e-45ca-a59b-67e4002c82f6
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t2
+    - ROW-t2r4
     type: CHART
   CHART-cat_trend:
     children: []
@@ -485,6 +557,56 @@ position:
     - TAB-t7
     - ROW-t7r2
     type: CHART
+  CHART-lookup_customers:
+    children: []
+    id: CHART-lookup_customers
+    meta:
+      chartId: 86
+      height: 66
+      sliceName: "Tra c\u1EE9u Kh\xE1ch h\xE0ng & RFM (94.983 kh\xE1ch \u2013 t\xEC\
+        m theo customer_unique_id, ph\xE2n kh\xFAc, c\u1EE5m, bang)"
+      uuid: a3fb3d52-1451-4d41-9139-09dd0244bab7
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    - ROW-t8r4
+    type: CHART
+  CHART-lookup_items:
+    children: []
+    id: CHART-lookup_items
+    meta:
+      chartId: 85
+      height: 68
+      sliceName: "Tra c\u1EE9u D\xF2ng s\u1EA3n ph\u1EA9m & V\u1EADn chuy\u1EC3n (111.752\
+        \ d\xF2ng \u2013 t\xECm theo product_id, order_id, seller_id, danh m\u1EE5\
+        c)"
+      uuid: d9b94a20-5a56-463e-9df8-767cf5d73359
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    - ROW-t8r3
+    type: CHART
+  CHART-lookup_orders:
+    children: []
+    id: CHART-lookup_orders
+    meta:
+      chartId: 84
+      height: 68
+      sliceName: "Tra c\u1EE9u \u0110\u01A1n h\xE0ng to\xE0n s\xE0n (99.441 \u0111\
+        \u01A1n \u2013 t\xECm theo m\xE3 \u0111\u01A1n, m\xE3 kh\xE1ch, th\xE0nh ph\u1ED1\
+        , tr\u1EA1ng th\xE1i)"
+      uuid: b23d4b59-249f-40e8-a196-8ca2a9bef5a4
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    - ROW-t8r2
+    type: CHART
   CHART-pay_aov:
     children: []
     id: CHART-pay_aov
@@ -715,6 +837,23 @@ position:
     - TAB-t4
     - ROW-t4r1
     type: CHART
+  CHART-sel_all_table:
+    children: []
+    id: CHART-sel_all_table
+    meta:
+      chartId: 83
+      height: 66
+      sliceName: "B\u1EA3ng tra c\u1EE9u to\xE0n b\u1ED9 ng\u01B0\u1EDDi b\xE1n (3.053\
+        \ ng\u01B0\u1EDDi b\xE1n \u2013 t\xECm theo seller_id, th\xE0nh ph\u1ED1,\
+        \ bang)"
+      uuid: f9b8765c-9390-48a9-b6c8-e7875fed17fc
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t5
+    - ROW-t5r3
+    type: CHART
   CHART-sel_bubble:
     children: []
     id: CHART-sel_bubble
@@ -822,7 +961,7 @@ position:
     - ROOT_ID
     - TABS-main
     - TAB-t5
-    - ROW-t5r3
+    - ROW-t5r4
     type: CHART
   CHART-trend_big:
     children: []
@@ -940,6 +1079,27 @@ position:
     - TAB-t7
     - ROW-t7r2
     type: MARKDOWN
+  MARKDOWN-md_lookup:
+    children: []
+    id: MARKDOWN-md_lookup
+    meta:
+      code: "### Tra c\u1EE9u d\u1EEF li\u1EC7u tr\u1EF1c ti\u1EBFp (100% b\u1EA3\
+        n ghi Neon Postgres)\nG\xF5 b\u1EA5t k\u1EF3 **`order_id`**, **`customer_unique_id`**,\
+        \ **`seller_id`**, **`product_id`**, th\xE0nh ph\u1ED1, bang, danh m\u1EE5\
+        c, tr\u1EA1ng th\xE1i \u0111\u01A1n ho\u1EB7c ph\u01B0\u01A1ng th\u1EE9c thanh\
+        \ to\xE1n v\xE0o \xF4 **T\xECm ki\u1EBFm** c\u1EE7a t\u1EEBng b\u1EA3ng b\xEA\
+        n d\u01B0\u1EDBi \u0111\u1EC3 truy v\u1EA5n SQL tr\u1EF1c ti\u1EBFp tr\xEA\
+        n to\xE0n b\u1ED9 c\u01A1 s\u1EDF d\u1EEF li\u1EC7u (ph\xE2n trang ph\xED\
+        a m\xE1y ch\u1EE7, k\u1EBFt h\u1EE3p \u0111\u01B0\u1EE3c v\u1EDBi **Thanh\
+        \ b\u1ED9 l\u1ECDc** b\xEAn tr\xE1i).\n"
+      height: 18
+      width: 12
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    - ROW-t8r1
+    type: MARKDOWN
   ROOT_ID:
     children:
     - TABS-main
@@ -1023,6 +1183,17 @@ position:
     children:
     - CHART-cat_trend
     id: ROW-t2r3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t2
+    type: ROW
+  ROW-t2r4:
+    children:
+    - CHART-cat_table
+    id: ROW-t2r4
     meta:
       background: BACKGROUND_TRANSPARENT
     parents:
@@ -1143,8 +1314,19 @@ position:
     type: ROW
   ROW-t5r3:
     children:
-    - CHART-sel_watch_table
+    - CHART-sel_all_table
     id: ROW-t5r3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t5
+    type: ROW
+  ROW-t5r4:
+    children:
+    - CHART-sel_watch_table
+    id: ROW-t5r4
     meta:
       background: BACKGROUND_TRANSPARENT
     parents:
@@ -1212,6 +1394,50 @@ position:
     - TABS-main
     - TAB-t7
     type: ROW
+  ROW-t8r1:
+    children:
+    - MARKDOWN-md_lookup
+    id: ROW-t8r1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    type: ROW
+  ROW-t8r2:
+    children:
+    - CHART-lookup_orders
+    id: ROW-t8r2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    type: ROW
+  ROW-t8r3:
+    children:
+    - CHART-lookup_items
+    id: ROW-t8r3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    type: ROW
+  ROW-t8r4:
+    children:
+    - CHART-lookup_customers
+    id: ROW-t8r4
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - TABS-main
+    - TAB-t8
+    type: ROW
   TAB-t1:
     children:
     - ROW-t1r1
@@ -1232,6 +1458,7 @@ position:
     - ROW-t2r1
     - ROW-t2r2
     - ROW-t2r3
+    - ROW-t2r4
     id: TAB-t2
     meta:
       defaultText: Tab title
@@ -1275,6 +1502,7 @@ position:
     - ROW-t5r1
     - ROW-t5r2
     - ROW-t5r3
+    - ROW-t5r4
     id: TAB-t5
     meta:
       defaultText: Tab title
@@ -1293,7 +1521,7 @@ position:
     meta:
       defaultText: Tab title
       placeholder: Tab title
-      text: "6 \xB7 Giao tr\u1EC5, \u0111\xE1nh gi\xE1 & thanh to\xE1n"
+      text: "6 \xB7 Giao tr\u1EC5 & thanh to\xE1n"
     parents:
     - ROOT_ID
     - TABS-main
@@ -1306,8 +1534,22 @@ position:
     meta:
       defaultText: Tab title
       placeholder: Tab title
-      text: "7 \xB7 G\u1EE3i \xFD quy\u1EBFt \u0111\u1ECBnh & ngu\u1ED3n d\u1EEF li\u1EC7\
-        u"
+      text: "7 \xB7 G\u1EE3i \xFD & ngu\u1ED3n d\u1EEF li\u1EC7u"
+    parents:
+    - ROOT_ID
+    - TABS-main
+    type: TAB
+  TAB-t8:
+    children:
+    - ROW-t8r1
+    - ROW-t8r2
+    - ROW-t8r3
+    - ROW-t8r4
+    id: TAB-t8
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: "8 \xB7 Tra c\u1EE9u d\u1EEF li\u1EC7u"
     parents:
     - ROOT_ID
     - TABS-main
@@ -1321,6 +1563,7 @@ position:
     - TAB-t5
     - TAB-t6
     - TAB-t7
+    - TAB-t8
     id: TABS-main
     meta: {}
     parents:
@@ -1332,8 +1575,7 @@ metadata:
     name: "Kho\u1EA3ng th\u1EDDi gian"
     filterType: filter_time
     type: NATIVE_FILTER
-    description: "\xC1p d\u1EE5ng cho bi\u1EC3u \u0111\u1ED3 c\xF3 c\u1ED9t month_date\
-      \ (2017-01 \u2192 2018-08)"
+    description: "D\u1EEF li\u1EC7u Olist: 2017-01-01 \u2192 2018-08-31"
     cascadeParentIds: []
     defaultDataMask:
       extraFormData: {}
@@ -1344,8 +1586,9 @@ metadata:
       - ROOT_ID
       excluded:
       - 12
-      - 13
+      - 81
       - 50
+      - 82
       - 16
       - 51
       - 18
@@ -1367,6 +1610,7 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
@@ -1375,6 +1619,7 @@ metadata:
       - 64
       - 44
       - 45
+      - 86
     chartsInScope:
     - 80
     - 67
@@ -1389,10 +1634,13 @@ metadata:
     - 11
     - 15
     - 63
+    - 84
+    - 85
     tabsInScope:
     - TAB-t1
     - TAB-t2
     - TAB-t6
+    - TAB-t8
     targets:
     - {}
     controlValues: {}
@@ -1400,8 +1648,10 @@ metadata:
     name: "Bang kh\xE1ch h\xE0ng"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "M\xE3 bang 2 k\xFD t\u1EF1 (SP, RJ, ...)"
-    cascadeParentIds: []
+    description: "M\xE3 bang 2 k\xFD t\u1EF1 (SP, RJ, ...) \u2013 t\u1EF1 thu h\u1EB9\
+      p khi ch\u1ECDn V\xF9ng"
+    cascadeParentIds:
+    - NATIVE_FILTER-03region
     defaultDataMask:
       extraFormData: {}
       filterState: {}
@@ -1416,9 +1666,10 @@ metadata:
       - 49
       - 11
       - 12
-      - 13
+      - 81
       - 50
       - 15
+      - 82
       - 52
       - 27
       - 29
@@ -1429,6 +1680,7 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
@@ -1456,11 +1708,15 @@ metadata:
     - 26
     - 28
     - 63
+    - 84
+    - 85
+    - 86
     tabsInScope:
     - TAB-t1
     - TAB-t3
     - TAB-t4
     - TAB-t6
+    - TAB-t8
     targets:
     - column:
         name: customer_state
@@ -1469,14 +1725,14 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   - id: NATIVE_FILTER-03region
     name: "V\xF9ng"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "5 v\xF9ng Brazil"
+    description: "5 v\xF9ng \u0111\u1ECBa l\xFD Brazil"
     cascadeParentIds: []
     defaultDataMask:
       extraFormData: {}
@@ -1492,9 +1748,10 @@ metadata:
       - 49
       - 11
       - 12
-      - 13
+      - 81
       - 50
       - 15
+      - 82
       - 52
       - 27
       - 29
@@ -1505,6 +1762,7 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
@@ -1532,11 +1790,15 @@ metadata:
     - 26
     - 28
     - 63
+    - 84
+    - 85
+    - 86
     tabsInScope:
     - TAB-t1
     - TAB-t3
     - TAB-t4
     - TAB-t6
+    - TAB-t8
     targets:
     - column:
         name: region
@@ -1545,14 +1807,14 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   - id: NATIVE_FILTER-04category
     name: "Danh m\u1EE5c"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "Danh m\u1EE5c s\u1EA3n ph\u1EA9m (ti\u1EBFng Anh)"
+    description: "Danh m\u1EE5c s\u1EA3n ph\u1EA9m (74 danh m\u1EE5c)"
     cascadeParentIds: []
     defaultDataMask:
       extraFormData: {}
@@ -1593,6 +1855,7 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
@@ -1602,15 +1865,20 @@ metadata:
       - 64
       - 44
       - 45
+      - 84
+      - 86
     chartsInScope:
     - 12
-    - 13
+    - 81
     - 50
     - 15
+    - 82
     - 27
+    - 85
     tabsInScope:
     - TAB-t2
     - TAB-t4
+    - TAB-t8
     targets:
     - column:
         name: category
@@ -1619,14 +1887,14 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   - id: NATIVE_FILTER-05rfmsegment
     name: "Ph\xE2n kh\xFAc RFM"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "Nh\xE3n CRM theo lu\u1EADt"
+    description: "Nh\xE3n CRM theo lu\u1EADt RFM"
     cascadeParentIds: []
     defaultDataMask:
       extraFormData: {}
@@ -1648,9 +1916,10 @@ metadata:
       - 49
       - 11
       - 12
-      - 13
+      - 81
       - 50
       - 15
+      - 82
       - 16
       - 51
       - 18
@@ -1665,6 +1934,7 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
@@ -1674,6 +1944,8 @@ metadata:
       - 64
       - 44
       - 45
+      - 84
+      - 85
     chartsInScope:
     - 72
     - 73
@@ -1682,8 +1954,10 @@ metadata:
     - 25
     - 26
     - 29
+    - 86
     tabsInScope:
     - TAB-t4
+    - TAB-t8
     targets:
     - column:
         name: rfm_segment
@@ -1692,7 +1966,7 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   - id: NATIVE_FILTER-06mainpaymen
@@ -1716,9 +1990,10 @@ metadata:
       - 49
       - 11
       - 12
-      - 13
+      - 81
       - 50
       - 15
+      - 82
       - 16
       - 51
       - 18
@@ -1740,11 +2015,14 @@ metadata:
       - 79
       - 57
       - 58
+      - 83
       - 59
       - 60
       - 61
       - 44
       - 45
+      - 85
+      - 86
     chartsInScope:
     - 80
     - 67
@@ -1756,9 +2034,11 @@ metadata:
     - 62
     - 63
     - 64
+    - 84
     tabsInScope:
     - TAB-t1
     - TAB-t6
+    - TAB-t8
     targets:
     - column:
         name: main_payment_type
@@ -1767,14 +2047,14 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   - id: NATIVE_FILTER-07sellerstat
     name: "Bang ng\u01B0\u1EDDi b\xE1n"
     filterType: filter_select
     type: NATIVE_FILTER
-    description: "Bang c\u1EE7a ng\u01B0\u1EDDi b\xE1n"
+    description: "Bang ho\u1EA1t \u0111\u1ED9ng c\u1EE7a ng\u01B0\u1EDDi b\xE1n"
     cascadeParentIds: []
     defaultDataMask:
       extraFormData: {}
@@ -1796,9 +2076,10 @@ metadata:
       - 49
       - 11
       - 12
-      - 13
+      - 81
       - 50
       - 15
+      - 82
       - 16
       - 51
       - 18
@@ -1822,6 +2103,8 @@ metadata:
       - 64
       - 44
       - 45
+      - 84
+      - 86
     chartsInScope:
     - 76
     - 77
@@ -1829,9 +2112,12 @@ metadata:
     - 79
     - 57
     - 58
+    - 83
     - 59
+    - 85
     tabsInScope:
     - TAB-t5
+    - TAB-t8
     targets:
     - column:
         name: seller_state
@@ -1840,7 +2126,7 @@ metadata:
       enableEmptyFilter: false
       defaultToFirstItem: false
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
       sortAscending: true
   cross_filters_enabled: true
@@ -1849,7 +2135,2963 @@ metadata:
   timed_refresh_immune_slices: []
   label_colors: {}
   shared_label_colors: {}
-  chart_configuration: {}
+  chart_configuration:
+    '80':
+      id: 80
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '67':
+      id: 67
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '68':
+      id: 68
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '69':
+      id: 69
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '70':
+      id: 70
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '71':
+      id: 71
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '7':
+      id: 7
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '8':
+      id: 8
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '48':
+      id: 48
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '49':
+      id: 49
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '11':
+      id: 11
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '12':
+      id: 12
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 86
+        chartsInScope:
+        - 81
+        - 50
+        - 15
+        - 82
+        - 27
+        - 85
+    '81':
+      id: 81
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '50':
+      id: 50
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 50
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 86
+        chartsInScope:
+        - 12
+        - 81
+        - 15
+        - 82
+        - 27
+        - 85
+    '15':
+      id: 15
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 15
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 86
+        chartsInScope:
+        - 12
+        - 81
+        - 50
+        - 82
+        - 27
+        - 85
+    '82':
+      id: 82
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '16':
+      id: 16
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '51':
+      id: 51
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 51
+          - 52
+          - 27
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 64
+          - 44
+          - 45
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 16
+        - 18
+        - 20
+        - 72
+        - 73
+        - 74
+        - 75
+        - 25
+        - 26
+        - 28
+        - 63
+        - 84
+        - 85
+        - 86
+    '18':
+      id: 18
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 18
+          - 52
+          - 27
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 64
+          - 44
+          - 45
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 16
+        - 51
+        - 20
+        - 72
+        - 73
+        - 74
+        - 75
+        - 25
+        - 26
+        - 28
+        - 63
+        - 84
+        - 85
+        - 86
+    '52':
+      id: 52
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 86
+        chartsInScope:
+        - 85
+    '20':
+      id: 20
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '72':
+      id: 72
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '73':
+      id: 73
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '74':
+      id: 74
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '75':
+      id: 75
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '25':
+      id: 25
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 25
+          - 27
+          - 28
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+        chartsInScope:
+        - 72
+        - 73
+        - 74
+        - 75
+        - 26
+        - 29
+        - 86
+    '26':
+      id: 26
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 26
+          - 27
+          - 28
+          - 29
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+        chartsInScope:
+        - 72
+        - 73
+        - 74
+        - 75
+        - 25
+        - 30
+        - 86
+    '27':
+      id: 27
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 86
+        chartsInScope:
+        - 12
+        - 81
+        - 50
+        - 15
+        - 82
+        - 85
+    '28':
+      id: 28
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 52
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 64
+          - 44
+          - 45
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 16
+        - 51
+        - 18
+        - 20
+        - 72
+        - 73
+        - 74
+        - 75
+        - 25
+        - 26
+        - 63
+        - 84
+        - 85
+        - 86
+    '29':
+      id: 29
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '30':
+      id: 30
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '76':
+      id: 76
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '77':
+      id: 77
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '78':
+      id: 78
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '79':
+      id: 79
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '57':
+      id: 57
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 57
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope:
+        - 76
+        - 77
+        - 78
+        - 79
+        - 58
+        - 83
+        - 59
+    '58':
+      id: 58
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 58
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope:
+        - 76
+        - 77
+        - 78
+        - 79
+        - 57
+        - 83
+        - 59
+    '83':
+      id: 83
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '59':
+      id: 59
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '60':
+      id: 60
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 64
+          - 44
+          - 45
+          - 85
+          - 86
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 63
+        - 84
+    '61':
+      id: 61
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 63
+    '40':
+      id: 40
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 62
+        - 63
+        - 64
+    '62':
+      id: 62
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 62
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 40
+        - 63
+        - 64
+    '63':
+      id: 63
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 63
+          - 44
+          - 45
+          - 85
+          - 86
+        chartsInScope:
+        - 80
+        - 67
+        - 68
+        - 69
+        - 70
+        - 71
+        - 40
+        - 62
+        - 64
+        - 84
+    '64':
+      id: 64
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '44':
+      id: 44
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '45':
+      id: 45
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '84':
+      id: 84
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '85':
+      id: 85
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+    '86':
+      id: 86
+      crossFilters:
+        scope:
+          rootPath:
+          - ROOT_ID
+          excluded:
+          - 80
+          - 67
+          - 68
+          - 69
+          - 70
+          - 71
+          - 7
+          - 8
+          - 48
+          - 49
+          - 11
+          - 12
+          - 81
+          - 50
+          - 15
+          - 82
+          - 16
+          - 51
+          - 18
+          - 52
+          - 20
+          - 72
+          - 73
+          - 74
+          - 75
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 76
+          - 77
+          - 78
+          - 79
+          - 57
+          - 58
+          - 83
+          - 59
+          - 60
+          - 61
+          - 40
+          - 62
+          - 63
+          - 64
+          - 44
+          - 45
+          - 84
+          - 85
+          - 86
+        chartsInScope: []
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 80
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 7
+    - 8
+    - 48
+    - 49
+    - 11
+    - 12
+    - 81
+    - 50
+    - 15
+    - 82
+    - 16
+    - 51
+    - 18
+    - 52
+    - 20
+    - 72
+    - 73
+    - 74
+    - 75
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 76
+    - 77
+    - 78
+    - 79
+    - 57
+    - 58
+    - 83
+    - 59
+    - 60
+    - 61
+    - 40
+    - 62
+    - 63
+    - 64
+    - 44
+    - 45
+    - 84
+    - 85
+    - 86
   default_filters: '{}'
   color_scheme: ''
   map_label_colors: {}

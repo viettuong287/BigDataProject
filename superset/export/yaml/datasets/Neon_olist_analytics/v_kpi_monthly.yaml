@@ -1,7 +1,7 @@
 table_name: v_kpi_monthly
 main_dttm_col: month_date
-description: "View presentation.v_kpi_monthly tr\xEAn Neon (t\u1EA7ng ng\u1EEF ngh\u0129\
-  a)"
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_kpi_monthly\
+  \ tr\xEAn Neon Postgres"
 default_endpoint: null
 offset: 0
 cache_timeout: 600
@@ -147,6 +147,18 @@ columns:
   description: null
   python_date_format: null
   extra: null
+- column_name: month_label
+  verbose_name: "M\xE3 th\xE1ng (YYYY-MM)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
 - column_name: is_black_friday_month
   verbose_name: "Th\xE1ng Black Friday"
   is_dttm: false
@@ -236,18 +248,6 @@ columns:
   is_dttm: false
   is_active: true
   type: INTEGER
-  advanced_data_type: null
-  groupby: true
-  filterable: true
-  expression: ''
-  description: null
-  python_date_format: null
-  extra: null
-- column_name: month_label
-  verbose_name: "Th\xE1ng"
-  is_dttm: false
-  is_active: true
-  type: TEXT
   advanced_data_type: null
   groupby: true
   filterable: true

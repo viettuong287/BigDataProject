@@ -1,0 +1,271 @@
+table_name: v_sales_items
+main_dttm_col: purchase_date
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_sales_items\
+  \ tr\xEAn Neon Postgres"
+default_endpoint: null
+offset: 0
+cache_timeout: 600
+catalog: olist_analytics
+schema: presentation
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 6e9b9a31-7249-40e0-b0a5-911dadea4093
+metrics:
+- metric_name: count
+  verbose_name: "S\u1ED1 d\xF2ng"
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: freight
+  verbose_name: "Ph\xED v\u1EADn chuy\u1EC3n (BRL)"
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(12, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: revenue
+  verbose_name: Doanh thu (BRL)
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(12, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: distance_km
+  verbose_name: "Kho\u1EA3ng c\xE1ch (km)"
+  is_dttm: false
+  is_active: true
+  type: DOUBLE PRECISION
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: order_item_id
+  verbose_name: "STT d\xF2ng s\u1EA3n ph\u1EA9m"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: pareto_class
+  verbose_name: "Nh\xF3m Pareto danh m\u1EE5c"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: seller_city
+  verbose_name: "Th\xE0nh ph\u1ED1 ng\u01B0\u1EDDi b\xE1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_city
+  verbose_name: "Th\xE0nh ph\u1ED1 kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: month_label
+  verbose_name: "M\xE3 th\xE1ng (YYYY-MM)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: category_label
+  verbose_name: "Danh m\u1EE5c (h\u1EA1ng)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: seller_state
+  verbose_name: "Bang ng\u01B0\u1EDDi b\xE1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_state
+  verbose_name: "Bang kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: seller_id
+  verbose_name: "M\xE3 ng\u01B0\u1EDDi b\xE1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: product_id
+  verbose_name: "M\xE3 s\u1EA3n ph\u1EA9m"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: purchase_date
+  verbose_name: "Ng\xE0y mua"
+  is_dttm: true
+  is_active: true
+  type: DATE
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: category
+  verbose_name: "Danh m\u1EE5c"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: band_label
+  verbose_name: "Kho\u1EA3ng c\xE1ch"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: order_id
+  verbose_name: "M\xE3 \u0111\u01A1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: state_name
+  verbose_name: "T\xEAn bang"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: month_date
+  verbose_name: "Th\xE1ng"
+  is_dttm: true
+  is_active: true
+  type: DATE
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: region
+  verbose_name: "V\xF9ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: 26587ed7-6898-4021-83c5-7263d14ce23b

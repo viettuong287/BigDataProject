@@ -3,7 +3,8 @@
 Chạy:
     docker compose run --rm tools python scripts/export_landing_kpi.py
 
-Landing page (web/) là trang tĩnh nên chỉ đọc file JSON này; chạy lại script để cập nhật số liệu sau mỗi lần nạp.
+Landing page (web/) đọc file JSON này cho biểu đồ Hero, Insight và bộ dữ liệu dự phòng (fallback)
+khi tra cứu offline; truy vấn trực tiếp toàn bộ 505k+ dòng đi qua microservice `scripts/web_lookup_api.py`.
 Các số đo hiệu năng (latency, scale, thời gian tải) lấy từ evidence/ do các script đo khác sinh ra.
 """
 from __future__ import annotations
@@ -57,22 +58,69 @@ def main() -> None:
                    is_black_friday_month
             FROM presentation.v_kpi_monthly ORDER BY month_date""")
         overview = rows(cur, "SELECT * FROM presentation.v_kpi_overview")[0]
-        categories = rows(cur, """
-            SELECT category, revenue, orders, revenue_share_pct, cumulative_share_pct
-            FROM analytics.category_pareto ORDER BY revenue DESC LIMIT 6""")
-        states = rows(cur, """
-            SELECT customer_state, state_name, region, revenue, orders, revenue_share_pct,
-                   late_delivery_pct, avg_review_score
-            FROM presentation.v_state_logistics ORDER BY revenue DESC LIMIT 6""")
+        all_categories = rows(cur, """
+            SELECT category, revenue_rank, pareto_class, orders, items, revenue, freight,
+                   avg_price, freight_to_revenue_pct, revenue_share_pct, cumulative_share_pct
+            FROM presentation.v_category_pareto ORDER BY revenue DESC""")
+        categories = [
+            {
+                "category": c["category"],
+                "revenue": c["revenue"],
+                "orders": c["orders"],
+                "revenue_share_pct": c["revenue_share_pct"],
+                "cumulative_share_pct": c["cumulative_share_pct"],
+            }
+            for c in all_categories[:6]
+        ]
+        all_states = rows(cur, """
+            SELECT customer_state, state_name, region, iso_code, revenue_rank,
+                   orders, customers, revenue, gmv, avg_order_value, avg_freight,
+                   freight_pct_of_revenue, avg_delivery_days, late_delivery_pct,
+                   avg_review_score, revenue_share_pct
+            FROM presentation.v_state_logistics ORDER BY revenue DESC""")
+        states = [
+            {
+                "customer_state": s["customer_state"],
+                "state_name": s["state_name"],
+                "region": s["region"],
+                "revenue": s["revenue"],
+                "orders": s["orders"],
+                "revenue_share_pct": s["revenue_share_pct"],
+                "late_delivery_pct": s["late_delivery_pct"],
+                "avg_review_score": s["avg_review_score"],
+            }
+            for s in all_states[:6]
+        ]
         segments = rows(cur, """
             SELECT rfm_segment, customers, pct_customers, crm_action
             FROM presentation.v_rfm_segments ORDER BY segment_order""")
         hints = rows(cur, """
-            SELECT priority, severity, topic, signal, action
+            SELECT priority, severity, topic, signal, metric_value, detail, threshold, action, source
             FROM presentation.v_decision_hints ORDER BY priority""")
         watch = rows(cur, """
             SELECT COUNT(*) AS sellers, COUNT(*) FILTER (WHERE alert_level = 'ĐỎ') AS red
             FROM presentation.v_seller_watchlist""")[0]
+        watchlist_top = rows(cur, """
+            SELECT w.seller_id, w.seller_short, COALESCE(g.seller_city, '') AS seller_city,
+                   w.seller_state, w.orders, w.revenue, w.avg_review_score,
+                   w.avg_delivery_days, w.late_delivery_pct, w.violations,
+                   w.reasons, w.alert_level, w.recommended_action
+            FROM presentation.v_seller_watchlist w
+            LEFT JOIN gold.agg_seller_performance g USING (seller_id)
+            ORDER BY w.violations DESC, w.revenue DESC LIMIT 30""")
+        sample_orders = rows(cur, """
+            SELECT order_id, customer_unique_id, purchase_date, customer_city, customer_state,
+                   order_status, main_payment_type, items, items_value, freight_value,
+                   order_value, delivery_days, delivery_delay_days, is_late, review_score
+            FROM gold.fact_orders
+            WHERE is_valid_sale
+            ORDER BY purchase_date DESC, order_value DESC LIMIT 20""")
+        sample_customers = rows(cur, """
+            SELECT customer_unique_id, customer_state, region, recency_days, frequency,
+                   monetary, avg_order_value, r_score, f_score, m_score,
+                   rfm_segment, cluster_name
+            FROM presentation.v_rfm_customers
+            ORDER BY segment_order ASC, monetary DESC LIMIT 24""")
         load = rows(cur, """
             SELECT run_id, MAX(loaded_at) AS loaded_at, COUNT(*) AS tables, SUM(rows) AS rows,
                    SUM(parquet_bytes) AS parquet_bytes, BOOL_AND(row_count_ok) AS all_ok
@@ -102,10 +150,15 @@ def main() -> None:
         },
         "overview": overview,
         "top_categories": categories,
+        "all_categories": all_categories,
         "top_states": states,
+        "all_states": all_states,
         "rfm_segments": segments,
         "decision_hints": hints,
         "watchlist": watch,
+        "watchlist_top": watchlist_top,
+        "sample_orders": sample_orders,
+        "sample_customers": sample_customers,
         "load": load[0] if load else None,
         "inventory": inventory,
         "quality": {
@@ -117,7 +170,7 @@ def main() -> None:
         "performance": {
             "query_client_median_ms": round(statistics.median(float(r["client_median_ms"]) for r in latency), 1)
             if latency else None,
-            "query_server_median_ms": round(statistics.median(float(r["server_exec_ms"]) for r in latency), 2)
+            "query_server_median_ms": round(statistics.median(float(r["query_server_median_ms"] if "query_server_median_ms" in r else r["server_exec_ms"]) for r in latency), 2)
             if latency else None,
             "tab_cold_median_s": load_summary.get("tab_cold_median_s"),
             "tab_warm_median_s": load_summary.get("tab_warm_median_s"),
@@ -128,7 +181,8 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Đã ghi {OUT.relative_to(ROOT)}: {len(monthly)} tháng, doanh thu {payload['totals']['revenue']:,.2f}, "
+    print(f"Đã ghi {OUT.relative_to(ROOT)}: {len(monthly)} tháng, {len(all_categories)} danh mục, "
+          f"{len(all_states)} bang, {len(watchlist_top)} seller watchlist, doanh thu {payload['totals']['revenue']:,.2f}, "
           f"{len(hints)} gợi ý quyết định, {payload['quality']['anchors_passed']}/{payload['quality']['anchors_total']} số neo")
 
 

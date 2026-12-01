@@ -43,7 +43,7 @@
       "steps": "Mở dashboard (1440px), bấm tab 2",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
-      "note": "4/4 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=0 chồng chữ=0, lỗi console=0"
+      "note": "5/5 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=0 chồng chữ=0, lỗi console=0"
     },
     {
       "id": "TC06",
@@ -67,11 +67,11 @@
       "steps": "Mở dashboard (1440px), bấm tab 5",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
-      "note": "7/7 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=4 chồng chữ=0, lỗi console=0"
+      "note": "8/8 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=4 chồng chữ=0, lỗi console=0"
     },
     {
       "id": "TC09",
-      "case": "Tab 6 · Giao trễ, đánh giá & thanh toán @ 1440px",
+      "case": "Tab 6 · Giao trễ & thanh toán @ 1440px",
       "steps": "Mở dashboard (1440px), bấm tab 6",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
@@ -79,7 +79,7 @@
     },
     {
       "id": "TC10",
-      "case": "Tab 7 · Gợi ý quyết định & nguồn dữ liệu @ 1440px",
+      "case": "Tab 7 · Gợi ý & nguồn dữ liệu @ 1440px",
       "steps": "Mở dashboard (1440px), bấm tab 7",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
@@ -99,7 +99,7 @@
       "steps": "Mở dashboard (1280px), bấm tab 2",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
-      "note": "4/4 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=0 chồng chữ=0, lỗi console=0"
+      "note": "5/5 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=0 chồng chữ=0, lỗi console=0"
     },
     {
       "id": "TC13",
@@ -123,11 +123,11 @@
       "steps": "Mở dashboard (1280px), bấm tab 5",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
-      "note": "7/7 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=4 chồng chữ=0, lỗi console=0"
+      "note": "8/8 thành phần, thanh menu cao 54px, lỗi chart=0, không dữ liệu=0, thẻ KPI=4 chồng chữ=0, lỗi console=0"
     },
     {
       "id": "TC16",
-      "case": "Tab 6 · Giao trễ, đánh giá & thanh toán @ 1280px",
+      "case": "Tab 6 · Giao trễ & thanh toán @ 1280px",
       "steps": "Mở dashboard (1280px), bấm tab 6",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
@@ -135,7 +135,7 @@
     },
     {
       "id": "TC17",
-      "case": "Tab 7 · Gợi ý quyết định & nguồn dữ liệu @ 1280px",
+      "case": "Tab 7 · Gợi ý & nguồn dữ liệu @ 1280px",
       "steps": "Mở dashboard (1280px), bấm tab 7",
       "expected": "Mọi chart/markdown hiển thị, không trạng thái lỗi/'Lỗi', không 'không có dữ liệu', không lỗi console, thẻ KPI không chồng chữ",
       "result": "PASS",
@@ -275,7 +275,7 @@
       "steps": "Theo dõi request data/kpi.json khi mở trang",
       "expected": "HTTP 200, JSON hợp lệ, phần Insight được điền số liệu",
       "result": "PASS",
-      "note": "kpi.json HTTP 200, 12183 byte, 6 dòng top danh mục"
+      "note": "kpi.json HTTP 200, 75397 byte, 6 dòng top danh mục"
     },
     {
       "id": "TC35",
@@ -289,9 +289,9 @@
       "id": "TC36",
       "case": "Nút 'Mở dashboard' mở đúng dashboard Superset",
       "steps": "Đọc href các nút dashboard, mở URL đó với phiên đã đăng nhập",
-      "expected": "href = http://localhost:8088/superset/dashboard/olist-presentation/; trang dashboard 7 tab hiển thị",
+      "expected": "href = http://localhost:8088/superset/dashboard/olist-presentation/; trang dashboard 8 tab hiển thị",
       "result": "PASS",
-      "note": "2 link 'dashboard' → ['http://localhost:8088/superset/dashboard/olist-presentation/']; mở link (đã đăng nhập) thấy 7 tab=True"
+      "note": "3 link 'dashboard' → ['http://localhost:8088/superset/dashboard/olist-presentation/']; mở link (đã đăng nhập) thấy 8 tab=True"
     },
     {
       "id": "TC37",
@@ -313,9 +313,9 @@
       "id": "TC39",
       "case": "ZIP export dashboard đầy đủ",
       "steps": "Đọc superset/export/dashboard_olist_presentation.zip",
-      "expected": "1 dashboard (có CSS) + 45 chart",
+      "expected": "1 dashboard (có CSS) + 50 chart",
       "result": "PASS",
-      "note": "45 chart, 1 dashboard, css Olist Insight trong YAML=True"
+      "note": "50 chart, 1 dashboard, css Olist Insight trong YAML=True"
     },
     {
       "id": "TC40",

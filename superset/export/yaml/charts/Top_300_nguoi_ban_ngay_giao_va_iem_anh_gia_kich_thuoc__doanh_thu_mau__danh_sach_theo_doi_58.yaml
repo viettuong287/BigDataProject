@@ -27,10 +27,14 @@ params:
     label: Doanh thu (BRL)
     hasCustomLabel: true
     optionName: metric_doanh_thu_brl_
-  adhoc_filters:
-  - clause: WHERE
-    expressionType: SQL
-    sqlExpression: revenue_rank <= 300
+  orderby:
+  - expressionType: SQL
+    sqlExpression: SUM(revenue)
+    label: Doanh thu (BRL)
+    hasCustomLabel: true
+    optionName: metric_doanh_thu_brl_
+  order_desc: true
+  adhoc_filters: []
   row_limit: 300
   max_bubble_size: '25'
   x_axis_label: "Ng\xE0y giao trung b\xECnh"

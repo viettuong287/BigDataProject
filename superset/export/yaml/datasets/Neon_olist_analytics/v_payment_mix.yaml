@@ -1,7 +1,7 @@
 table_name: v_payment_mix
 main_dttm_col: null
-description: "View presentation.v_payment_mix tr\xEAn Neon (t\u1EA7ng ng\u1EEF ngh\u0129\
-  a)"
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_payment_mix\
+  \ tr\xEAn Neon Postgres"
 default_endpoint: null
 offset: 0
 cache_timeout: 600
@@ -52,7 +52,7 @@ columns:
   python_date_format: null
   extra: null
 - column_name: installment_band
-  verbose_name: "Nh\xF3m k\u1EF3 tr\u1EA3 g\xF3p"
+  verbose_name: "M\xE3 k\u1EF3 tr\u1EA3 g\xF3p"
   is_dttm: false
   is_active: true
   type: TEXT

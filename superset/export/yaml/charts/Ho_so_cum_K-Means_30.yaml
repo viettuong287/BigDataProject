@@ -18,14 +18,13 @@ params:
   order_by_cols:
   - '["cluster", true]'
   row_limit: 1000
+  page_length: 10
   server_page_length: 10
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
-    cluster_name:
-      d3NumberFormat: ',.2~f'
     customers:
       d3NumberFormat: ',.0f'
     avg_recency:
@@ -35,11 +34,11 @@ params:
     avg_monetary:
       d3NumberFormat: ',.2~f'
     champions:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     loyal:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     at_risk:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
   conditional_formatting: []
   adhoc_filters: []
   datasource: 16__table

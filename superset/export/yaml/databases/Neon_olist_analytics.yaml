@@ -10,7 +10,8 @@ allow_file_upload: false
 extra:
   metadata_params: {}
   engine_params:
-    pool_pre_ping: true
+    connect_args:
+      connect_timeout: 15
   schemas_allowed_for_file_upload: []
 uuid: 26587ed7-6898-4021-83c5-7263d14ce23b
 version: 1.0.0

@@ -38,10 +38,17 @@ body {
 
 /* ---- Thanh tiêu đề dashboard (sticky): kính tối ---- */
 #app > div > div:has(.dashboard-header-container) {
-  background: rgba(7, 11, 26, 0.72) !important;
+  background: rgba(7, 11, 26, 0.78) !important;
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid var(--oi-line);
+  padding-bottom: 6px;
+}
+.dashboard-content,
+.dashboard-component-tabs > .ant-tabs > .ant-tabs-content-holder,
+.dashboard-component-tabs-content > .ant-tabs > .ant-tabs-content-holder,
+#GRID_ID .ant-tabs-content-holder {
+  padding-top: 12px !important;
 }
 .dashboard-header-container, .header-with-actions { background: transparent !important; border: 0 !important; }
 .header-with-actions .title-panel, .header-with-actions .dynamic-title, .header-with-actions .editable-title input {
@@ -144,12 +151,20 @@ body {
   border: 1px solid var(--oi-line) !important;
   box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
+@media (max-width: 1360px) {
+  .dashboard-component-chart-holder:has([data-test-viz-type^="big_number"]) {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
 .dashboard-component-chart-holder:has([data-test-viz-type^="big_number"]) .header-title,
 .dashboard-component-chart-holder:has([data-test-viz-type^="big_number"]) .header-title a {
   color: var(--oi-muted) !important;
   font-weight: 600 !important;
-  font-size: 13px !important;
+  font-size: clamp(10.5px, 0.9vw, 13px) !important;
   line-height: 1.35 !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
 }
 /* Tiêu đề thẻ KPI 1 dòng: chiều cao tiêu đề cố định nên Superset tính đúng chiều cao phần số, không chồng chữ
    (khi có bộ lọc, biểu tượng phễu chiếm thêm chỗ; tiêu đề bị cắt "…" thì Superset hiện tooltip đầy đủ). */
@@ -175,7 +190,9 @@ body {
 .dashboard-component-chart-holder:has([data-test-viz-type^="big_number"]) .header-title .editable-title,
 .dashboard-component-chart-holder:has([data-test-viz-type^="big_number"]) .header-title a { white-space: nowrap !important; }
 .superset-legacy-chart-big-number .subheader-line {
-  white-space: nowrap;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -186,6 +203,15 @@ body {
   font-weight: 800 !important;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  font-size: clamp(12px, 1.3vw, 26px);
+}
+@media (max-width: 1360px) {
+  .dashboard-component-chart-holder:has([data-test-viz-type="big_number_total"]) .superset-legacy-chart-big-number .header-line {
+    font-size: clamp(12px, 1.25vw, 20px) !important;
+  }
 }
 .superset-legacy-chart-big-number .subheader-line,
 .superset-legacy-chart-big-number .kicker { color: #a7f3d0 !important; font-family: var(--oi-font) !important; }
@@ -232,9 +258,15 @@ body {
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
+#app > div > div:has(.filter-apply-button) div.open:has(> div .filter-apply-button) > div:has(+ div > .filter-apply-button),
+[data-test="filter-bar"] div.open > div:has(+ div > .filter-apply-button) {
+  padding-bottom: 92px !important;
+}
 #app > div > div:has(.filter-apply-button) * { border-color: var(--oi-line); }
 #app > div > div:has(.filter-apply-button) div:has(> .filter-apply-button) {
-  background: rgba(7, 11, 26, 0.6) !important;
+  background: rgba(7, 11, 26, 0.88) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border-top: 1px solid var(--oi-line) !important;
 }
 #app > div > div:has(.filter-apply-button) h3,
@@ -254,6 +286,21 @@ body {
   border: 1px solid var(--oi-line) !important;
   border-radius: 12px !important;
   color: var(--oi-text) !important;
+}
+#app > div > div:has(.filter-apply-button) .ant-select-selection-search-input,
+#app > div > div:has(.filter-apply-button) .ant-picker-input > input,
+#app > div > div:has(.filter-apply-button) input,
+[data-test="filter-bar"] .ant-select-selection-search-input,
+[data-test="filter-bar"] .ant-picker-input > input,
+[data-test="filter-bar"] input {
+  color: var(--oi-text) !important;
+  caret-color: var(--oi-green) !important;
+}
+#app > div > div:has(.filter-apply-button) input::placeholder,
+#app > div > div:has(.filter-apply-button) .ant-picker-input > input::placeholder,
+[data-test="filter-bar"] input::placeholder,
+[data-test="filter-bar"] .ant-picker-input > input::placeholder {
+  color: var(--oi-muted) !important;
 }
 #app > div > div:has(.filter-apply-button) .ant-select-selection-placeholder,
 #app > div > div:has(.filter-apply-button) .date-label-content,
@@ -283,6 +330,74 @@ body {
 }
 .filter-apply-button span { color: inherit !important; }
 .filter-clear-all-button, .filter-clear-all-button span { color: var(--oi-muted) !important; }
+
+/* ---- Ô tìm kiếm trên mọi bảng (Table chart & modal Drill to detail / View as table) ---- */
+.dt-global-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155 !important;
+  font-weight: 600;
+  font-size: 13px;
+}
+.dt-global-filter input.form-control,
+.form-inline input.form-control {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  color: #0f172a !important;
+  caret-color: #6366f1 !important;
+  padding: 4px 10px !important;
+  height: 30px !important;
+  min-width: 170px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.dt-global-filter input.form-control::placeholder,
+.form-inline input.form-control::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+.dt-global-filter input.form-control:focus,
+.form-inline input.form-control:focus {
+  background: #ffffff !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+  outline: none !important;
+}
+
+/* ---- Cô lập màu chữ tối (#0f172a) cho Ant Design portals & thanh sửa dashboard (nền sáng) ---- */
+.ant-modal,
+.ant-modal-content,
+.ant-modal-header,
+.ant-modal-title,
+.ant-modal-body,
+.ant-popover,
+.ant-popover-inner,
+.ant-popover-title,
+.ant-popover-inner-content,
+.ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown,
+.dashboard-builder-sidepane {
+  color: #0f172a;
+}
+:is(.ant-modal-content, .ant-popover-inner, .ant-dropdown-menu, .ant-select-dropdown, .ant-picker-panel-container, .dashboard-builder-sidepane)
+  :is(h1, h2, h3, h4, h5, label, p, span, div, li, a, td, th, input, textarea):not(.ant-btn-primary):not(.ant-btn-primary *):not(.ant-tag):not(.ant-tag *):not(.ant-badge *):not(.ant-picker-cell-in-view.ant-picker-cell-selected *):not(.ant-picker-cell-in-view.ant-picker-cell-range-start *):not(.ant-picker-cell-in-view.ant-picker-cell-range-end *):not(.ant-radio-button-wrapper-checked):not(.ant-radio-button-wrapper-checked *) {
+  color: #0f172a;
+}
+:is(.ant-modal-content, .ant-popover-inner, .dashboard-builder-sidepane) .ant-btn-primary,
+:is(.ant-modal-content, .ant-popover-inner, .dashboard-builder-sidepane) .ant-btn-primary span {
+  color: #ffffff !important;
+}
+:is(.ant-select-dropdown) .ant-select-item-option-content {
+  color: #0f172a !important;
+}
+:is(.ant-dropdown-menu) .ant-dropdown-menu-item,
+:is(.ant-dropdown-menu) .ant-dropdown-menu-submenu-title {
+  color: #0f172a !important;
+}
 
 /* thanh cuộn mảnh, tông tối */
 ::-webkit-scrollbar { width: 10px; height: 10px; }

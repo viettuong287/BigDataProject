@@ -1,0 +1,73 @@
+slice_name: "B\u1EA3ng tra c\u1EE9u to\xE0n b\u1ED9 ng\u01B0\u1EDDi b\xE1n (3.053\
+  \ ng\u01B0\u1EDDi b\xE1n \u2013 t\xECm theo seller_id, th\xE0nh ph\u1ED1, bang)"
+description: "Ngu\u1ED3n: presentation.v_seller_pareto"
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - revenue_rank
+  - seller_id
+  - seller_state
+  - seller_city
+  - pareto_group
+  - watchlist_label
+  - orders
+  - items
+  - customers
+  - revenue
+  - avg_review_score
+  - avg_delivery_days
+  - late_delivery_pct
+  - active_months
+  order_by_cols:
+  - '["revenue_rank", true]'
+  server_pagination: true
+  server_page_length: 15
+  page_length: 15
+  row_limit: 50000
+  include_search: true
+  show_cell_bars: true
+  allow_rearrange_columns: true
+  table_timestamp_format: '%Y-%m-%d'
+  column_config:
+    revenue_rank:
+      d3NumberFormat: ',.0f'
+    orders:
+      d3NumberFormat: ',.0f'
+    items:
+      d3NumberFormat: ',.0f'
+    customers:
+      d3NumberFormat: ',.0f'
+    revenue:
+      d3NumberFormat: ',.0f'
+    avg_review_score:
+      d3NumberFormat: ',.2~f'
+    avg_delivery_days:
+      d3NumberFormat: ',.2~f'
+    late_delivery_pct:
+      d3NumberFormat: ',.2~f'
+    active_months:
+      d3NumberFormat: ',.0f'
+  conditional_formatting:
+  - column: avg_review_score
+    operator: <
+    targetValue: 4
+    colorScheme: '#f87171'
+  - column: late_delivery_pct
+    operator: '>'
+    targetValue: 10
+    colorScheme: '#f87171'
+  - column: revenue_rank
+    operator: <=
+    targetValue: 50
+    colorScheme: '#34d399'
+  adhoc_filters: []
+  datasource: 20__table
+query_context: null
+cache_timeout: 600
+uuid: f9b8765c-9390-48a9-b6c8-e7875fed17fc
+version: 1.0.0
+dataset_uuid: a8de400f-949b-47ca-ab20-9e67958da61b

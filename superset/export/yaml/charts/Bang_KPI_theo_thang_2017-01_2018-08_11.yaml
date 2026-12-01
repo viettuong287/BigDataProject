@@ -20,18 +20,17 @@ params:
   order_by_cols:
   - '["month_date", true]'
   row_limit: 1000
+  page_length: 20
   server_page_length: 20
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
-    month_label:
-      d3NumberFormat: ',.2~f'
     orders:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     customers:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     revenue:
       d3NumberFormat: ',.0f'
     avg_order_value:
@@ -45,7 +44,7 @@ params:
     revenue_yoy_pct:
       d3NumberFormat: ',.2~f'
     revenue_rank:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
   conditional_formatting:
   - column: late_delivery_pct
     operator: '>'

@@ -19,27 +19,16 @@ params:
   order_by_cols:
   - '["priority", true]'
   row_limit: 1000
+  page_length: 10
   server_page_length: 10
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
     priority:
-      d3NumberFormat: ',.2~f'
-    severity:
-      d3NumberFormat: ',.2~f'
-    topic:
-      d3NumberFormat: ',.2~f'
-    signal:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     metric_value:
-      d3NumberFormat: ',.2f'
-    detail:
-      d3NumberFormat: ',.2~f'
-    threshold:
-      d3NumberFormat: ',.2~f'
-    action:
       d3NumberFormat: ',.2~f'
   conditional_formatting: []
   adhoc_filters: []

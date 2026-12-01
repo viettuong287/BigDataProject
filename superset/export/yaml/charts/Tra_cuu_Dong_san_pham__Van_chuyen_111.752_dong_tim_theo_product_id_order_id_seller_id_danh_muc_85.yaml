@@ -1,0 +1,55 @@
+slice_name: "Tra c\u1EE9u D\xF2ng s\u1EA3n ph\u1EA9m & V\u1EADn chuy\u1EC3n (111.752\
+  \ d\xF2ng \u2013 t\xECm theo product_id, order_id, seller_id, danh m\u1EE5c)"
+description: "Ngu\u1ED3n: presentation.v_sales_items"
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - order_id
+  - order_item_id
+  - purchase_date
+  - product_id
+  - category
+  - seller_id
+  - seller_state
+  - seller_city
+  - customer_state
+  - customer_city
+  - revenue
+  - freight
+  - distance_km
+  order_by_cols:
+  - '["purchase_date", false]'
+  server_pagination: true
+  server_page_length: 15
+  page_length: 15
+  row_limit: 50000
+  include_search: true
+  show_cell_bars: true
+  allow_rearrange_columns: true
+  table_timestamp_format: '%Y-%m-%d'
+  column_config:
+    order_item_id:
+      d3NumberFormat: ',.0f'
+    revenue:
+      d3NumberFormat: ',.2f'
+    freight:
+      d3NumberFormat: ',.2f'
+    distance_km:
+      d3NumberFormat: ',.1f'
+  conditional_formatting: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: purchase_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  datasource: 1__table
+query_context: null
+cache_timeout: 600
+uuid: d9b94a20-5a56-463e-9df8-767cf5d73359
+version: 1.0.0
+dataset_uuid: 6e9b9a31-7249-40e0-b0a5-911dadea4093

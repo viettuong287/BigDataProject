@@ -1,0 +1,331 @@
+table_name: v_all_orders
+main_dttm_col: purchase_date
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_all_orders\
+  \ tr\xEAn Neon Postgres"
+default_endpoint: null
+offset: 0
+cache_timeout: 600
+catalog: olist_analytics
+schema: presentation
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 03a6db99-e8f5-4598-9f42-ba123830a8c5
+metrics:
+- metric_name: count
+  verbose_name: "S\u1ED1 d\xF2ng"
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: freight
+  verbose_name: "Ph\xED v\u1EADn chuy\u1EC3n (BRL)"
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(22, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: payment_total
+  verbose_name: "T\u1ED5ng thanh to\xE1n (BRL)"
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(22, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: order_value
+  verbose_name: "Gi\xE1 tr\u1ECB \u0111\u01A1n (BRL)"
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(23, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: revenue
+  verbose_name: Doanh thu (BRL)
+  is_dttm: false
+  is_active: true
+  type: NUMERIC(22, 2)
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_unique_id
+  verbose_name: "M\xE3 kh\xE1ch (duy nh\u1EA5t)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_id
+  verbose_name: "M\xE3 kh\xE1ch (theo \u0111\u01A1n)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delivery_delay_days
+  verbose_name: "S\u1ED1 ng\xE0y l\u1EC7ch h\u1EB9n"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: max_installments
+  verbose_name: "S\u1ED1 k\u1EF3 tr\u1EA3 g\xF3p"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: main_payment_type
+  verbose_name: "Ph\u01B0\u01A1ng th\u1EE9c thanh to\xE1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_city
+  verbose_name: "Th\xE0nh ph\u1ED1 kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: month_label
+  verbose_name: "M\xE3 th\xE1ng (YYYY-MM)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: is_valid_sale
+  verbose_name: "\u0110\u01A1n h\u1EE3p l\u1EC7"
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_state
+  verbose_name: "Bang kh\xE1ch h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: sellers
+  verbose_name: "S\u1ED1 ng\u01B0\u1EDDi b\xE1n"
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delivery_days
+  verbose_name: "S\u1ED1 ng\xE0y giao"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: review_score
+  verbose_name: "\u0110i\u1EC3m \u0111\xE1nh gi\xE1"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: order_status
+  verbose_name: "Tr\u1EA1ng th\xE1i \u0111\u01A1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: late_flag
+  verbose_name: "Tr\u1EC5 (0/1)"
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: purchase_date
+  verbose_name: "Ng\xE0y mua"
+  is_dttm: true
+  is_active: true
+  type: DATE
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: items
+  verbose_name: "S\u1ED1 m\xF3n"
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delivery_label
+  verbose_name: "Giao h\xE0ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: order_id
+  verbose_name: "M\xE3 \u0111\u01A1n"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: state_name
+  verbose_name: "T\xEAn bang"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: month_date
+  verbose_name: "Th\xE1ng"
+  is_dttm: true
+  is_active: true
+  type: DATE
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: region
+  verbose_name: "V\xF9ng"
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: 26587ed7-6898-4021-83c5-7263d14ce23b

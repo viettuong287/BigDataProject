@@ -21,20 +21,15 @@ params:
   order_by_cols:
   - '["revenue", false]'
   row_limit: 1000
-  server_page_length: 27
+  page_length: 30
+  server_page_length: 30
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
-    customer_state:
-      d3NumberFormat: ',.2~f'
-    state_name:
-      d3NumberFormat: ',.2~f'
-    region:
-      d3NumberFormat: ',.2~f'
     orders:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     revenue:
       d3NumberFormat: ',.0f'
     revenue_share_pct:

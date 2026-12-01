@@ -54,25 +54,73 @@ CREATE VIEW presentation.v_orders AS
 SELECT o.order_id,
        o.customer_unique_id,
        o.purchase_date,
-       date_trunc('month', o.purchase_date)::date             AS month_date,
+       date_trunc('month', o.purchase_date)::date               AS month_date,
+       to_char(date_trunc('month', o.purchase_date), 'YYYY-MM') AS month_label,
        o.customer_state,
+       s.state_name,
+       s.iso_code,
        s.region,
+       o.customer_city,
        o.order_status,
-       COALESCE(o.main_payment_type, 'unknown')               AS main_payment_type,
+       COALESCE(o.main_payment_type, 'unknown')                 AS main_payment_type,
        o.max_installments,
        o.items,
-       o.items_value                                          AS revenue,
-       o.freight_value                                        AS freight,
+       o.items_value                                            AS revenue,
+       o.freight_value                                          AS freight,
        o.order_value,
        o.delivery_days,
        o.delivery_delay_days,
        CASE WHEN o.is_late THEN 1 WHEN NOT o.is_late THEN 0 END AS late_flag,
+       CASE WHEN o.is_late THEN 'Giao trễ'
+            WHEN NOT o.is_late THEN 'Đúng hạn'
+            ELSE 'Chưa giao' END                                AS delivery_label,
+       CASE WHEN o.delivery_delay_days <= 0  THEN '0. Đúng hạn/sớm'
+            WHEN o.delivery_delay_days <= 3  THEN '1. Trễ 1–3 ngày'
+            WHEN o.delivery_delay_days <= 7  THEN '2. Trễ 4–7 ngày'
+            WHEN o.delivery_delay_days <= 14 THEN '3. Trễ 8–14 ngày'
+            WHEN o.delivery_delay_days > 14  THEN '4. Trễ ≥15 ngày' END AS delay_label,
+       CASE WHEN COALESCE(o.max_installments, 1) <= 1 THEN '1 kỳ / không'
+            WHEN o.max_installments <= 3              THEN '2–3 kỳ'
+            WHEN o.max_installments <= 6              THEN '4–6 kỳ'
+            ELSE '≥7 kỳ' END                                    AS installment_label,
        o.review_score
 FROM gold.fact_orders o
 LEFT JOIN presentation.dim_state s USING (customer_state)
 WHERE o.is_valid_sale
   AND o.purchase_date >= DATE '2017-01-01'
   AND o.purchase_date <  DATE '2018-09-01';
+
+-- Toàn bộ đơn hàng (mọi trạng thái, mọi tháng, 99.441 dòng): tra cứu chi tiết cấp đơn không giới hạn khung KPI.
+CREATE VIEW presentation.v_all_orders AS
+SELECT o.order_id,
+       o.customer_id,
+       o.customer_unique_id,
+       o.order_status,
+       o.is_valid_sale,
+       o.purchase_date,
+       date_trunc('month', o.purchase_date)::date               AS month_date,
+       to_char(date_trunc('month', o.purchase_date), 'YYYY-MM') AS month_label,
+       o.customer_state,
+       s.state_name,
+       s.region,
+       o.customer_city,
+       COALESCE(o.main_payment_type, 'unknown')                 AS main_payment_type,
+       o.max_installments,
+       o.items,
+       o.sellers,
+       o.items_value                                            AS revenue,
+       o.freight_value                                          AS freight,
+       o.order_value,
+       o.payment_total,
+       o.delivery_days,
+       o.delivery_delay_days,
+       CASE WHEN o.is_late THEN 1 WHEN NOT o.is_late THEN 0 END AS late_flag,
+       CASE WHEN o.is_late THEN 'Giao trễ'
+            WHEN NOT o.is_late THEN 'Đúng hạn'
+            ELSE 'Chưa giao' END                                AS delivery_label,
+       o.review_score
+FROM gold.fact_orders o
+LEFT JOIN presentation.dim_state s USING (customer_state);
 
 -- Thẻ KPI "toàn kỳ" và số neo (1 dòng).
 CREATE VIEW presentation.v_kpi_overview AS
@@ -105,35 +153,61 @@ SELECT c.*,
 FROM analytics.category_pareto c;
 
 -- revenue_rank lấy từ Pareto để chart lọc top N mà không cần sub-query (Superset chặn sub-query trong filter).
+-- Bổ sung fallback từ gold.agg_category_monthly (2018) cho danh mục chỉ phát sinh đơn năm 2018 để lọc mọi danh mục đều có dữ liệu.
 CREATE VIEW presentation.v_category_seasonality AS
 SELECT make_date(2017, s.purchase_month, 1) AS month_date,
        s.category, s.purchase_month, s.revenue, s.orders, s.pct_of_category_year,
-       p.revenue_rank
+       p.revenue_rank, p.category_label, p.pareto_class
 FROM analytics.category_seasonality s
-LEFT JOIN presentation.v_category_pareto p USING (category);
+LEFT JOIN presentation.v_category_pareto p USING (category)
+UNION ALL
+SELECT make_date(a.purchase_year, a.purchase_month, 1) AS month_date,
+       a.category, a.purchase_month, a.revenue, a.orders,
+       ROUND(100.0 * a.revenue / NULLIF(SUM(a.revenue) OVER (PARTITION BY a.category), 0), 2) AS pct_of_category_year,
+       p.revenue_rank, p.category_label, p.pareto_class
+FROM gold.agg_category_monthly a
+JOIN presentation.v_category_pareto p USING (category)
+WHERE a.purchase_year = 2018 AND a.purchase_month <= 8
+  AND NOT EXISTS (SELECT 1 FROM analytics.category_seasonality s WHERE s.category = a.category);
 
 -- Doanh thu danh mục theo tháng (gold agg, 1.282 dòng) cho biểu đồ xu hướng có bộ lọc danh mục.
 CREATE VIEW presentation.v_category_monthly AS
-SELECT make_date(a.purchase_year, a.purchase_month, 1) AS month_date,
-       a.category, a.orders, a.items, a.revenue, a.freight, a.avg_price
+SELECT make_date(a.purchase_year, a.purchase_month, 1)                    AS month_date,
+       to_char(make_date(a.purchase_year, a.purchase_month, 1), 'YYYY-MM') AS month_label,
+       a.category, a.orders, a.items, a.revenue, a.freight, a.avg_price,
+       p.category_label, p.pareto_class, p.revenue_rank
 FROM gold.agg_category_monthly a
+LEFT JOIN presentation.v_category_pareto p USING (category)
 WHERE make_date(a.purchase_year, a.purchase_month, 1) BETWEEN DATE '2017-01-01' AND DATE '2018-08-01';
 
 -- Dòng sản phẩm hợp lệ (doanh thu/ship theo danh mục × bang × tháng). Không chứa review (quy tắc 3).
 CREATE VIEW presentation.v_sales_items AS
 SELECT i.order_id,
        i.order_item_id,
-       date_trunc('month', i.purchase_date)::date AS month_date,
+       i.product_id,
+       i.purchase_date,
+       date_trunc('month', i.purchase_date)::date               AS month_date,
+       to_char(date_trunc('month', i.purchase_date), 'YYYY-MM') AS month_label,
        i.category,
+       p.category_label,
+       p.pareto_class,
        i.customer_state,
+       s.state_name,
        s.region,
+       i.customer_city,
        i.seller_id,
        i.seller_state,
+       i.seller_city,
        i.price         AS revenue,
        i.freight_value AS freight,
-       i.distance_km
+       i.distance_km,
+       CASE WHEN i.distance_km <= 200  THEN '1. 0-200km'
+            WHEN i.distance_km <= 500  THEN '2. 200-500km'
+            WHEN i.distance_km <= 1000 THEN '3. 500-1000km'
+            WHEN i.distance_km > 1000  THEN '4. >1000km' END    AS band_label
 FROM gold.fact_order_items i
 LEFT JOIN presentation.dim_state s USING (customer_state)
+LEFT JOIN presentation.v_category_pareto p USING (category)
 WHERE i.is_valid_sale
   AND i.purchase_date >= DATE '2017-01-01'
   AND i.purchase_date <  DATE '2018-09-01';
@@ -158,11 +232,19 @@ FROM analytics.insight_distance;
 -- Chủ đề 4. Khách hàng, RFM, giữ chân
 -- =====================================================================
 CREATE VIEW presentation.v_rfm_customers AS
-SELECT c.customer_unique_id, c.customer_state, d.region,
+SELECT c.customer_unique_id, c.customer_state, d.state_name, d.region, d.iso_code,
+       c.first_purchase_date, c.last_purchase_date,
        c.recency_days, c.frequency, c.monetary, c.avg_order_value,
        c.r_score, c.f_score, c.m_score, c.rfm_segment,
        CASE c.rfm_segment WHEN 'Champions' THEN 1 WHEN 'Loyal' THEN 2 WHEN 'At Risk' THEN 3
             WHEN 'One-shot Recent' THEN 4 WHEN 'One-shot Warm' THEN 5 ELSE 6 END AS segment_order,
+       CASE c.rfm_segment
+            WHEN 'Champions'       THEN 'Giữ chân bằng voucher/ưu đãi VIP'
+            WHEN 'Loyal'           THEN 'Gợi ý mua bổ sung (nhà cửa, thể thao)'
+            WHEN 'At Risk'         THEN 'Win-back có mục tiêu: đã mua ≥2 lần, >180 ngày chưa quay lại'
+            WHEN 'One-shot Recent' THEN 'Mời mua lần 2 trong 90 ngày'
+            WHEN 'One-shot Warm'   THEN 'Nhắc nhẹ, chi phí thấp'
+            ELSE 'Không ưu tiên ngân sách (chi phí chìm)' END                    AS crm_action,
        CASE WHEN c.frequency >= 2 THEN 'repeat' ELSE 'one_shot' END            AS cohort,
        c.cluster,
        CASE c.cluster WHEN 0 THEN 'C0 · One-shot giá trị thấp' WHEN 1 THEN 'C1 · Khách mua lại'
@@ -201,7 +283,13 @@ SELECT CASE cohort WHEN 'repeat' THEN 'Mua lại (≥2 đơn)' ELSE 'Mua 1 lần
 FROM analytics.repeat_profile;
 
 CREATE VIEW presentation.v_repeat_categories AS
-SELECT category, repeat_customers, items, revenue FROM analytics.repeat_categories;
+SELECT p.category,
+       COALESCE(rc.repeat_customers, 0) AS repeat_customers,
+       COALESCE(rc.items, 0)            AS items,
+       COALESCE(rc.revenue, 0)          AS revenue,
+       p.category_label
+FROM presentation.v_category_pareto p
+LEFT JOIN analytics.repeat_categories rc USING (category);
 
 CREATE VIEW presentation.v_repeat_states AS
 SELECT r.customer_state, d.state_name, d.region, r.repeat_customers, r.avg_frequency, r.avg_monetary, r.avg_aov
@@ -214,8 +302,14 @@ LEFT JOIN presentation.dim_state d USING (customer_state);
 CREATE VIEW presentation.v_seller_pareto AS
 SELECT p.seller_id,
        left(p.seller_id, 8) || '…'                              AS seller_short,
-       p.seller_state, p.orders, p.revenue, p.avg_review_score, p.avg_delivery_days,
+       p.seller_state,
+       ds.state_name                                            AS seller_state_name,
+       ds.region                                                AS seller_region,
+       g.seller_city,
+       p.orders, g.items, g.customers, p.revenue, g.avg_price,
+       p.avg_review_score, p.avg_delivery_days,
        p.late_delivery_pct, p.avg_distance_km, p.active_months,
+       g.first_sale_date, g.last_sale_date,
        p.revenue_share_pct, p.cumulative_share_pct,
        ROW_NUMBER() OVER (ORDER BY p.revenue DESC)              AS revenue_rank,
        CASE WHEN p.cumulative_share_pct <= 80 THEN 'A · nhóm tạo 80% doanh thu'
@@ -224,7 +318,9 @@ SELECT p.seller_id,
        (w.seller_id IS NOT NULL)                                AS is_watchlist,
        CASE WHEN w.seller_id IS NOT NULL THEN 'Watchlist' ELSE 'Bình thường' END AS watchlist_label
 FROM analytics.seller_pareto p
-LEFT JOIN analytics.seller_watchlist w USING (seller_id);
+LEFT JOIN analytics.seller_watchlist w USING (seller_id)
+LEFT JOIN gold.agg_seller_performance g USING (seller_id)
+LEFT JOIN presentation.dim_state ds ON ds.customer_state = p.seller_state;
 
 CREATE VIEW presentation.v_seller_watchlist AS
 WITH f AS (
@@ -234,20 +330,23 @@ WITH f AS (
            (w.late_delivery_pct > 10)::int  AS v_late
     FROM analytics.seller_watchlist w
 )
-SELECT seller_id,
-       left(seller_id, 8) || '…'                    AS seller_short,
-       seller_state, orders, revenue, avg_review_score, avg_delivery_days, late_delivery_pct,
-       avg_distance_km, active_months, ROUND(revenue_pctile::numeric, 4) AS revenue_pctile,
-       v_review + v_delivery + v_late               AS violations,
+SELECT f.seller_id,
+       left(f.seller_id, 8) || '…'                  AS seller_short,
+       f.seller_state, sp.seller_city,
+       f.orders, f.revenue, f.avg_review_score, f.avg_delivery_days, f.late_delivery_pct,
+       f.avg_distance_km, f.active_months, ROUND(f.revenue_pctile::numeric, 4) AS revenue_pctile,
+       sp.revenue_rank, sp.pareto_group, sp.watchlist_label,
+       f.v_review + f.v_delivery + f.v_late         AS violations,
        concat_ws(', ',
-           CASE WHEN v_review = 1   THEN 'review < 4' END,
-           CASE WHEN v_delivery = 1 THEN 'giao > 15 ngày' END,
-           CASE WHEN v_late = 1     THEN 'trễ > 10%' END) AS reasons,
-       CASE WHEN v_review + v_delivery + v_late >= 2 THEN 'ĐỎ' ELSE 'VÀNG' END AS alert_level,
-       CASE WHEN v_review + v_delivery + v_late >= 2
+           CASE WHEN f.v_review = 1   THEN 'review < 4' END,
+           CASE WHEN f.v_delivery = 1 THEN 'giao > 15 ngày' END,
+           CASE WHEN f.v_late = 1     THEN 'trễ > 10%' END) AS reasons,
+       CASE WHEN f.v_review + f.v_delivery + f.v_late >= 2 THEN 'ĐỎ' ELSE 'VÀNG' END AS alert_level,
+       CASE WHEN f.v_review + f.v_delivery + f.v_late >= 2
             THEN 'Cảnh cáo + giảm hiển thị; yêu cầu kế hoạch SLA 30 ngày'
             ELSE 'Nhắc nhở, theo dõi tháng kế tiếp' END AS recommended_action
-FROM f;
+FROM f
+LEFT JOIN presentation.v_seller_pareto sp USING (seller_id);
 
 -- =====================================================================
 -- Chủ đề 6. Giao trễ, review, thanh toán

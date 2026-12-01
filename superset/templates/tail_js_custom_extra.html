@@ -24,18 +24,33 @@
     font-family: var(--oi-font) !important;
   }
 
-  /* Thanh menu: kính tối như .nav của landing */
+  /* Thanh menu: kính tối như .nav của landing (cô lập .ant-dropdown-menu / popup trắng không bị dính chữ sáng) */
   #main-menu {
     background: linear-gradient(90deg, rgba(30, 27, 75, 0.96), rgba(7, 11, 26, 0.97) 45%, rgba(6, 46, 40, 0.96)) !important;
     border-bottom: 1px solid var(--oi-line) !important;
     box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
   }
-  #main-menu .ant-menu { background: transparent !important; border-bottom: 0 !important; color: var(--oi-muted); }
-  #main-menu .ant-menu-item, #main-menu .ant-menu-item a,
-  #main-menu .ant-menu-submenu-title, #main-menu .ant-menu-submenu-title span,
-  #main-menu .anticon, #main-menu a, #main-menu .fa { color: #c7cfe6 !important; }
-  #main-menu .ant-menu-item:hover a, #main-menu .ant-menu-submenu:hover .ant-menu-submenu-title,
-  #main-menu .ant-menu-submenu:hover .ant-menu-submenu-title span, #main-menu a:hover { color: #fff !important; }
+  #main-menu .ant-menu:not(.ant-dropdown-menu):not(.ant-menu-sub) {
+    background: transparent !important; border-bottom: 0 !important; color: var(--oi-muted);
+  }
+  #main-menu :is(.ant-menu-item, .ant-menu-item a, .ant-menu-submenu-title, .ant-menu-submenu-title span, .anticon, a, .fa):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-popover *) {
+    color: #c7cfe6 !important;
+  }
+  #main-menu :is(.ant-menu-item:hover a, .ant-menu-submenu:hover > .ant-menu-submenu-title, .ant-menu-submenu:hover > .ant-menu-submenu-title span, a:hover):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-popover *) {
+    color: #fff !important;
+  }
+  #main-menu :is(.ant-dropdown-menu, .ant-menu-submenu-popup .ant-menu) {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.22) !important;
+  }
+  #main-menu :is(.ant-dropdown-menu, .ant-menu-submenu-popup) :is(li, a, span, .anticon, .fa) {
+    color: #0f172a !important;
+  }
+  #main-menu :is(.ant-dropdown-menu-item:hover, .ant-menu-submenu-popup .ant-menu-item:hover) :is(a, span, .anticon, .fa) {
+    color: #4f46e5 !important;
+  }
   #main-menu .ant-menu-horizontal > .ant-menu-item::after,
   #main-menu .ant-menu-horizontal > .ant-menu-submenu::after { border-bottom-color: var(--oi-green) !important; }
   #main-menu .navbar-brand { padding-top: 6px; padding-bottom: 6px; }
@@ -54,6 +69,61 @@
   }
   #main-menu a[title="Trang giới thiệu"]::after { content: "Trang giới thiệu"; }
   #main-menu a[title="Trang giới thiệu"]:hover { background: rgba(255, 255, 255, 0.16); }
+
+  /* Ô tìm kiếm & thanh lọc ở các trang danh sách (/chart/list/, /tablemodelview/list/, /dashboard/list/) và /sqllab/ */
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper,
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:not(.ant-input-affix-wrapper > input),
+  .SqlLab .ant-input-affix-wrapper,
+  .SqlLab input.ant-input:not(.ant-input-affix-wrapper > input) {
+    background: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    color: #0f172a !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper > input.ant-input,
+  .SqlLab .ant-input-affix-wrapper > input.ant-input {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input::placeholder,
+  .SqlLab input.ant-input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper:focus-within,
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:focus,
+  .SqlLab .ant-input-affix-wrapper:focus-within,
+  .SqlLab input.ant-input:focus {
+    background: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select:not(.ant-select-borderless) > .ant-select-selector,
+  .SqlLab .ant-select:not(.ant-select-borderless) > .ant-select-selector {
+    background: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    color: #0f172a !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-search-input,
+  .SqlLab .ant-select-selection-search-input {
+    color: #0f172a !important;
+    caret-color: #6366f1 !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-placeholder,
+  .SqlLab .ant-select-selection-placeholder {
+    color: #64748b !important;
+  }
+  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector,
+  .SqlLab .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector {
+    background: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
+  }
 
   /* Trang đăng nhập (Flask-AppBuilder) */
   body:has(#loginbox) {

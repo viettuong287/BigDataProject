@@ -74,10 +74,31 @@ services:
       - .:/work
     working_dir: /work
 
-  # Landing page tĩnh (web/): đọc web/data/kpi.json do scripts/export_landing_kpi.py xuất từ Neon.
+  # Microservice API tra cứu toàn sàn Olist (505k+ dòng Parquet trong RAM, cổng nội bộ 8091).
+  web-api:
+    build: ./loader
+    image: olist-tools:latest
+    container_name: olist-web-api
+    command: ["python", "scripts/web_lookup_api.py"]
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - .:/work:ro
+    working_dir: /work
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+    restart: unless-stopped
+
+  # Landing page tĩnh (web/) + reverse proxy /api/ sang web-api:8091.
   web:
     image: nginx:1.27-alpine
     container_name: olist-web
+    depends_on:
+      - web-api
     ports:
       - "8090:80"
     volumes:

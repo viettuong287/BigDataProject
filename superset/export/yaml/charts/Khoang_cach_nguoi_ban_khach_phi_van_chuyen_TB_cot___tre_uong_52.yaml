@@ -39,7 +39,7 @@ params:
   zoomable: false
   x_axis_time_format: '%Y-%m'
   color_scheme: olistInsight
-  show_value: true
+  show_value: false
   show_valueB: true
   order_desc: true
   order_desc_b: true

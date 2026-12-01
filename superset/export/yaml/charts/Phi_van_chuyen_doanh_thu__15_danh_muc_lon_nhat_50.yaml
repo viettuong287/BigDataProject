@@ -14,10 +14,7 @@ params:
     hasCustomLabel: true
     optionName: "metric_ph\xED_v\u1EADn_chuy\u1EC3n_doanh_thu_"
   groupby: []
-  adhoc_filters:
-  - clause: WHERE
-    expressionType: SQL
-    sqlExpression: revenue_rank <= 15
+  adhoc_filters: []
   row_limit: 15
   truncate_metric: true
   show_legend: false
@@ -35,6 +32,12 @@ params:
   orientation: horizontal
   show_value: true
   xAxisLabelRotation: 0
+  timeseries_limit_metric:
+    expressionType: SQL
+    sqlExpression: SUM(revenue)
+    label: Doanh thu (BRL)
+    hasCustomLabel: true
+    optionName: metric_doanh_thu_brl_
   datasource: 13__table
 query_context: null
 cache_timeout: 600

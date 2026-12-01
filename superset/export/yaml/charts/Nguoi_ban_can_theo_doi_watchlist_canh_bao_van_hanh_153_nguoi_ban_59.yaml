@@ -9,7 +9,9 @@ params:
   query_mode: raw
   all_columns:
   - seller_short
+  - seller_id
   - seller_state
+  - seller_city
   - alert_level
   - violations
   - reasons
@@ -23,25 +25,18 @@ params:
   order_by_cols:
   - '["violations", false]'
   - '["revenue", false]'
-  row_limit: 1000
+  row_limit: 500
+  page_length: 15
   server_page_length: 15
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
-    seller_short:
-      d3NumberFormat: ',.2~f'
-    seller_state:
-      d3NumberFormat: ',.2~f'
-    alert_level:
-      d3NumberFormat: ',.2~f'
     violations:
-      d3NumberFormat: ',.2~f'
-    reasons:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     orders:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
     revenue:
       d3NumberFormat: ',.0f'
     avg_review_score:
@@ -51,9 +46,7 @@ params:
     late_delivery_pct:
       d3NumberFormat: ',.2~f'
     active_months:
-      d3NumberFormat: ',.2~f'
-    recommended_action:
-      d3NumberFormat: ',.2~f'
+      d3NumberFormat: ',.0f'
   conditional_formatting:
   - column: avg_review_score
     operator: <

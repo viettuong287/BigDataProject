@@ -34,11 +34,11 @@ CH = INFO["charts"]  # key -> chart id
 F = {fid.split("-")[1][2:]: fid for fid in INFO["filters"]}
 
 TAB_NAMES = ["Tổng quan & xu hướng", "Danh mục & mùa vụ", "Địa lý & logistics", "Khách hàng & RFM", "Người bán",
-             "Giao trễ, đánh giá & thanh toán", "Gợi ý quyết định & nguồn dữ liệu"]
+             "Giao trễ & thanh toán", "Gợi ý & nguồn dữ liệu", "Tra cứu dữ liệu"]
 TAB_MARK = ["Doanh thu tháng gần nhất & xu hướng", "Pareto danh mục", "Bản đồ doanh thu theo bang",
             "Phân bố khách theo phân khúc RFM", "Pareto người bán", "Điểm đánh giá TB: giao trễ và đúng hạn",
-            "Gợi ý quyết định (luật"]
-TAB_COMPONENTS = [11, 4, 5, 10, 7, 6, 4]  # chart + markdown của mỗi tab (build_dashboard.py)
+            "Gợi ý quyết định (luật", "Tra cứu Đơn hàng toàn sàn"]
+TAB_COMPONENTS = [11, 5, 5, 10, 8, 6, 4, 4]  # chart + markdown của mỗi tab (build_dashboard.py)
 
 # Lỗi console đã biết là vô hại – được liệt kê trong báo cáo nhưng không làm ca kiểm thử FAIL.
 BENIGN = [
@@ -591,12 +591,12 @@ def main() -> None:
             login(sp)
             sp.goto(PUBLIC_DASH.replace("http://localhost:8088", URL), wait_until="domcontentloaded")
             sp.wait_for_selector('[role="tab"]', timeout=120000)
-            ok_dash = "olist-presentation" in sp.url and sp.locator('[role="tab"]').count() == 7
+            ok_dash = "olist-presentation" in sp.url and sp.locator('[role="tab"]').count() == len(TAB_NAMES)
             sctx.close()
-            return ok_href and ok_dash, f"{len(hrefs)} link 'dashboard' → {sorted(set(hrefs))}; mở link (đã đăng nhập) thấy 7 tab={ok_dash}"
+            return ok_href and ok_dash, f"{len(hrefs)} link 'dashboard' → {sorted(set(hrefs))}; mở link (đã đăng nhập) thấy {len(TAB_NAMES)} tab={ok_dash}"
 
         run("TC36", "Nút 'Mở dashboard' mở đúng dashboard Superset", "Đọc href các nút dashboard, mở URL đó với phiên đã đăng nhập",
-            f"href = {PUBLIC_DASH}; trang dashboard 7 tab hiển thị", t_dash_link)
+            f"href = {PUBLIC_DASH}; trang dashboard {len(TAB_NAMES)} tab hiển thị", t_dash_link)
 
         def t_github():
             hrefs = sorted(set(lp.eval_on_selector_all('a[href*="github.com"]', "els => els.map(e => e.href)")))
@@ -631,10 +631,10 @@ def main() -> None:
         charts = [n for n in names if "/charts/" in n]
         dash = [n for n in names if "/dashboards/" in n]
         css_ok = bool(dash) and "css: \"/* Olist Insight" in z.read(dash[0]).decode("utf-8", "ignore")
-        return len(charts) == 45 and len(dash) == 1 and css_ok, f"{len(charts)} chart, {len(dash)} dashboard, css Olist Insight trong YAML={css_ok}"
+        return len(charts) == 50 and len(dash) == 1 and css_ok, f"{len(charts)} chart, {len(dash)} dashboard, css Olist Insight trong YAML={css_ok}"
 
     run("TC39", "ZIP export dashboard đầy đủ", "Đọc superset/export/dashboard_olist_presentation.zip",
-        "1 dashboard (có CSS) + 45 chart", t_export_zip)
+        "1 dashboard (có CSS) + 50 chart", t_export_zip)
 
     imp = host.get("import")
     if imp:

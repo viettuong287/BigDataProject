@@ -13,7 +13,7 @@ params:
     optionName: "metric_gi\xE1_tr\u1ECB_tb_\u0111\u01A1n"
   adhoc_filters:
   - clause: WHERE
-    subject: month_date
+    subject: purchase_date
     operator: TEMPORAL_RANGE
     comparator: No filter
     expressionType: SIMPLE

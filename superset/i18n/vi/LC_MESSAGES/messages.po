@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: nplurals=2; plural=0;\n"
 
 # ---------------------------------------------------------------- Đăng nhập (Flask-AppBuilder)
 msgid "Sign In"
@@ -1136,6 +1136,11 @@ msgstr "Tìm kiếm..."
 
 msgid "Search %s records"
 msgstr "Tìm trong %s dòng"
+
+msgid "%s record"
+msgid_plural "%s records"
+msgstr[0] "%s dòng"
+msgstr[1] "%s dòng"
 
 msgid "Show %s entries"
 msgstr "Hiển thị %s dòng"

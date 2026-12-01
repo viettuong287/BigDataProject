@@ -1,0 +1,52 @@
+slice_name: "Tra c\u1EE9u Kh\xE1ch h\xE0ng & RFM (94.983 kh\xE1ch \u2013 t\xECm theo\
+  \ customer_unique_id, ph\xE2n kh\xFAc, c\u1EE5m, bang)"
+description: "Ngu\u1ED3n: presentation.v_rfm_customers"
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - customer_unique_id
+  - customer_state
+  - region
+  - rfm_segment
+  - cluster_name
+  - frequency
+  - recency_days
+  - monetary
+  - avg_order_value
+  - last_purchase_date
+  - crm_action
+  order_by_cols:
+  - '["monetary", false]'
+  server_pagination: true
+  server_page_length: 15
+  page_length: 15
+  row_limit: 50000
+  include_search: true
+  show_cell_bars: true
+  allow_rearrange_columns: true
+  table_timestamp_format: '%Y-%m-%d'
+  column_config:
+    frequency:
+      d3NumberFormat: ',.0f'
+    recency_days:
+      d3NumberFormat: ',.0f'
+    monetary:
+      d3NumberFormat: ',.2f'
+    avg_order_value:
+      d3NumberFormat: ',.2f'
+  conditional_formatting:
+  - column: frequency
+    operator: '>='
+    targetValue: 2
+    colorScheme: '#34d399'
+  adhoc_filters: []
+  datasource: 9__table
+query_context: null
+cache_timeout: 600
+uuid: a3fb3d52-1451-4d41-9139-09dd0244bab7
+version: 1.0.0
+dataset_uuid: 4cfabe6e-b829-4f15-9af8-bd3084d4435c

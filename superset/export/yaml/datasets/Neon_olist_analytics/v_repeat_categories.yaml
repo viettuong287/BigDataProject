@@ -1,7 +1,7 @@
 table_name: v_repeat_categories
 main_dttm_col: null
-description: "View presentation.v_repeat_categories tr\xEAn Neon (t\u1EA7ng ng\u1EEF\
-  \ ngh\u0129a)"
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_repeat_categories\
+  \ tr\xEAn Neon Postgres"
 default_endpoint: null
 offset: 0
 cache_timeout: 600
@@ -31,7 +31,19 @@ columns:
   verbose_name: Doanh thu (BRL)
   is_dttm: false
   is_active: true
-  type: NUMERIC(23, 2)
+  type: NUMERIC
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: category_label
+  verbose_name: "Danh m\u1EE5c (h\u1EA1ng)"
+  is_dttm: false
+  is_active: true
+  type: TEXT
   advanced_data_type: null
   groupby: true
   filterable: true

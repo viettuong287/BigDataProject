@@ -21,14 +21,8 @@ params:
     optionName: "metric_c\u1ED9ng_d\u1ED3n_"
   groupby: []
   groupby_b: []
-  adhoc_filters:
-  - clause: WHERE
-    expressionType: SQL
-    sqlExpression: revenue_rank <= 25
-  adhoc_filters_b:
-  - clause: WHERE
-    expressionType: SQL
-    sqlExpression: revenue_rank <= 25
+  adhoc_filters: []
+  adhoc_filters_b: []
   seriesType: bar
   seriesTypeB: line
   yAxisIndex: 0
@@ -39,8 +33,8 @@ params:
   legendOrientation: top
   rich_tooltip: true
   markerEnabled: true
-  row_limit: 10000
-  row_limit_b: 10000
+  row_limit: 25
+  row_limit_b: 25
   truncate_metric: true
   zoomable: false
   x_axis_time_format: '%Y-%m'
@@ -49,6 +43,18 @@ params:
   show_valueB: true
   order_desc: true
   order_desc_b: true
+  timeseries_limit_metric:
+    expressionType: SQL
+    sqlExpression: SUM(revenue)
+    label: Doanh thu (BRL)
+    hasCustomLabel: true
+    optionName: metric_doanh_thu_brl_
+  timeseries_limit_metric_b:
+    expressionType: SQL
+    sqlExpression: SUM(revenue)
+    label: Doanh thu (BRL)
+    hasCustomLabel: true
+    optionName: metric_doanh_thu_brl_
   x_axis_sort: category_label
   x_axis_sort_asc: true
   xAxisLabelRotation: 45

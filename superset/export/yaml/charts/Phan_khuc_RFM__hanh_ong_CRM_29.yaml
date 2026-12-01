@@ -17,14 +17,13 @@ params:
   order_by_cols:
   - '["segment_order", true]'
   row_limit: 1000
+  page_length: 10
   server_page_length: 10
   include_search: true
   show_cell_bars: true
   allow_rearrange_columns: true
-  table_timestamp_format: '%Y-%m'
+  table_timestamp_format: '%Y-%m-%d'
   column_config:
-    rfm_segment:
-      d3NumberFormat: ',.2~f'
     customers:
       d3NumberFormat: ',.0f'
     pct_customers:
@@ -34,8 +33,6 @@ params:
     avg_frequency:
       d3NumberFormat: ',.2~f'
     avg_monetary:
-      d3NumberFormat: ',.2~f'
-    crm_action:
       d3NumberFormat: ',.2~f'
   conditional_formatting: []
   adhoc_filters: []

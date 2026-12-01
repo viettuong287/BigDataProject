@@ -14,6 +14,10 @@ FEATURE_FLAGS = {
     "DASHBOARD_NATIVE_FILTERS": True,
     "DASHBOARD_CROSS_FILTERS": True,
     "ENABLE_TEMPLATE_PROCESSING": True,
+    "ALLOW_ADHOC_SUBQUERY": True,
+    "DRILL_BY": True,
+    "DRILL_TO_DETAIL": True,
+    "ALLOW_FULL_CSV_EXPORT": True,
 }
 
 # Cache kết quả truy vấn chart 10 phút: lần mở dashboard thứ 2 không phải hỏi lại Neon.
@@ -26,6 +30,9 @@ DATA_CACHE_CONFIG = {
 TALISMAN_ENABLED = False
 WTF_CSRF_TIME_LIMIT = None
 ROW_LIMIT = 50000
+DEFAULT_SQLLAB_LIMIT = 5000
+DISPLAY_MAX_ROW = 50000
+SQL_MAX_ROW = 200000
 
 # Giao diện tiếng Việt mặc định; bản dịch "vi" do superset/i18n/build_catalog.py biên dịch lúc build image.
 # Giữ English trong bộ chọn ngôn ngữ (cờ ở góc phải thanh menu).

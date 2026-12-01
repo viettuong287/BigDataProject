@@ -50,7 +50,7 @@ params:
   x_axis_time_format: '%Y-%m'
   color_scheme: olistInsight
   show_value: false
-  show_valueB: true
+  show_valueB: false
   order_desc: true
   order_desc_b: true
   time_grain_sqla: P1M

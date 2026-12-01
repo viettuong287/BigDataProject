@@ -14,9 +14,10 @@
     "trend_mom": 49,
     "kpi_table": 11,
     "cat_pareto": 12,
-    "cat_season": 13,
+    "cat_season": 81,
     "cat_freight": 50,
     "cat_trend": 15,
+    "cat_table": 82,
     "geo_map": 16,
     "geo_bubble": 51,
     "geo_late": 18,
@@ -38,6 +39,7 @@
     "sel_watch": 79,
     "sel_pareto": 57,
     "sel_bubble": 58,
+    "sel_all_table": 83,
     "sel_watch_table": 59,
     "rev_late": 60,
     "rev_delay": 61,
@@ -46,11 +48,15 @@
     "pay_pie": 63,
     "pay_table": 64,
     "hints": 44,
-    "load_log": 45
+    "load_log": 45,
+    "lookup_orders": 84,
+    "lookup_items": 85,
+    "lookup_customers": 86
   },
   "datasets": {
     "v_kpi_monthly": 11,
     "v_orders": 12,
+    "v_all_orders": 28,
     "v_category_pareto": 13,
     "v_category_seasonality": 14,
     "v_category_monthly": 15,
@@ -70,7 +76,31 @@
     "v_payment_mix": 24,
     "v_decision_hints": 25,
     "v_load_log": 26,
-    "v_kpi_overview": 27
+    "v_kpi_overview": 27,
+    "gold.fact_orders": 29,
+    "gold.fact_order_items": 30,
+    "gold.agg_sales_monthly": 31,
+    "gold.agg_category_monthly": 32,
+    "gold.agg_customer_state": 33,
+    "gold.agg_seller_performance": 34,
+    "gold.agg_customer_rfm": 35,
+    "analytics.kpi_monthly": 36,
+    "analytics.category_pareto": 37,
+    "analytics.category_seasonality": 38,
+    "analytics.state_logistics": 39,
+    "analytics.insight_distance": 40,
+    "analytics.rfm_scores": 41,
+    "analytics.customer_segments": 42,
+    "analytics.cluster_profile": 43,
+    "analytics.repeat_profile": 44,
+    "analytics.repeat_categories": 45,
+    "analytics.repeat_states": 46,
+    "analytics.seller_pareto": 47,
+    "analytics.seller_watchlist": 48,
+    "analytics.insight_late_vs_review": 49,
+    "analytics.delay_vs_review": 50,
+    "analytics.payment_mix": 51,
+    "analytics.load_log": 52
   },
   "filters": [
     "NATIVE_FILTER-01monthdate",
@@ -88,6 +118,7 @@
     "TAB-t4",
     "TAB-t5",
     "TAB-t6",
-    "TAB-t7"
+    "TAB-t7",
+    "TAB-t8"
   ]
 }

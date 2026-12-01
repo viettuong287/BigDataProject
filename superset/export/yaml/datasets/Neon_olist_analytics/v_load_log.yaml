@@ -1,7 +1,7 @@
 table_name: v_load_log
 main_dttm_col: loaded_at
-description: "View presentation.v_load_log tr\xEAn Neon (t\u1EA7ng ng\u1EEF ngh\u0129\
-  a)"
+description: "View t\u1EA7ng ng\u1EEF ngh\u0129a tr\xECnh b\xE0y presentation.v_load_log\
+  \ tr\xEAn Neon Postgres"
 default_endpoint: null
 offset: 0
 cache_timeout: 600

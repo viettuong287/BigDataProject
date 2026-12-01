@@ -42,7 +42,16 @@ params:
     hasCustomLabel: true
     optionName: metric_doanh_thu_brl_
   datasource: 15__table
-query_context: null
+query_context: '{"datasource":{"id":15,"type":"table"},"force":false,"queries":[{"filters":[{"col":"month_date","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"time_grain_sqla":"P1M","having":"","where":""},"applied_time_extras":{},"columns":[{"timeGrain":"P1M","columnType":"BASE_AXIS","sqlExpression":"month_date","label":"month_date","expressionType":"SQL"},"category"],"metrics":[{"expressionType":"SQL","hasCustomLabel":true,"label":"Doanh
+  thu (BRL)","optionName":"metric_doanh_thu_brl_","sqlExpression":"SUM(revenue)"}],"orderby":[[{"expressionType":"SQL","hasCustomLabel":true,"label":"Doanh
+  thu (BRL)","optionName":"metric_doanh_thu_brl_","sqlExpression":"SUM(revenue)"},false]],"annotation_layers":[],"row_limit":10000,"series_columns":["category"],"series_limit":6,"series_limit_metric":{"expressionType":"SQL","hasCustomLabel":true,"label":"Doanh
+  thu (BRL)","optionName":"metric_doanh_thu_brl_","sqlExpression":"SUM(revenue)"},"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"time_offsets":[],"post_processing":[{"operation":"pivot","options":{"index":["month_date"],"columns":["category"],"aggregates":{"Doanh
+  thu (BRL)":{"operator":"mean"}},"drop_missing_columns":true}},{"operation":"rename","options":{"columns":{"Doanh
+  thu (BRL)":null},"level":0,"inplace":true}},{"operation":"flatten"}]}],"form_data":{"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","expressionType":"SIMPLE","operator":"TEMPORAL_RANGE","subject":"month_date"}],"cache_timeout":600,"color_scheme":"olistInsight","datasource":"15__table","groupby":["category"],"legendOrientation":"top","markerEnabled":true,"metrics":[{"expressionType":"SQL","hasCustomLabel":true,"label":"Doanh
+  thu (BRL)","optionName":"metric_doanh_thu_brl_","sqlExpression":"SUM(revenue)"}],"only_total":true,"order_desc":true,"rich_tooltip":true,"row_limit":10000,"series_limit":6,"series_limit_metric":{"expressionType":"SQL","hasCustomLabel":true,"label":"Doanh
+  thu (BRL)","optionName":"metric_doanh_thu_brl_","sqlExpression":"SUM(revenue)"},"show_legend":true,"slice_id":15,"time_grain_sqla":"P1M","truncate_metric":true,"viz_type":"echarts_timeseries_line","x_axis":"month_date","x_axis_time_format":"%Y-%m","y_axis_format":",.0f","zoomable":false,"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
 cache_timeout: 600
 uuid: e6aac108-8d69-47a6-af80-481e9bf63a07
 version: 1.0.0

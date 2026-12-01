@@ -1,0 +1,65 @@
+slice_name: "B\u1EA3ng tra c\u1EE9u 74 danh m\u1EE5c s\u1EA3n ph\u1EA9m (doanh thu,\
+  \ ph\xED v\u1EADn chuy\u1EC3n & nh\xF3m Pareto)"
+description: "Ngu\u1ED3n: presentation.v_category_pareto"
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - revenue_rank
+  - category
+  - pareto_class
+  - orders
+  - items
+  - revenue
+  - avg_price
+  - freight
+  - freight_to_revenue_pct
+  - revenue_share_pct
+  - cumulative_share_pct
+  order_by_cols:
+  - '["revenue_rank", true]'
+  row_limit: 100
+  page_length: 15
+  server_page_length: 15
+  include_search: true
+  show_cell_bars: true
+  allow_rearrange_columns: true
+  table_timestamp_format: '%Y-%m-%d'
+  column_config:
+    revenue_rank:
+      d3NumberFormat: ',.0f'
+    orders:
+      d3NumberFormat: ',.0f'
+    items:
+      d3NumberFormat: ',.0f'
+    revenue:
+      d3NumberFormat: ',.0f'
+    avg_price:
+      d3NumberFormat: ',.2f'
+    freight:
+      d3NumberFormat: ',.0f'
+    freight_to_revenue_pct:
+      d3NumberFormat: ',.2~f'
+    revenue_share_pct:
+      d3NumberFormat: ',.2~f'
+    cumulative_share_pct:
+      d3NumberFormat: ',.2~f'
+  conditional_formatting:
+  - column: freight_to_revenue_pct
+    operator: '>'
+    targetValue: 20
+    colorScheme: '#f87171'
+  - column: revenue_rank
+    operator: <=
+    targetValue: 10
+    colorScheme: '#34d399'
+  adhoc_filters: []
+  datasource: 13__table
+query_context: null
+cache_timeout: 600
+uuid: 3e9902ae-e81e-45ca-a59b-67e4002c82f6
+version: 1.0.0
+dataset_uuid: 59ee4502-2859-43d2-a81b-c9d3c0e276bd
