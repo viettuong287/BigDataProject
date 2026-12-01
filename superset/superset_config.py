@@ -44,12 +44,79 @@ DEFAULT_UI_LOCALE = "vi"
 
 
 def FLASK_APP_MUTATOR(app):  # noqa: N802
+    from datetime import datetime, timedelta
+    import importlib
     from flask import request, session
 
     @app.before_request
     def _default_ui_locale():
         if "locale" not in session and not request.path.startswith(("/static/", "/health")):
             session["locale"] = DEFAULT_UI_LOCALE
+
+    # Dữ liệu Olist nằm trong khung 2017-01-01 → 2018-08-29 (mốc trên loại trừ: 2018-08-30).
+    # Khi người dùng chọn preset tương đối (Ngày qua, Tuần qua, Tháng qua, Quý qua, Năm qua...)
+    # vốn tính theo đồng hồ hiện tại (2026) hoặc chọn ngoài khung, neo khoảng thời gian về cuối tập
+    # dữ liệu (giữ nguyên độ dài khoảng) để truy vấn luôn trả về dữ liệu thật thay vì trống.
+    olist_min = datetime(2017, 1, 1)
+    olist_max = datetime(2018, 8, 30)
+
+    import superset.utils.date_parser as dp
+
+    if not getattr(dp.get_since_until, "_olist_patched", False):
+        _orig_get_since_until = dp.get_since_until
+
+        def _olist_get_since_until(*args, **kwargs):
+            since, until = _orig_get_since_until(*args, **kwargs)
+            if since is None and until is None:
+                return None, None
+            out_high = since is not None and since >= olist_max
+            out_low = until is not None and until <= olist_min
+            if out_high or out_low:
+                if since is not None and until is not None:
+                    span = max(until - since, timedelta(days=1))
+                    new_until = olist_max
+                    new_since = max(olist_min, olist_max - span)
+                    if new_since >= new_until:
+                        new_since = olist_max - timedelta(days=1)
+                    return new_since, new_until
+                if out_high:
+                    return olist_max - timedelta(days=30), olist_max
+                return olist_min, olist_min + timedelta(days=30)
+            return since, until
+
+        _olist_get_since_until._olist_patched = True  # type: ignore[attr-defined]
+        dp.get_since_until = _olist_get_since_until
+        for mod_name in (
+            "superset.common.utils.time_range_utils",
+            "superset.common.query_object_factory",
+            "superset.common.query_context_processor",
+            "superset.models.helpers",
+            "superset.viz",
+            "superset.views.api",
+        ):
+            try:
+                mod = importlib.import_module(mod_name)
+                if hasattr(mod, "get_since_until"):
+                    setattr(mod, "get_since_until", _olist_get_since_until)
+            except Exception:  # noqa: BLE001
+                pass
+
+    from superset.models.helpers import ExploreMixin
+
+    if not getattr(ExploreMixin.get_time_filter, "_olist_patched", False):
+        _orig_get_time_filter = ExploreMixin.get_time_filter
+
+        def _olist_get_time_filter(self, time_col, start_dttm, end_dttm, *args, **kwargs):
+            # View tổng hợp theo tháng (month_date = ngày 01) cần nới start_dttm về mùng 1
+            # khi lọc khung ngắn ngày (Ngày qua / Tuần qua) để vẫn khớp dòng tháng tương ứng.
+            if getattr(time_col, "column_name", None) == "month_date" and start_dttm is not None and start_dttm.day > 1:
+                start_dttm = start_dttm.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+                if end_dttm is not None and end_dttm <= start_dttm:
+                    end_dttm = start_dttm + timedelta(days=1)
+            return _orig_get_time_filter(self, time_col, start_dttm, end_dttm, *args, **kwargs)
+
+        _olist_get_time_filter._olist_patched = True  # type: ignore[attr-defined]
+        ExploreMixin.get_time_filter = _olist_get_time_filter
 
 
 LANGUAGES = {

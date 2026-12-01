@@ -1,21 +1,21 @@
 slice_name: "T\u1EF7 l\u1EC7 giao tr\u1EC5 (%) v\xE0 \u0111i\u1EC3m \u0111\xE1nh gi\xE1\
   \ TB theo th\xE1ng"
-description: "Ngu\u1ED3n: presentation.v_kpi_monthly"
+description: "Ngu\u1ED3n: presentation.v_orders"
 certified_by: null
 certification_details: null
 viz_type: mixed_timeseries
 params:
   viz_type: mixed_timeseries
-  x_axis: month_date
+  x_axis: purchase_date
   metrics:
   - expressionType: SQL
-    sqlExpression: MAX(late_delivery_pct)
+    sqlExpression: 100.0 * AVG(late_flag)
     label: "% giao tr\u1EC5"
     hasCustomLabel: true
     optionName: "metric__giao_tr\u1EC5"
   metrics_b:
   - expressionType: SQL
-    sqlExpression: MAX(avg_review_score)
+    sqlExpression: AVG(review_score)
     label: "\u0110\xE1nh gi\xE1 TB"
     hasCustomLabel: true
     optionName: "metric_\u0111\xE1nh_gi\xE1_tb"
@@ -23,13 +23,13 @@ params:
   groupby_b: []
   adhoc_filters:
   - clause: WHERE
-    subject: month_date
+    subject: purchase_date
     operator: TEMPORAL_RANGE
     comparator: No filter
     expressionType: SIMPLE
   adhoc_filters_b:
   - clause: WHERE
-    subject: month_date
+    subject: purchase_date
     operator: TEMPORAL_RANGE
     comparator: No filter
     expressionType: SIMPLE
@@ -54,9 +54,9 @@ params:
   order_desc: true
   order_desc_b: true
   time_grain_sqla: P1M
-  datasource: 11__table
+  datasource: 12__table
 query_context: null
 cache_timeout: 600
 uuid: f9e63d55-8daa-41a6-8a7f-76a1224331fe
 version: 1.0.0
-dataset_uuid: f21db043-e9c3-4b07-810d-e4fb226e9afe
+dataset_uuid: 5f023a25-e62c-495f-a53c-f190c6c3f714

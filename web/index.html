@@ -23,11 +23,11 @@
       <span>Olist <b>Insight</b></span>
     </a>
     <nav class="nav-links" aria-label="Điều hướng chính">
-      <a href="#tinh-nang">Tính năng</a>
-      <a href="#insight">Insight</a>
       <a href="#tra-cuu">Tra cứu</a>
+      <a href="#insight">Insight</a>
+      <a href="#demo-kiem-chung">Demo &amp; Kiểm chứng</a>
+      <a href="#tinh-nang">Tính năng</a>
       <a href="#pipeline">Pipeline</a>
-      <a href="#bang-gia">Bảng giá</a>
       <a href="#doi-ngu">Đội ngũ</a>
     </nav>
     <div class="nav-actions">
@@ -47,9 +47,9 @@
           và trình bày trên <b>Apache Superset</b> — kèm luật cảnh báo seller, giao trễ và khách sắp rời bỏ.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Xem dashboard 7 tab</a>
+          <a class="btn btn-primary" href="http://localhost:8088/superset/dashboard/olist-presentation/" target="_blank" rel="noopener">Xem dashboard 8 tab</a>
           <a class="btn btn-ghost" href="#tra-cuu">Tra cứu dữ liệu</a>
-          <a class="btn btn-ghost" href="#pipeline">Cách hệ thống chạy</a>
+          <a class="btn btn-ghost" href="#demo-kiem-chung">Kịch bản Demo</a>
         </div>
         <ul class="hero-facts" id="hero-facts">
           <li><b data-k="rows">–</b><span>dòng đã nạp</span></li>
@@ -111,81 +111,6 @@
         <li class="badge glass ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span id="b-tables">23/23</span>&nbsp;bảng khớp Parquet</li>
         <li class="badge glass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dựng lại bằng script</li>
       </ul>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="section" id="tinh-nang">
-      <header class="section-head">
-        <span class="eyebrow">Tính năng</span>
-        <h2>Mọi thứ cần để đi từ bảng tổng hợp đến hành động</h2>
-        <p>Không chạy lại Spark, không tự tính lại số: mỗi con số trên dashboard đều truy về bảng Analytics/gold trên Neon.</p>
-      </header>
-      <div class="grid features">
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></div>
-          <h3>Nạp Parquet → Neon</h3>
-          <p>Loader Python dùng <code>COPY FROM STDIN</code>, giữ đúng kiểu Spark, tạo khoá chính, index và ghi nhật ký <code>load_log</code>.</p>
-          <span class="meta" id="f-load">23 bảng · 505.592 dòng</span>
-        </article>
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></div>
-          <h3>Tầng ngữ nghĩa SQL</h3>
-          <p>22 view trong schema <code>presentation</code> định nghĩa KPI một lần, thêm nhãn, vùng, mã ISO bang — có version control.</p>
-          <span class="meta" id="f-inv">25 bảng · 22 view</span>
-        </article>
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div>
-          <h3>Dashboard 7 tab, 45 chart</h3>
-          <p>Tổng quan, danh mục &amp; mùa vụ, bản đồ Brazil, RFM, seller, giao trễ &amp; thanh toán — dựng hoàn toàn bằng REST API.</p>
-          <span class="meta">Superset 4.1.2 · tái lập bằng code</span>
-        </article>
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></div>
-          <h3>7 bộ lọc native</h3>
-          <p>Thời gian, bang, vùng, danh mục, phân khúc RFM, phương thức thanh toán, bang seller — phạm vi tự tính theo cột.</p>
-          <span class="meta">Lọc chéo toàn dashboard</span>
-        </article>
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div>
-          <h3>Gợi ý quyết định</h3>
-          <p>View <code>v_decision_hints</code> gồm luật, ngưỡng và hành động đề xuất để nhóm Decision/Action đọc trực tiếp bằng SQL.</p>
-          <span class="meta" id="f-hints">7 luật · 75 seller mức ĐỎ</span>
-        </article>
-        <article class="card glass">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></div>
-          <h3>Mở rộng ×10 vẫn nhanh</h3>
-          <p>Thử nghiệm 1,12 triệu dòng trên Neon: truy vấn thô tăng tuyến tính, còn view tổng hợp giữ nguyên độ trễ.</p>
-          <span class="meta" id="f-scale">47 → 507 ms thô · 1,1 ms view</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- INSIGHT -->
-    <section class="section" id="insight">
-      <header class="section-head">
-        <span class="eyebrow">Insight từ dữ liệu thật</span>
-        <h2>Những gì dashboard nói với ban điều hành</h2>
-        <p>Số liệu bên dưới được xuất trực tiếp từ Neon lúc <span id="gen-at">–</span>. <b>Bấm vào bất kỳ mục nào</b> để tra cứu chi tiết ngay bên dưới.</p>
-      </header>
-      <div class="grid insights">
-        <article class="card glass">
-          <h3>Top danh mục theo doanh thu</h3>
-          <ul class="bars interactive-list" id="ins-cat"></ul>
-        </article>
-        <article class="card glass">
-          <h3>Bang dẫn đầu &amp; tỷ lệ giao trễ</h3>
-          <ul class="bars interactive-list" id="ins-state"></ul>
-        </article>
-        <article class="card glass">
-          <h3>Phân khúc khách hàng RFM</h3>
-          <div class="stack" id="ins-rfm"></div>
-          <ul class="stack-legend interactive-list" id="ins-rfm-l"></ul>
-        </article>
-        <article class="card glass">
-          <h3>Cảnh báo &amp; gợi ý quyết định (7 luật)</h3>
-          <ol class="hints interactive-list" id="ins-hints"></ol>
-        </article>
-      </div>
     </section>
 
     <!-- UNIVERSAL SEARCH & LOOKUP -->
@@ -276,6 +201,151 @@
       </div>
     </section>
 
+    <!-- INSIGHT -->
+    <section class="section" id="insight">
+      <header class="section-head">
+        <span class="eyebrow">Insight từ dữ liệu thật</span>
+        <h2>Những gì hệ thống nói với ban điều hành</h2>
+        <p>Số liệu bên dưới được xuất trực tiếp từ Neon lúc <span id="gen-at">–</span>. <b>Bấm vào bất kỳ mục nào</b> để tra cứu chi tiết ngay phía trên.</p>
+      </header>
+      <div class="grid insights">
+        <article class="card glass">
+          <h3>Top danh mục theo doanh thu</h3>
+          <ul class="bars interactive-list" id="ins-cat"></ul>
+        </article>
+        <article class="card glass">
+          <h3>Bang dẫn đầu &amp; tỷ lệ giao trễ</h3>
+          <ul class="bars interactive-list" id="ins-state"></ul>
+        </article>
+        <article class="card glass">
+          <h3>Phân khúc khách hàng RFM</h3>
+          <div class="stack" id="ins-rfm"></div>
+          <ul class="stack-legend interactive-list" id="ins-rfm-l"></ul>
+        </article>
+        <article class="card glass">
+          <h3>Cảnh báo &amp; gợi ý quyết định (7 luật)</h3>
+          <ol class="hints interactive-list" id="ins-hints"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEMO & VERIFICATION -->
+    <section class="section" id="demo-kiem-chung">
+      <header class="section-head">
+        <span class="eyebrow">Demo &amp; Kiểm chứng</span>
+        <h2>Kịch bản Demo &amp; Kiểm chứng 19 số neo</h2>
+        <p>Chạy thử các tình huống lọc &amp; tra cứu trực tiếp trên 505 nghìn dòng thật và đối chiếu bộ chỉ số kiểm chứng đồ án.</p>
+      </header>
+      <div class="grid demo-grid">
+        <article class="demo-card glass">
+          <h3>Kịch bản Demo lọc &amp; tra cứu nhanh</h3>
+          <p class="demo-sub">Bấm bất kỳ kịch bản nào để nhảy tới thanh Tra cứu và lọc dữ liệu thật tức thì</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-demo-q="2017-11" data-demo-type="all">
+              <b>2017-11 · Black Friday</b>
+              <small>Đỉnh doanh thu R$ 1,004 tr (+52,06% MoM) · 7.421 đơn</small>
+            </button>
+            <button type="button" class="demo-btn" data-demo-q="art" data-demo-type="all">
+              <b>art · Danh mục nhỏ (#45/74)</b>
+              <small>Nghệ thuật &amp; tranh — kiểm chứng không bị cắt Top 25</small>
+            </button>
+            <button type="button" class="demo-btn" data-demo-q="AC" data-demo-type="all">
+              <b>AC · Bang ít seller (Acre)</b>
+              <small>Vùng Norte — đối chiếu tỷ lệ giao trễ &amp; phí vận chuyển</small>
+            </button>
+            <button type="button" class="demo-btn warn" data-demo-q="ĐỎ" data-demo-type="sellers">
+              <b>ĐỎ · Seller vi phạm SLA</b>
+              <small>75/153 seller watchlist vi phạm ≥ 2 tiêu chí cần xử lý</small>
+            </button>
+          </div>
+        </article>
+
+        <article class="demo-card glass featured">
+          <span class="tag">100% ĐẠT</span>
+          <h3>Kiểm chứng chất lượng &amp; mở rộng ×10</h3>
+          <p class="demo-sub">Số liệu đối chiếu trực tiếp từ Neon Postgres &amp; thử nghiệm tải</p>
+          <ul class="demo-metrics">
+            <li><span>Đối khớp dữ liệu Parquet</span><b id="v-tables">23/23 bảng khớp Parquet</b></li>
+            <li><span>Kiểm tra số neo (Anchor Checks)</span><b id="v-anchors">19/19 số neo ĐẠT</b></li>
+            <li><span>Bộ kiểm thử tự động Playwright</span><b id="v-qa">41/41 ca QA PASS</b></li>
+            <li><span>Mở rộng ×10 (1,12 triệu dòng)</span><b id="v-scale">47 → 507 ms thô · 1,1 ms view</b></li>
+            <li><span>Độ trễ truy vấn (21 query)</span><b id="v-latency">1,36 ms server · 172,4 ms client</b></li>
+          </ul>
+          <span class="meta">Đọc trực tiếp từ <code>data/kpi.json</code></span>
+        </article>
+
+        <article class="demo-card glass">
+          <h3>Tái lập bằng Docker &amp; Mã nguồn</h3>
+          <p class="demo-sub">Dựng lại toàn bộ kho dữ liệu, tầng ngữ nghĩa, Superset và QA bằng script</p>
+          <div class="demo-cmds">
+            <div class="cmd-item">
+              <span>1. Nạp Parquet → Neon &amp; kiểm chứng 19 số neo</span>
+              <code>docker compose run --rm tools python loader/load_to_neon.py</code>
+            </div>
+            <div class="cmd-item">
+              <span>2. Dựng Superset 8 tab, 50 chart bằng REST API</span>
+              <code>docker compose run --rm tools python superset/build_dashboard.py</code>
+            </div>
+            <div class="cmd-item">
+              <span>3. Chạy 41 ca kiểm thử QA tự động</span>
+              <code>powershell -ExecutionPolicy Bypass -File scripts\qa_run.ps1</code>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/viettuong287/BigDataProject" target="_blank" rel="noopener">Xem mã nguồn trên GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="tinh-nang">
+      <header class="section-head">
+        <span class="eyebrow">Tính năng</span>
+        <h2>Mọi thứ cần để đi từ bảng tổng hợp đến hành động</h2>
+        <p>Không chạy lại Spark, không tự tính lại số: mỗi con số trên dashboard đều truy về bảng Analytics/gold trên Neon.</p>
+      </header>
+      <div class="grid features">
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></div>
+          <h3>Nạp Parquet → Neon</h3>
+          <p>Loader Python dùng <code>COPY FROM STDIN</code>, giữ đúng kiểu Spark, tạo khoá chính, index và ghi nhật ký <code>load_log</code>.</p>
+          <span class="meta" id="f-load">23 bảng · 505.592 dòng</span>
+        </article>
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></div>
+          <h3>23 view SQL ngữ nghĩa</h3>
+          <p>23 view trong schema <code>presentation</code> định nghĩa KPI một lần, thêm nhãn, vùng, mã ISO bang — đăng ký đủ 47 tập dữ liệu &amp; 6 truy vấn SQL Lab mẫu.</p>
+          <div class="meta-row">
+            <span class="meta" id="f-inv">25 bảng · 23 view trên Neon</span>
+            <span class="meta">47 tập dữ liệu · 6 truy vấn SQL Lab</span>
+          </div>
+        </article>
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div>
+          <h3>Dashboard 8 tab, 50 chart</h3>
+          <p>Tổng quan, danh mục &amp; mùa vụ, bản đồ Brazil, RFM, seller, giao trễ, gợi ý quyết định và tab Tra cứu dữ liệu trực tiếp — dựng hoàn toàn bằng REST API.</p>
+          <span class="meta">Superset 4.1.2 · tái lập bằng code</span>
+        </article>
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></div>
+          <h3>8 bộ lọc native</h3>
+          <p>Bao gồm bộ lọc chọn nhanh theo <code>Tháng</code>, phân cấp <code>Vùng → Bang</code>, danh mục, phân khúc RFM, thanh toán, bang seller và lọc chéo an toàn.</p>
+          <span class="meta">Lọc chéo toàn dashboard</span>
+        </article>
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div>
+          <h3>Gợi ý quyết định</h3>
+          <p>View <code>v_decision_hints</code> gồm luật, ngưỡng và hành động đề xuất để nhóm Decision/Action đọc trực tiếp bằng SQL.</p>
+          <span class="meta" id="f-hints">7 luật · 75 seller mức ĐỎ</span>
+        </article>
+        <article class="card glass">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></div>
+          <h3>Mở rộng ×10 vẫn nhanh</h3>
+          <p>Thử nghiệm 1,12 triệu dòng trên Neon: truy vấn thô tăng tuyến tính, còn view tổng hợp giữ nguyên độ trễ.</p>
+          <span class="meta" id="f-scale">47 → 507 ms thô · 1,1 ms view</span>
+        </article>
+      </div>
+    </section>
+
     <!-- PIPELINE -->
     <section class="section" id="pipeline">
       <header class="section-head">
@@ -287,60 +357,11 @@
         <li class="step"><span class="n">1</span><b>Processing</b><small>Spark → bảng gold</small></li>
         <li class="step"><span class="n">2</span><b>Analytics</b><small>Spark SQL + K-Means</small></li>
         <li class="step ours"><span class="n">3</span><b>Parquet → Neon</b><small>COPY · 23 bảng</small></li>
-        <li class="step ours"><span class="n">4</span><b>Semantic layer</b><small>22 view SQL</small></li>
-        <li class="step ours"><span class="n">5</span><b>Superset</b><small>7 tab · 45 chart</small></li>
+        <li class="step ours"><span class="n">4</span><b>Semantic layer</b><small>23 view SQL</small></li>
+        <li class="step ours"><span class="n">5</span><b>Superset</b><small>8 tab · 50 chart</small></li>
         <li class="step"><span class="n">6</span><b>Decision / Action</b><small>v_decision_hints</small></li>
       </ol>
       <p class="pipe-note"><span class="sw sw-ours"></span> Phần do nhóm Presentation phụ trách</p>
-    </section>
-
-    <!-- PRICING -->
-    <section class="section" id="bang-gia">
-      <header class="section-head">
-        <span class="eyebrow">Bảng giá</span>
-        <h2>Chọn quy mô triển khai phù hợp</h2>
-        <p>Bảng giá minh hoạ cho kịch bản thương mại hoá; bản đồ án chạy hoàn toàn trên gói miễn phí.</p>
-      </header>
-      <div class="grid pricing">
-        <article class="plan glass">
-          <h3>Học tập</h3>
-          <p class="price"><b>0đ</b><span>/tháng</span></p>
-          <p class="plan-sub">Cho lớp học và đồ án</p>
-          <ul>
-            <li>Neon Free · 0,25 CU · 1 GiB/branch</li>
-            <li>Superset chạy Docker cục bộ</li>
-            <li>Dữ liệu mẫu Olist 2016–2018</li>
-            <li>Dashboard 7 tab dựng sẵn</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://github.com/viettuong287/BigDataProject" target="_blank" rel="noopener">Tải mã nguồn</a>
-        </article>
-        <article class="plan glass featured">
-          <span class="tag">Phổ biến</span>
-          <h3>Nhóm phân tích</h3>
-          <p class="price"><b>490.000đ</b><span>/tháng</span></p>
-          <p class="plan-sub">Cho đội vận hành 5–20 người</p>
-          <ul>
-            <li>Neon Launch · autoscale tới 4 CU</li>
-            <li>Superset có cache Redis, SSO</li>
-            <li>Nạp dữ liệu hằng ngày theo lịch</li>
-            <li>Cảnh báo seller qua email</li>
-            <li>Hỗ trợ trong giờ hành chính</li>
-          </ul>
-          <a class="btn btn-primary" href="#doi-ngu">Liên hệ dùng thử</a>
-        </article>
-        <article class="plan glass">
-          <h3>Doanh nghiệp</h3>
-          <p class="price"><b>Liên hệ</b></p>
-          <p class="plan-sub">Cho sàn TMĐT quy mô lớn</p>
-          <ul>
-            <li>Neon Scale · read replica, branching</li>
-            <li>Loader chạy cùng region dữ liệu</li>
-            <li>Luật quyết định tuỳ chỉnh</li>
-            <li>SLA 99,9% và hỗ trợ 24/7</li>
-          </ul>
-          <a class="btn btn-ghost" href="#doi-ngu">Trao đổi với nhóm</a>
-        </article>
-      </div>
     </section>
   </main>
 

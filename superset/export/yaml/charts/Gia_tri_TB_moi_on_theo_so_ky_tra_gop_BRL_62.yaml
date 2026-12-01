@@ -1,6 +1,6 @@
 slice_name: "Gi\xE1 tr\u1ECB TB m\u1ED7i \u0111\u01A1n theo s\u1ED1 k\u1EF3 tr\u1EA3\
   \ g\xF3p (BRL)"
-description: "Ngu\u1ED3n: presentation.v_payment_mix"
+description: "Ngu\u1ED3n: presentation.v_orders"
 certified_by: null
 certification_details: null
 viz_type: echarts_timeseries_bar
@@ -9,12 +9,17 @@ params:
   x_axis: installment_label
   metrics:
   - expressionType: SQL
-    sqlExpression: SUM(gmv) / NULLIF(SUM(orders), 0)
+    sqlExpression: AVG(order_value)
     label: "Gi\xE1 tr\u1ECB TB/\u0111\u01A1n (BRL)"
     hasCustomLabel: true
     optionName: "metric_gi\xE1_tr\u1ECB_tb_\u0111\u01A1n_brl_"
   groupby: []
-  adhoc_filters: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: purchase_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
   row_limit: 10
   truncate_metric: true
   show_legend: false
@@ -32,9 +37,9 @@ params:
   orientation: vertical
   show_value: true
   xAxisLabelRotation: 45
-  datasource: 24__table
+  datasource: 12__table
 query_context: null
 cache_timeout: 600
 uuid: 580fead4-6954-4331-bddd-25d413a41245
 version: 1.0.0
-dataset_uuid: b55f3a1f-fda1-4719-a359-6d7a3d783d02
+dataset_uuid: 5f023a25-e62c-495f-a53c-f190c6c3f714

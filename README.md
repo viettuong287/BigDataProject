@@ -4,7 +4,7 @@
 
 Nhận output Parquet của nhóm Analytics (bộ dữ liệu thương mại điện tử Olist, Brazil, 2016–2018), nạp vào
 **Neon Postgres** (serverless, AWS Singapore), xây **tầng ngữ nghĩa** bằng view SQL và trình bày trên dashboard
-**Apache Superset** (7 tab, 45 chart, 7 bộ lọc native, có mục *Gợi ý quyết định* nối sang giai đoạn Decision/Action).
+**Apache Superset** (8 tab, 50 chart, 8 bộ lọc native, 47 tập dữ liệu, 6 truy vấn SQL Lab mẫu, có mục *Gợi ý quyết định* nối sang giai đoạn Decision/Action) kèm cổng **Web Universal Lookup** (`http://localhost:8090/#tra-cuu`).
 Toàn bộ chạy bằng Docker, dựng lại được bằng script — không cần cài Python lên máy.
 
 ![Dashboard – tab tổng quan](evidence/dashboard_tab1_tong_quan_xu_huong.png)
@@ -22,7 +22,7 @@ flowchart LR
 | | Nội dung |
 |---|---|
 | **Bắt đầu (input)** | `data/analytics/<bảng>/part-*.parquet` (16 bảng, 8 MB) và `data/gold/` (7 bảng, 35 MB, fact phân vùng `purchase_year/purchase_month`) do nhóm Analytics bàn giao — xem `docs/upstream/ANALYTICS_HANDOVER.md`. Repo đã chứa sẵn bản sao, không cần repo khác. |
-| **Kết thúc (output)** | (1) 25 bảng (23 nạp từ Parquet + `analytics.load_log` + `presentation.dim_state`) và 22 view trên Neon; (2) dashboard Superset tại `http://localhost:8088`; (3) view `presentation.v_decision_hints` (luật + ngưỡng + hành động) để nhóm Decision/Action đọc bằng SQL. |
+| **Kết thúc (output)** | (1) 25 bảng (23 nạp từ Parquet + `analytics.load_log` + `presentation.dim_state`) và **23 view** trên Neon (**47 tập dữ liệu**, **6 truy vấn SQL Lab mẫu**); (2) dashboard Superset (**8 tab, 50 chart, 8 bộ lọc native**) tại `http://localhost:8088`; (3) cổng **Web Universal Lookup** (`http://localhost:8090/#tra-cuu`, service `web-api` + `scripts/web_lookup_api.py` tra cứu 505k+ dòng Parquet trong RAM); (4) view `presentation.v_decision_hints` (luật + ngưỡng + hành động) để nhóm Decision/Action đọc bằng SQL. |
 | **Không làm** | Không chạy lại Spark, không sửa số liệu Analytics; mọi KPI hiển thị đều truy về bảng Analytics/gold và được đối chiếu số neo. |
 
 Sơ đồ chi tiết: [`docs/architecture.md`](docs/architecture.md) · ảnh PNG: [`docs/architecture.png`](docs/architecture.png).
@@ -49,6 +49,7 @@ Sơ đồ chi tiết: [`docs/architecture.md`](docs/architecture.md) · ảnh PN
 | **View SQL** (`sql/10_presentation_views.sql`) | Semantic layer: mỗi view phục vụ một nhóm chart, thêm nhãn, mã ISO bang, luật cảnh báo | Logic KPI nằm trong SQL có version control; dashboard không tự tính lại số |
 | **Apache Superset 4.1.2** (Docker) | Dashboard, chart, bộ lọc native, cache kết quả | Mã nguồn mở, REST API cho phép **dựng dashboard bằng code** (tái lập), có Country Map Brazil |
 | **Postgres 16** (`superset-db`) | Metadata của Superset | SQLite khoá ghi toàn cục, làm các chart tải song song phải xếp hàng |
+| **Web Universal Lookup** (`web` + `web-api`) | Cổng trình bày & tra cứu toàn sàn (`nginx:1.27-alpine` `:8090` proxy `/api/` sang `scripts/web_lookup_api.py` `:8091`) | Nạp 505.592 dòng Parquet vào RAM để tìm kiếm & drill-down tức thì (< 5 ms), không làm tải nặng Neon |
 | **Playwright** (Docker) | Chụp ảnh minh chứng, đo thời gian tải dashboard và từng chart | Tự động, chạy lại được |
 
 ## 4. Cấu trúc repo
@@ -69,8 +70,8 @@ Sơ đồ chi tiết: [`docs/architecture.md`](docs/architecture.md) · ảnh PN
 │   ├── templates/          # tail_js_custom_extra.html: font + CSS chung (thanh menu, trang đăng nhập)
 │   ├── i18n/               # bản dịch tiếng Việt cho giao diện Superset (messages.po + build_catalog.py)
 │   └── export/             # ZIP + YAML export dashboard, build_info.json
-├── scripts/                # đo latency, thí nghiệm scale, chụp ảnh, vẽ sơ đồ, kiểm kê Neon
-├── web/                    # landing page tĩnh (nginx :8090); data/kpi.json xuất từ Neon
+├── scripts/                # đo latency, thí nghiệm scale, web_lookup_api.py, chụp ảnh, vẽ sơ đồ, QA
+├── web/                    # cổng Olist Insight + tra cứu toàn sàn (nginx :8090 → web-api :8091); data/kpi.json xuất từ Neon
 ├── evidence/               # log, CSV/MD số liệu, ảnh chụp
 ├── report/                 # báo cáo đồ án (docx/pdf) và script sinh báo cáo
 ├── docker-compose.yml
@@ -160,25 +161,28 @@ docker compose run --rm screenshots python scripts/render_diagrams.py  # PNG sơ
 powershell -ExecutionPolicy Bypass -File scripts\qa_run.ps1          # kiểm thử QA tự động → evidence/qa_test_cases.md
 ```
 
-**Kiểm thử QA** (`scripts/qa_run.ps1` → `scripts/qa_check.py`, Playwright): đăng nhập/sai mật khẩu, 7 tab ở 1440 và
+**Kiểm thử QA** (`scripts/qa_run.ps1` → `scripts/qa_check.py`, Playwright): **41/41 ca QA PASS** — đăng nhập/sai mật khẩu, 8 tab (gồm Tab 8 Tra cứu dữ liệu) ở 1440 và
 1280 px (chart lỗi, lỗi console, thẻ KPI chồng chữ đo bằng hình học), 6 kịch bản bộ lọc + xoá lọc + chọn lọc trên giao diện
 (kiểm giá trị qua response `/api/v1/chart/data`), đổi ngôn ngữ vi↔en tại chỗ trên dashboard/trang chủ/danh sách/SQL Lab,
 link logo và "Trang giới thiệu", landing page (JS, `kpi.json`, live replay, link, 390 px), ZIP export/import,
 `docker compose config` và lệnh README. Bảng kết quả: `evidence/qa_test_cases.md`.
 
-**Bước 4 – landing page giới thiệu (tuỳ chọn):**
+**Bước 4 – cổng Web Olist Insight & Universal Lookup (tuỳ chọn):**
 
 ```powershell
 docker compose run --rm tools python scripts/export_landing_kpi.py   # xuất số liệu thật từ Neon → web/data/kpi.json
-docker compose up -d web                                             # nginx phục vụ web/ tại http://localhost:8090
+docker compose up -d web-api web                                     # service API tra cứu (:8091 nội bộ) + nginx (http://localhost:8090)
 docker compose run --rm screenshots python scripts/screenshot_landing.py  # ảnh desktop + mobile vào evidence/
 ```
 
-Mở **http://localhost:8090** – trang tĩnh tiếng Việt, phong cách glassmorphism, gồm: hero có biểu đồ *live replay*
+Mở **http://localhost:8090** – cổng trình bày học thuật & tra cứu tiếng Việt (glassmorphism), gồm: hero có biểu đồ *live replay*
 phát lại doanh thu/đơn hàng 20 tháng (2017-01→2018-08) từ `presentation.v_kpi_monthly` kèm 5 thẻ KPI cập nhật theo
-tháng; huy hiệu kiểm chứng (19/19 số neo, 23/23 bảng); 6 tính năng; insight thật (top danh mục, bang, phân khúc RFM,
-cảnh báo từ `v_decision_hints`); dải pipeline; bảng giá minh hoạ; footer thông tin nhóm. Trang chỉ đọc
-`web/data/kpi.json` (không giữ thông tin kết nối Neon) — chạy lại script xuất sau mỗi lần nạp để cập nhật số.
+tháng; huy hiệu kiểm chứng (19/19 số neo, 23/23 bảng); **Web Universal Lookup** tại `http://localhost:8090/#tra-cuu`
+(service `web-api` chạy `scripts/web_lookup_api.py` nạp toàn bộ **505.592 dòng Parquet trong RAM**, phục vụ tìm kiếm
+tức thì qua `/api/search` & drill-down đa chiều `/api/detail` cho đơn hàng, khách RFM, seller, sản phẩm, 74 danh mục,
+27 bang, KPI tháng, 7 luật cảnh báo; tự động dự phòng qua `web/data/kpi.json` nếu tắt `web-api`); insight tương tác (`#insight`);
+**Kịch bản Demo & Kiểm chứng 19 số neo** (`#demo-kiem-chung`); 6 tính năng (`#tinh-nang`); dải pipeline (`#pipeline`);
+footer thông tin nhóm (`#doi-ngu`). Chạy lại `export_landing_kpi.py` sau mỗi lần nạp để cập nhật `web/data/kpi.json`.
 
 Tắt hệ thống: `docker compose down` (thêm `-v` sẽ **xoá** metadata Superset; dữ liệu trên Neon không bị ảnh hưởng).
 
@@ -199,27 +203,28 @@ Mỗi bảng có `COMMENT` ghi grain và đường dẫn nguồn. Số dòng đ�
 | gold | fact_orders / fact_order_items | 99.441 / 112.650 | 1 đơn / 1 dòng sản phẩm | order_id / (order_id, order_item_id) |
 | gold | agg_sales_monthly / agg_category_monthly / agg_customer_state / agg_seller_performance / agg_customer_rfm | 24 / 1.282 / 27 / 3.053 / 94.983 | tháng / danh mục×tháng / bang / seller / khách | như grain |
 
-**Semantic layer (`presentation`)** – 22 view + bảng `dim_state` (tên bang, vùng, mã ISO `BR-XX` cho bản đồ):
-`v_kpi_monthly`, `v_orders` (đơn hợp lệ trong khung KPI, nguồn thẻ KPI có lọc), `v_kpi_overview`, `v_category_pareto`,
+**Semantic layer (`presentation`)** – **23 view** + bảng `dim_state` (tên bang, vùng, mã ISO `BR-XX` cho bản đồ):
+`v_kpi_monthly`, `v_orders` (đơn hợp lệ trong khung KPI, nguồn thẻ KPI có lọc), `v_all_orders` (99.441 đơn toàn sàn cho Tab 8 Tra cứu & SQL Lab), `v_kpi_overview`, `v_category_pareto`,
 `v_category_seasonality`, `v_category_monthly`, `v_sales_items`, `v_state_logistics`, `v_insight_distance`,
 `v_rfm_customers`, `v_rfm_segments`, `v_cluster_profile`, `v_repeat_profile`, `v_repeat_categories`, `v_repeat_states`,
 `v_seller_pareto`, `v_seller_watchlist` (số vi phạm, lý do, mức ĐỎ/VÀNG, hành động), `v_late_vs_review`,
 `v_delay_vs_review`, `v_payment_mix`, `v_decision_hints` (7 luật), `v_load_log`.
 
-## 7. Dashboard
+## 7. Dashboard (8 tab, 50 chart, 8 bộ lọc native, 47 tập dữ liệu, 6 truy vấn SQL Lab mẫu)
 
 | Tab | Nội dung chính |
 |---|---|
 | 1 · Tổng quan & xu hướng | 6 thẻ KPI (doanh thu, đơn, khách, AOV, % trễ, review), big number có trendline, doanh thu & đơn theo tháng, % trễ vs review, MoM, bảng KPI có tô màu |
-| 2 · Danh mục & mùa vụ | Pareto top 25 (cột + đường cộng dồn), heatmap mùa vụ 2017, ship/doanh thu theo danh mục, xu hướng 6 danh mục lớn |
+| 2 · Danh mục & mùa vụ | Pareto top 25 (cột + đường cộng dồn), heatmap mùa vụ 2017, ship/doanh thu theo danh mục, xu hướng 6 danh mục lớn, bảng tra cứu đủ 74 danh mục |
 | 3 · Địa lý & logistics | Country Map Brazil, bubble ngày giao vs review theo bang, % trễ theo bang, khoảng cách → ship & % trễ, bảng 27 bang |
 | 4 · Khách hàng & RFM | 4 thẻ (khách, khách mua lại, tỷ lệ 3,04%, chi tiêu TB), donut phân khúc RFM, cụm K-Means, danh mục/bang của khách lặp, bảng hành động CRM |
-| 5 · Người bán | 4 thẻ (3.053 người bán, 539 = 80% doanh thu, 17,65%, 153 cần theo dõi), Pareto nhóm A/B/C, bubble top 300 người bán, **bảng watchlist cảnh báo** |
+| 5 · Người bán | 4 thẻ (3.053 người bán, 539 = 80% doanh thu, 17,65%, 153 cần theo dõi), Pareto nhóm A/B/C, bubble top 300 người bán, **bảng watchlist cảnh báo** & bảng tra cứu 3.053 người bán |
 | 6 · Giao trễ, đánh giá & thanh toán | Review trễ vs đúng hạn, ngưỡng ngày trễ vs % 1 sao, payment mix, AOV theo kỳ góp |
 | 7 · Gợi ý quyết định & nguồn dữ liệu | Bảng 7 luật quyết định, giải thích, nhật ký nạp dữ liệu (lineage) |
+| 8 · Tra cứu dữ liệu | 3 bảng tra cứu phân trang phía server (`v_all_orders` 99.441 đơn, `v_sales_items` 111.752 dòng SP, `v_rfm_customers` 94.983 khách) — tìm theo mã đơn, khách, seller, sản phẩm, thành phố, bang |
 
-**Bộ lọc native:** Khoảng thời gian, Bang khách hàng, Vùng, Danh mục, Phân khúc RFM, Phương thức thanh toán, Bang người bán.
-Mỗi bộ lọc chỉ áp dụng cho chart có cột tương ứng (phạm vi tính tự động trong `build_dashboard.py`).
+**Bộ lọc native (8 bộ lọc):** Khoảng thời gian, Tháng, Bang khách hàng, Vùng (phân cấp Vùng → Bang), Danh mục, Phân khúc RFM, Phương thức thanh toán, Bang người bán.
+Mỗi bộ lọc chỉ áp dụng cho chart có cột tương ứng (phạm vi tính tự động trong `build_dashboard.py`). Toàn bộ **47 tập dữ liệu** (`23 view presentation` + `7 bảng gold` + `17 bảng analytics`) và **6 truy vấn SQL Lab mẫu** được đăng ký sẵn để tra cứu sâu.
 
 **Gợi ý quyết định (sang Decision/Action):** 75/153 seller watchlist vi phạm ≥ 2 tiêu chí (mức ĐỎ); đơn trễ kéo review
 4,29 → 2,56; tháng trễ > 15% (03/2018, 02/2018); 9 bang trễ > 10% và review < 4; ngành phí ship > 20%; 1.961 khách
@@ -234,15 +239,15 @@ At Risk; 17,65% seller tạo 80% doanh thu.
 | Độ trễ truy vấn | 21 truy vấn dashboard: trung vị 173 ms phía client, 1,25 ms phía server; RTT 105 ms; kết nối TLS mới 1,1 s | `query_latency.md/.csv` |
 | Thời gian tải dashboard | Tab: trung vị 3,8 s cold → 1,5 s khi có cache (3/7 tab cold > 5 s, chậm nhất 6,4 s); chart qua API: 1.558 ms → 67 ms (đo 13/11/2026, theme Olist Insight) | `dashboard_load_latency.md`, `dashboard_load_time.csv`, `superset_chart_latency.csv` |
 | Thí nghiệm scale | ×10 = 1,12 triệu dòng: dữ liệu thô 47 → 507 ms, view tổng hợp 1,1 ms; sinh dữ liệu ~1 triệu dòng/s phía server | `scale_experiment.md/.csv` |
-| Ảnh dashboard | 7 tab | `dashboard_tab1…7_*.png` |
+| Ảnh dashboard | 8 tab | `dashboard_tab1…7_*.png` |
 | Ảnh bộ lọc | 6 kịch bản (thời gian + bang, danh mục, vùng, RFM + bang, bang người bán, PTTT), giao diện tiếng Việt | `filter_*.png` |
 | Ảnh cảnh báo | Bảng watchlist, bảng gợi ý quyết định | `watchlist_*.png` |
 | Giao diện tiếng Việt | Trang đăng nhập, dashboard + thanh bộ lọc, menu biểu đồ, bảng người bán (`scripts/screenshot_tieng_viet.py`) | `superset_tieng_viet_*.png` |
-| Neon | Kiểm kê 25 bảng + 22 view, số dòng, dung lượng (146 MB), thông tin project | `neon_tables_inventory.png`, `neon_inventory.csv`, `neon_project.json` |
+| Neon | Kiểm kê 25 bảng + 23 view, số dòng, dung lượng (146 MB), thông tin project | `neon_tables_inventory.png`, `neon_inventory.csv`, `neon_project.json` |
 | Kiến trúc | Sơ đồ data-flow | `architecture_pipeline.png`, `docs/architecture.png` |
-| Landing page | Trang giới thiệu tại `:8090`, số liệu thật từ Neon, chụp ở 1440 px và 390 px (không lỗi JS) | `landing_page_desktop.png`, `landing_page_mobile.png` |
-| Giao diện đồng bộ | Superset mang thương hiệu Olist Insight: đăng nhập, 7 tab (0 chart lỗi), ảnh so sánh landing ↔ dashboard (`scripts/screenshot_giao_dien.py`) | `superset_giao_dien_dong_bo_*.png` |
-| Kiểm thử QA | 41 ca tự động (đăng nhập, 7 tab × 2 độ rộng, 6 bộ lọc, đổi ngôn ngữ, landing, export/import, README) | `qa_test_cases.md`, `qa_results.json`, `qa_kpi_loc_1280.png` |
+| Landing & Tra cứu web | Cổng Olist Insight tại `:8090` (`#tra-cuu` qua `web-api` + `scripts/web_lookup_api.py`, số liệu từ Neon), chụp ở 1440 px và 390 px (không lỗi JS) | `landing_page_desktop.png`, `landing_page_mobile.png` |
+| Giao diện đồng bộ | Superset mang thương hiệu Olist Insight: đăng nhập, 8 tab (0 chart lỗi), ảnh so sánh landing ↔ dashboard (`scripts/screenshot_giao_dien.py`) | `superset_giao_dien_dong_bo_*.png` |
+| Kiểm thử QA | **41/41 ca QA PASS** (đăng nhập, 8 tab × 2 độ rộng, 6 bộ lọc, đổi ngôn ngữ, landing, export/import, README) | `qa_test_cases.md`, `qa_results.json`, `qa_kpi_loc_1280.png` |
 
 ## 9. Hạn chế đã biết
 

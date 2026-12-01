@@ -1,6 +1,6 @@
 slice_name: "\u0110i\u1EC3m \u0111\xE1nh gi\xE1 TB: giao tr\u1EC5 v\xE0 \u0111\xFA\
   ng h\u1EA1n"
-description: "Ngu\u1ED3n: presentation.v_late_vs_review"
+description: "Ngu\u1ED3n: presentation.v_orders"
 certified_by: null
 certification_details: null
 viz_type: echarts_timeseries_bar
@@ -9,12 +9,20 @@ params:
   x_axis: delivery_label
   metrics:
   - expressionType: SQL
-    sqlExpression: MAX(avg_review)
+    sqlExpression: AVG(review_score)
     label: "\u0110\xE1nh gi\xE1 TB"
     hasCustomLabel: true
     optionName: "metric_\u0111\xE1nh_gi\xE1_tb"
   groupby: []
-  adhoc_filters: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: purchase_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  - clause: WHERE
+    expressionType: SQL
+    sqlExpression: "delivery_label <> 'Ch\u01B0a giao'"
   row_limit: 5
   truncate_metric: true
   show_legend: false
@@ -32,9 +40,9 @@ params:
   orientation: vertical
   show_value: true
   xAxisLabelRotation: 45
-  datasource: 22__table
+  datasource: 12__table
 query_context: null
 cache_timeout: 600
 uuid: d53440ca-75db-4da9-a895-7306b85886be
 version: 1.0.0
-dataset_uuid: a332d7e0-4833-4d02-bd02-3732ef945b03
+dataset_uuid: 5f023a25-e62c-495f-a53c-f190c6c3f714

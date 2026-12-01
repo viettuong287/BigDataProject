@@ -2,16 +2,16 @@
 
 > **Yêu cầu 5.4 (đề bài):** Mô tả chính xác kết quả đầu ra: dữ liệu đã lưu, bảng dữ liệu đã xử lý, KPI, mô hình, dashboard, API hoặc hành động. Nêu định dạng và ví dụ đầu ra.
 
-**(1) Dữ liệu đã lưu trên Neon** — database `olist_analytics`, PostgreSQL 18.6, tổng **25 bảng + 22 view, 146 MB**:
+**(1) Dữ liệu đã lưu trên Neon** — database `olist_analytics`, PostgreSQL 18.6, tổng **25 bảng + {{var:n_views}} view, 146 MB**:
 
 - `analytics`: 16 bảng bản sao Parquet của Analytics (194.132 dòng) + `analytics.load_log` (mỗi lần nạp thêm 23 dòng: `run_id`, số dòng Postgres/Parquet, cờ khớp, dung lượng, thời gian đọc/COPY/index, thông lượng, thời điểm).
 - `gold`: 7 bảng (311.460 dòng), có khoá chính và chỉ mục trên cột lọc (`purchase_date`, `customer_state`, `category`, `seller_id`, `main_payment_type`).
-- `presentation`: 22 view ngữ nghĩa + bảng `dim_state` (27 bang: tên, vùng, mã ISO `BR-xx` cho bản đồ).
+- `presentation`: {{var:n_views}} view ngữ nghĩa + bảng `dim_state` (27 bang: tên, vùng, mã ISO `BR-xx` cho bản đồ).
 
-**(2) Bảng đã xử lý – tầng ngữ nghĩa** (`sql/10_presentation_views.sql`, 22 view + `dim_state`, mỗi view phục vụ một nhóm biểu đồ):
+**(2) Bảng đã xử lý – tầng ngữ nghĩa** (`sql/10_presentation_views.sql`, {{var:n_views}} view + `dim_state`, mỗi view phục vụ một nhóm biểu đồ):
 
-- *Xu hướng:* `v_kpi_monthly` (KPI tháng + `month_date`, `month_label` cho bộ lọc thời gian), `v_kpi_overview` (1 dòng số neo toàn kỳ), `v_orders` (97.905 đơn hợp lệ cấp đơn – nguồn thẻ KPI lọc được theo tháng/bang/PTTT; `late_flag` cho tỷ lệ trễ đúng định nghĩa).
-- *Danh mục:* `v_category_pareto` (Pareto + hạng + nhóm A/B/C), `v_category_seasonality` (danh mục × tháng 2017), `v_category_monthly` (doanh thu danh mục theo tháng, từ gold), `v_sales_items` (111.752 dòng sản phẩm hợp lệ, không có cột review).
+- *Xu hướng & tra cứu đơn:* `v_kpi_monthly` (KPI tháng + `month_date`, `month_label` cho bộ lọc thời gian), `v_kpi_overview` (1 dòng số neo toàn kỳ), `v_orders` (97.905 đơn hợp lệ cấp đơn – nguồn thẻ KPI lọc động theo tháng/bang/vùng/PTTT; `late_flag` cho tỷ lệ trễ đúng định nghĩa), **`v_all_orders`** (toàn bộ **99.441 đơn** mọi trạng thái, mọi tháng – nguồn tra cứu chi tiết cấp đơn).
+- *Danh mục:* `v_category_pareto` (Pareto + hạng + nhóm A/B/C), `v_category_seasonality` (danh mục × tháng 2017 kèm fallback 2018 cho đủ 74 danh mục), `v_category_monthly` (doanh thu danh mục theo tháng, từ gold), `v_sales_items` (111.752 dòng sản phẩm hợp lệ, không có cột review).
 - *Địa lý:* `v_state_logistics` (27 bang + tên, vùng, mã ISO), `v_insight_distance` (4 band khoảng cách).
 - *Khách hàng:* `v_rfm_customers` (94.983 khách, phân khúc, cohort, tên cụm K-Means), `v_rfm_segments` (6 phân khúc + hành động CRM), `v_cluster_profile`, `v_repeat_profile`, `v_repeat_categories`, `v_repeat_states`.
 - *Người bán:* `v_seller_pareto` (3.053 người bán, nhóm A/B/C, cờ watchlist), `v_seller_watchlist` (153 người bán: số vi phạm, lý do, mức ĐỎ/VÀNG, hành động).
@@ -20,20 +20,21 @@
 
 **(3) KPI và mô hình.** Thẻ KPI trên khung 2017-01 → 2018-08 (từ `v_orders`): doanh thu **13.449.530 BRL**, **97.905** đơn hợp lệ, **94.703** khách, AOV **160,19** BRL, tỷ lệ trễ **8,13%**, review **4,12**. Kết quả mô hình K-Means (k = 4) của nhóm Analytics được trình bày qua `v_cluster_profile` với tên nghiệp vụ C0–C3; phân khúc RFM theo luật qua `v_rfm_segments` kèm cột hành động CRM.
 
-**(4) Dashboard Superset** (Superset 4.1.2, giao diện tiếng Việt, thương hiệu Olist Insight; dựng bằng `superset/build_dashboard.py`; bản export `superset/export/dashboard_olist_presentation.zip`):
+**(4) Dashboard Superset** (Superset 4.1.2, trạng thái **`Published`**, giao diện tiếng Việt, thương hiệu Olist Insight; dựng bằng `superset/build_dashboard.py`; bản export `superset/export/dashboard_olist_presentation.zip`):
 
-Bảng: Bảy tab của dashboard {w=4.4,1.8,9.8}
+Bảng: Tám tab của dashboard (50 biểu đồ, 53 thành phần) {w=4.4,1.8,9.8}
 | Tab | Thành phần | Nội dung chính |
 |---|---|---|
-| 1 · Tổng quan & xu hướng | 11 | 6 thẻ KPI, doanh thu tháng gần nhất, doanh thu & đơn theo tháng, % trễ vs review, MoM, bảng KPI tô màu |
-| 2 · Danh mục & mùa vụ | 4 | Pareto top 25, heatmap mùa vụ 2017, phí ship/doanh thu, xu hướng 6 danh mục lớn |
+| 1 · Tổng quan & xu hướng | 11 | 6 thẻ KPI và 3 biểu đồ xu hướng lọc động (`v_orders`), MoM, bảng KPI tô màu |
+| 2 · Danh mục & mùa vụ | 5 | Pareto top 25, heatmap mùa vụ 2017 (74 danh mục, bỏ bẫy lọc cứng `revenue_rank <= N`), phí ship/doanh thu, xu hướng 6 danh mục lớn, **bảng tra cứu 74 danh mục** |
 | 3 · Địa lý & logistics | 5 | Bản đồ Brazil, bubble ngày giao vs review, % trễ theo bang, khoảng cách → ship & % trễ, bảng 27 bang |
-| 4 · Khách hàng & RFM | 10 | 4 thẻ, donut phân khúc RFM, cụm K-Means, danh mục/bang của khách lặp, bảng hành động CRM |
-| 5 · Người bán | 7 | 4 thẻ (3.053; 539 = 80% doanh thu; 17,65%; 153 cần theo dõi), Pareto A/B/C, bubble top 300, bảng watchlist |
-| 6 · Giao trễ, đánh giá & thanh toán | 6 | Review trễ vs đúng hạn, ngưỡng ngày trễ vs % 1 sao, cơ cấu thanh toán, AOV theo kỳ góp |
-| 7 · Gợi ý quyết định & nguồn dữ liệu | 4 | Bảng 7 luật, giải thích, nhật ký nạp (lineage) |
+| 4 · Khách hàng & RFM | 10 | 4 thẻ, donut RFM, cụm K-Means và **2 bảng hồ sơ RFM/cụm lọc động (`v_rfm_customers`)**, danh mục/bang của khách lặp |
+| 5 · Người bán | 8 | 4 thẻ (3.053; 539 = 80% doanh thu; 17,65%; 153 cần theo dõi), Pareto A/B/C, bubble top 300, **bảng tra cứu 3.053 người bán (`server_table`)**, bảng watchlist (153) |
+| 6 · Giao trễ, đánh giá & thanh toán | 6 | **5 biểu đồ lọc động (`v_orders`: review trễ vs đúng hạn, ngưỡng ngày trễ, PTTT × kỳ góp, AOV theo kỳ góp, donut PTTT)** & bảng cơ cấu |
+| 7 · Gợi ý quyết định & nguồn dữ liệu | 4 | Bảng 7 luật (`v_decision_hints`), nhật ký nạp (`v_load_log`), 2 khối markdown giải thích |
+| 8 · Tra cứu dữ liệu | 4 | 1 khối markdown hướng dẫn + 3 bảng `server_table` phân trang máy chủ: **99.441 đơn** (`v_all_orders`), **111.752 dòng hàng** (`v_sales_items`), **94.983 khách RFM** (`v_rfm_customers`) |
 
-Tổng **45 biểu đồ** (47 thành phần gồm cả khối markdown), 22 dataset (1 view = 1 dataset). **7 bộ lọc native**: Khoảng thời gian (`month_date`), Bang khách hàng, Vùng, Danh mục, Phân khúc RFM, Phương thức thanh toán, Bang người bán; mỗi bộ lọc chỉ gắn vào biểu đồ có cột tương ứng.
+Tổng **50 biểu đồ** (53 thành phần gồm cả 3 khối markdown), **47 tập dữ liệu** (`23 presentation.*` + `7 gold.*` + `17 analytics.*`), **6 truy vấn mẫu đã lưu** trong SQL Lab (`SAVED_QUERIES`). **8 bộ lọc native**: Khoảng thời gian (`month_date` / `purchase_date`), Bang khách hàng (cascading `Vùng → Bang` qua `cascadeParentIds`), Vùng, Danh mục, Phân khúc RFM, Phương thức thanh toán, Bang người bán và **`Tháng (chọn nhanh)`** (`NATIVE_FILTER-08monthlabel` trên `v_kpi_monthly.month_label`, 2017-01 → 2018-08, phủ 19 biểu đồ / 4 tab); cấu hình `chart_configuration` cho **cross-filter an toàn** và bật `ALLOW_ADHOC_SUBQUERY`, `DRILL_BY`, `DRILL_TO_DETAIL`, `ALLOW_FULL_CSV_EXPORT` trong `superset_config.py`. Ngoài ra, `FLASK_APP_MUTATOR` triển khai cơ chế **Data-Anchored Time Range** (`OLIST_DATA_MIN = 2017-01-01`, `OLIST_DATA_MAX = 2018-08-30` exclusive cho dữ liệu `2017-01-01 → 2018-08-29`): vá `get_since_until` để mọi khoảng ngoài dữ liệu — gồm các preset tương đối *Ngày qua*, *Tuần qua*, *Tháng qua*, *Quý qua*, *Năm qua* vốn tính quanh năm `2026` — được neo về `2018-08-30` với đúng độ dài yêu cầu (*Tuần qua* → `2018-08-23..30`, *Ngày qua* → `2018-08-29..30`), đồng thời `ExploreMixin.get_time_filter` căn `start_dttm` về `day=1` khi lọc `month_date` (`v_kpi_monthly`, `v_category_monthly`) để cửa sổ ngắn hơn một tháng vẫn trả về kết quả thay vì `"Không có dữ liệu"`.
 
 **(5) Hành động / API cho giai đoạn sau.** View `presentation.v_decision_hints` — mỗi dòng một luật:
 
@@ -50,7 +51,7 @@ Bảng: Bảy luật trong v_decision_hints (giá trị lấy từ Neon) {w=0.8,
 
 Nhóm Decision lấy bằng `SELECT * FROM presentation.v_decision_hints ORDER BY priority;` hoặc xuất CSV / Chart Data API (`/api/v1/chart/data`) của Superset.
 
-**(6) Phụ trợ.** Landing page tĩnh `web/` (nginx, cổng 8090) đọc `web/data/kpi.json` do `scripts/export_landing_kpi.py` xuất từ Neon; bộ minh chứng trong `evidence/` (log, CSV/MD số đo, ảnh).
+**(6) Cổng Web & Tra cứu toàn sàn (`:8090/#tra-cuu`).** Service `web` (nginx, cổng 8090) kết hợp microservice `web-api` (`scripts/web_lookup_api.py`, cổng nội bộ 8091): `web/data/kpi.json` do `scripts/export_landing_kpi.py` xuất từ Neon phục vụ *live replay* và thẻ insight, còn `web-api` lập chỉ mục toàn bộ 505.592 dòng Parquet trong RAM để tìm kiếm không phân biệt dấu (`/api/search`) và đào sâu đa cấp qua modal (`/api/detail`); kèm bộ minh chứng trong `evidence/`.
 
 **Ví dụ đầu ra thật.**
 

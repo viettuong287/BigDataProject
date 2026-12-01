@@ -11,7 +11,7 @@ Bộ dữ liệu dùng xuyên suốt pipeline của lớp là **Brazilian E-Comm
 Nhóm thực hiện quy trình con **Analytics → Presentation** (Mục 4 của đề bài), với ranh giới:
 
 - **Điểm bắt đầu:** {{var:n_tables}} bảng Parquet trong `data/analytics/` cùng tài liệu bàn giao của Analytics; nạp kèm {{var:n_gold}} bảng gold ({{var:gold_rows}} dòng, cũng là đầu vào của Analytics) để dashboard lọc chéo được ở cấp đơn hàng. Nhóm **không** đọc lại CSV thô, **không** chạy lại Spark và **không** tính lại các phân tích phức tạp (K-Means, Pareto, RFM). Mọi chỉ số trên dashboard truy ngược được về một cột của Analytics hoặc gold, và tổng từ gold phải khớp số của Analytics.
-- **Điểm kết thúc:** (1) cơ sở dữ liệu phục vụ trên Neon đã nạp và kiểm tra; (2) tầng ngữ nghĩa gồm các view SQL định nghĩa KPI thống nhất; (3) dashboard Superset có KPI, bộ lọc, biểu đồ và nguồn dữ liệu rõ ràng; (4) các view **gợi ý quyết định** cho giai đoạn Presentation → Decision/Action.
+- **Điểm kết thúc:** (1) cơ sở dữ liệu phục vụ trên Neon đã nạp và kiểm tra; (2) tầng ngữ nghĩa gồm {{var:n_views}} view SQL và bảng `dim_state` định nghĩa KPI thống nhất; (3) dashboard Superset (8 tab, 50 biểu đồ, 47 tập dữ liệu, 6 truy vấn mẫu SQL Lab) có KPI, bộ lọc, tra cứu chi tiết toàn sàn và nguồn dữ liệu rõ ràng; (4) các view **gợi ý quyết định** cho giai đoạn Presentation → Decision/Action cùng cổng web tra cứu toàn sàn (`:8090/#tra-cuu`).
 - **Giao diện với giai đoạn trước:** *data contract* gồm danh sách bảng, grain, khoá, kiểu dữ liệu và các số neo đối chiếu (Chương 3). **Với giai đoạn sau:** các view ổn định trong schema `presentation`, đọc bằng SQL, không phụ thuộc Superset.
 
 ## 1.3. Mục tiêu và phạm vi

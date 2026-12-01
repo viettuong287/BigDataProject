@@ -331,7 +331,7 @@
       "steps": "Kiểm script/service README nhắc tới; docker compose config -q (mọi profile)",
       "expected": "Mọi tệp tồn tại, service có trong compose, config hợp lệ",
       "result": "PASS",
-      "note": "12 script được README nhắc đều tồn tại; docker compose config: 0/0 (0 = hợp lệ); service: ['screenshots', 'superset', 'superset-db', 'tools', 'web']"
+      "note": "12 script được README nhắc đều tồn tại; docker compose config: 0/0 (0 = hợp lệ); service: ['screenshots', 'superset', 'superset-db', 'tools', 'web', 'web-api']"
     }
   ],
   "benign_console": {}

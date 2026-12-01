@@ -11,8 +11,8 @@ Bảng: Dòng dõi dữ liệu từ nguồn đến tầng phục vụ
 | Silver (Parquet) | Storage → Processing | Làm sạch, chuẩn hoá kiểu, khử trùng lặp | 569.698 dòng, 40,37 MB |
 | Gold (Parquet) | Storage → Processing | 2 bảng fact + 5 bảng aggregate, đối chiếu 11/11 | 7 bảng, 33,3 MB, 61,72 s Spark |
 | Analytics (Parquet) | Processing → Analytics | 14 truy vấn Spark SQL + K-Means k = 4 | {{var:n_tables}} bảng, {{var:total_rows}} dòng, {{var:spark_total_s}} s Spark |
-| Serving (Neon) | **Analytics → Presentation** | Schema `analytics`, `gold`, `presentation` | {{var:serving_tables}} bảng ({{var:serving_rows}} dòng) + {{var:n_views}} view |
-| Dashboard | **Analytics → Presentation** | Superset: KPI, biểu đồ, bộ lọc, gợi ý quyết định | Nhiều tab theo nhóm người dùng |
+| Serving (Neon) | **Analytics → Presentation** | Schema `analytics`, `gold`, `presentation` | {{var:serving_tables}} bảng ({{var:serving_rows}} dòng) + {{var:n_views}} view + `dim_state` |
+| Dashboard & Web | **Analytics → Presentation** | Superset (8 tab · 50 biểu đồ · 8 bộ lọc native · 6 saved query) & cổng tra cứu `:8090/#tra-cuu` | 47 tập dữ liệu; chỉ mục 505.592 dòng trong RAM |
 
 Năm quy tắc nghiệp vụ từ tầng gold phải được giữ nguyên khi trình bày: (1) doanh thu chỉ tính trên đơn hợp lệ `is_valid_sale` (98.199/99.441 đơn); (2) đếm khách bằng `customer_unique_id` (99.441 `customer_id` nhưng chỉ 96.096 khách thật); (3) chuỗi thời gian chỉ dùng 2017-01 → 2018-08; (4) điểm review ở cấp đơn, không lấy trung bình theo dòng sản phẩm; (5) phân tích giao hàng loại đơn có cờ chất lượng `dq_*`.
 
@@ -40,8 +40,9 @@ Bảng: Các thành phần đầu ra của giai đoạn Presentation
 | Đầu ra | Định dạng / vị trí | Người dùng | Ví dụ |
 |---|---|---|---|
 | Bảng phục vụ | PostgreSQL 18 trên Neon: `analytics` ({{var:n_tables}} bảng + `load_log`), `gold` ({{var:n_gold}} bảng) | Superset, Decision/Action | `analytics.kpi_monthly` 20 dòng |
-| Tầng ngữ nghĩa | {{var:n_views}} view + bảng `dim_state` trong schema `presentation` | Superset, Decision/Action | `v_kpi_monthly` có `month_date` kiểu DATE |
-| Dashboard | Apache Superset (HTTP cổng 8088), nhiều tab | Người dùng nghiệp vụ | Thẻ "Doanh thu", Pareto, bản đồ bang |
+| Tầng ngữ nghĩa | {{var:n_views}} view (gồm `v_all_orders` 99.441 đơn) + bảng `dim_state` trong schema `presentation` | Superset, Decision/Action | `v_kpi_monthly` có `month_date` kiểu DATE |
+| Dashboard & SQL Lab | Apache Superset (HTTP cổng 8088, `Published`): 8 tab · 50 biểu đồ, 47 tập dữ liệu, 6 truy vấn mẫu đã lưu | Người dùng nghiệp vụ & quản trị | Thẻ "Doanh thu", Pareto, bản đồ bang, Tab 8 tra cứu |
+| Cổng Web & Tra cứu | Cổng Olist Insight (`http://localhost:8090/#tra-cuu`) kèm `web-api` (`:8091`) lập chỉ mục 505.592 dòng Parquet | Ban điều hành, vận hành, CSKH | Tìm kiếm không dấu và drill-down đa cấp |
 | Gợi ý quyết định | `v_decision_hints` (7 luật), `v_seller_watchlist` (ĐỎ/VÀNG) | Giai đoạn Decision/Action | 153 người bán kèm lý do, hành động |
 | Minh chứng | `evidence/`: log nạp, đối chiếu, độ trễ, ảnh | Giảng viên, nhóm | `load_log.csv`, `validation.json` |
 

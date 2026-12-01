@@ -1,5 +1,5 @@
 """Dựng dashboard Superset từ code (idempotent): database Neon -> 47 dataset (presentation/gold/analytics)
--> 50 chart -> dashboard 8 tab + 7 native filter + cross-filter an toàn + 6 saved query -> export ZIP.
+-> 50 chart -> dashboard 8 tab + 8 native filter + cross-filter an toàn + 6 saved query -> export ZIP.
 
 Chạy: docker compose run --rm tools python superset/build_dashboard.py
 """
@@ -309,9 +309,9 @@ def big(metric, fmt=",.0f", sub="", filters=None):
             "y_axis_format": fmt, "header_font_size": 0.3, "subheader_font_size": 0.125, "subheader": sub}
 
 
-def big_trend(metric, fmt=",.0f"):
-    return {"viz_type": "big_number", "x_axis": "month_date", "time_grain_sqla": "P1M", "metric": metric,
-            "adhoc_filters": [TF()], "show_trend_line": True, "start_y_axis_at_zero": True,
+def big_trend(metric, fmt=",.0f", x="month_date"):
+    return {"viz_type": "big_number", "x_axis": x, "time_grain_sqla": "P1M", "metric": metric,
+            "adhoc_filters": [TF(x)], "show_trend_line": True, "start_y_axis_at_zero": True,
             "compare_lag": 1, "compare_suffix": "so với tháng trước", "y_axis_format": fmt,
             "header_font_size": 0.3, "subheader_font_size": 0.125, "rolling_type": "None",
             "time_format": "%Y-%m", "color_picker": {"r": 52, "g": 211, "b": 153, "a": 1}}
@@ -319,11 +319,11 @@ def big_trend(metric, fmt=",.0f"):
 
 def ts(viz, metrics, x="month_date", groupby=None, filters=None, fmt=",.0f", **extra):
     p = {"viz_type": viz, "x_axis": x, "metrics": metrics, "groupby": groupby or [],
-         "adhoc_filters": filters if filters is not None else ([TF()] if x == "month_date" else []),
+         "adhoc_filters": filters if filters is not None else ([TF(x)] if x in ("month_date", "purchase_date") else []),
          "row_limit": 10000, "truncate_metric": True, "show_legend": True, "legendOrientation": "top",
          "rich_tooltip": True, "y_axis_format": fmt, "x_axis_time_format": "%Y-%m", "markerEnabled": True,
          "zoomable": False, "color_scheme": COLOR_SCHEME, "only_total": True, "order_desc": True}
-    if x == "month_date":
+    if x in ("month_date", "purchase_date"):
         p["time_grain_sqla"] = "P1M"
     p.update(extra)
     return p
@@ -339,7 +339,7 @@ def cat_bar(metric, x, limit=15, fmt=",.0f", horizontal=False, filters=None, gro
 
 
 def mixed(a, b, x="month_date", type_a="bar", type_b="line", fmt_a=",.0f", fmt_b=",.2f", filters=None, **extra):
-    f = filters if filters is not None else ([TF()] if x == "month_date" else [])
+    f = filters if filters is not None else ([TF(x)] if x in ("month_date", "purchase_date") else [])
     p = {"viz_type": "mixed_timeseries", "x_axis": x, "metrics": [a], "metrics_b": [b], "groupby": [],
          "groupby_b": [], "adhoc_filters": f, "adhoc_filters_b": f, "seriesType": type_a, "seriesTypeB": type_b,
          "yAxisIndex": 0, "yAxisIndexB": 1, "y_axis_format": fmt_a, "y_axis_format_secondary": fmt_b,
@@ -347,7 +347,7 @@ def mixed(a, b, x="month_date", type_a="bar", type_b="line", fmt_a=",.0f", fmt_b
          "row_limit": 10000, "row_limit_b": 10000, "truncate_metric": True, "zoomable": False,
          "x_axis_time_format": "%Y-%m", "color_scheme": COLOR_SCHEME, "show_value": False,
          "show_valueB": True, "order_desc": True, "order_desc_b": True}
-    if x == "month_date":
+    if x in ("month_date", "purchase_date"):
         p["time_grain_sqla"] = "P1M"
     p.update(extra)
     return p
@@ -372,11 +372,14 @@ def server_table(columns, order=None, page=15, fmt=None, cond=None, filters=None
             "conditional_formatting": cond or [], "adhoc_filters": filters or [], **extra}
 
 
-def agg_table(groupby, metrics, sort=None, limit=1000, filters=None, **extra):
+def agg_table(groupby, metrics, sort=None, limit=1000, page=15, fmt=None, cond=None, filters=None, **extra):
+    metric_names = [m["label"] if isinstance(m, dict) else m for m in metrics]
     return {"viz_type": "table", "query_mode": "aggregate", "groupby": groupby, "metrics": metrics,
             "timeseries_limit_metric": sort or metrics[0], "order_desc": True, "row_limit": limit,
-            "page_length": 15, "show_cell_bars": True, "include_search": True,
-            "adhoc_filters": filters or [], **extra}
+            "page_length": page, "server_page_length": page, "show_cell_bars": True, "include_search": True,
+            "allow_rearrange_columns": True, "table_timestamp_format": "%Y-%m-%d",
+            "column_config": _col_config(groupby + metric_names, fmt),
+            "conditional_formatting": cond or [], "adhoc_filters": filters or [], **extra}
 
 
 def pie(metric, groupby, **extra):
@@ -411,14 +414,15 @@ TABS = [
             ("kpi_review", "v_orders", "Đánh giá TB", big(M("Đánh giá TB", "AVG(review_score)"), fmt=".2f", sub="sao, cấp đơn hàng", filters=[TF("purchase_date")]), 2, 22),
         ],
         [
-            ("trend_big", "v_kpi_monthly", "Doanh thu tháng gần nhất & xu hướng", big_trend(REV), 4, 50),
-            ("trend_rev_orders", "v_kpi_monthly", "Doanh thu (cột) và số đơn (đường) theo tháng",
-             mixed(REV, M("Số đơn", "SUM(orders)"), fmt_b=",.0f"), 8, 50),
+            ("trend_big", "v_orders", "Doanh thu tháng gần nhất & xu hướng", big_trend(REV, x="purchase_date"), 4, 50),
+            ("trend_rev_orders", "v_orders", "Doanh thu (cột) và số đơn (đường) theo tháng",
+             mixed(REV, ORDERS_CNT, x="purchase_date", fmt_b=",.0f", filters=[TF("purchase_date")]), 8, 50),
         ],
         [
-            ("trend_late_review", "v_kpi_monthly", "Tỷ lệ giao trễ (%) và điểm đánh giá TB theo tháng",
-             mixed(M("% giao trễ", "MAX(late_delivery_pct)"), M("Đánh giá TB", "MAX(avg_review_score)"),
-                   fmt_a=",.1f", show_value=False, show_valueB=False), 6, 50),
+            ("trend_late_review", "v_orders", "Tỷ lệ giao trễ (%) và điểm đánh giá TB theo tháng",
+             mixed(M("% giao trễ", "100.0 * AVG(late_flag)"), M("Đánh giá TB", "AVG(review_score)"),
+                   x="purchase_date", fmt_a=",.1f", show_value=False, show_valueB=False,
+                   filters=[TF("purchase_date")]), 6, 50),
             ("trend_mom", "v_kpi_monthly", "Tăng trưởng doanh thu so với tháng trước (%)",
              ts("echarts_timeseries_bar", [M("So với tháng trước (%)", "MAX(revenue_mom_pct)")], fmt=",.1f", show_value=True, show_legend=False), 6, 50),
         ],
@@ -516,12 +520,27 @@ TABS = [
              cat_bar(M("Khách mua lại", "SUM(repeat_customers)"), "customer_state", limit=10), 6, 50),
         ],
         [
-            ("rfm_seg_table", "v_rfm_segments", "Phân khúc RFM & hành động CRM",
-             table(["rfm_segment", "customers", "pct_customers", "avg_recency_days", "avg_frequency", "avg_monetary", "crm_action"],
-                   order=[["segment_order", True]], page=10, fmt={"customers": ",.0f"}), 7, 45),
-            ("cluster_table", "v_cluster_profile", "Hồ sơ cụm K-Means",
-             table(["cluster_name", "customers", "avg_recency", "avg_frequency", "avg_monetary", "champions", "loyal", "at_risk"],
-                   order=[["cluster", True]], page=10, fmt={"customers": ",.0f"}), 5, 45),
+            ("rfm_seg_table", "v_rfm_customers", "Phân khúc RFM & hành động CRM",
+             agg_table(["rfm_segment", "crm_action"],
+                       [M("Số khách", "COUNT(*)"),
+                        M("Recency TB (ngày)", "ROUND(AVG(recency_days)::numeric, 1)"),
+                        M("Số lần mua TB", "ROUND(AVG(frequency)::numeric, 2)"),
+                        M("Chi tiêu TB (BRL)", "ROUND(AVG(monetary)::numeric, 2)")],
+                       page=10,
+                       fmt={"Số khách": ",.0f", "Recency TB (ngày)": ",.1f",
+                            "Số lần mua TB": ",.2f", "Chi tiêu TB (BRL)": ",.2f"}), 7, 45),
+            ("cluster_table", "v_rfm_customers", "Hồ sơ cụm K-Means",
+             agg_table(["cluster_name"],
+                       [M("Số khách", "COUNT(*)"),
+                        M("Recency TB (ngày)", "ROUND(AVG(recency_days)::numeric, 1)"),
+                        M("Tần suất TB", "ROUND(AVG(frequency)::numeric, 2)"),
+                        M("Chi tiêu TB (BRL)", "ROUND(AVG(monetary)::numeric, 2)"),
+                        M("Champions", "SUM(CASE WHEN rfm_segment = 'Champions' THEN 1 ELSE 0 END)"),
+                        M("At Risk", "SUM(CASE WHEN rfm_segment = 'At Risk' THEN 1 ELSE 0 END)")],
+                       page=10,
+                       fmt={"Số khách": ",.0f", "Champions": ",.0f", "At Risk": ",.0f",
+                            "Recency TB (ngày)": ",.1f", "Tần suất TB": ",.2f",
+                            "Chi tiêu TB (BRL)": ",.2f"}), 5, 45),
         ],
     ]),
     ("Người bán", [
@@ -565,19 +584,23 @@ TABS = [
     ]),
     ("Giao trễ & thanh toán", [
         [
-            ("rev_late", "v_late_vs_review", "Điểm đánh giá TB: giao trễ và đúng hạn",
-             cat_bar(M("Đánh giá TB", "MAX(avg_review)"), "delivery_label", limit=5, fmt=",.2f"), 4, 50),
-            ("rev_delay", "v_delay_vs_review", "Ngưỡng ngày trễ: điểm đánh giá TB (cột) & % 1 sao (đường)",
-             mixed(M("Đánh giá TB", "MAX(avg_review)"), M("% 1 sao", "MAX(pct_1_star)"), x="delay_label",
-                   fmt_a=",.2f", fmt_b=",.1f", x_axis_sort="delay_label", x_axis_sort_asc=True, show_value=True), 8, 50),
+            ("rev_late", "v_orders", "Điểm đánh giá TB: giao trễ và đúng hạn",
+             cat_bar(M("Đánh giá TB", "AVG(review_score)"), "delivery_label", limit=5, fmt=",.2f",
+                     filters=[TF("purchase_date"), SQLF("delivery_label <> 'Chưa giao'")]), 4, 50),
+            ("rev_delay", "v_orders", "Ngưỡng ngày trễ: điểm đánh giá TB (cột) & % 1 sao (đường)",
+             mixed(M("Đánh giá TB", "AVG(review_score)"),
+                   M("% 1 sao", "100.0 * AVG(CASE WHEN review_score = 1 THEN 1.0 ELSE 0.0 END)"),
+                   x="delay_label", fmt_a=",.2f", fmt_b=",.1f",
+                   filters=[TF("purchase_date"), SQLF("delay_label IS NOT NULL")],
+                   x_axis_sort="delay_label", x_axis_sort_asc=True, show_value=True), 8, 50),
         ],
         [
-            ("pay_mix", "v_payment_mix", "Số đơn theo phương thức thanh toán × kỳ trả góp",
-             cat_bar(M("Số đơn", "SUM(orders)"), "main_payment_type", limit=100, groupby=["installment_label"],
-                     stack="Stack", show_value=False), 6, 50),
-            ("pay_aov", "v_payment_mix", "Giá trị TB mỗi đơn theo số kỳ trả góp (BRL)",
-             cat_bar(M("Giá trị TB/đơn (BRL)", "SUM(gmv) / NULLIF(SUM(orders), 0)"), "installment_label", limit=10, fmt=",.2f",
-                     x_axis_sort="installment_label", x_axis_sort_asc=True), 6, 50),
+            ("pay_mix", "v_orders", "Số đơn theo phương thức thanh toán × kỳ trả góp",
+             cat_bar(ORDERS_CNT, "main_payment_type", limit=100, groupby=["installment_label"],
+                     stack="Stack", show_value=False, filters=[TF("purchase_date")]), 6, 50),
+            ("pay_aov", "v_orders", "Giá trị TB mỗi đơn theo số kỳ trả góp (BRL)",
+             cat_bar(M("Giá trị TB/đơn (BRL)", "AVG(order_value)"), "installment_label", limit=10, fmt=",.2f",
+                     x_axis_sort="installment_label", x_axis_sort_asc=True, filters=[TF("purchase_date")]), 6, 50),
         ],
         [
             ("pay_pie", "v_orders", "Cơ cấu đơn theo phương thức thanh toán (lọc được theo tháng/bang)",
@@ -653,7 +676,7 @@ Gõ bất kỳ **`order_id`**, **`customer_unique_id`**, **`seller_id`**, **`pro
     ]),
 ]
 
-# Native filter: giữ nguyên thứ tự & ID (NATIVE_FILTER-01monthdate .. 07sellerstat) để tương thích permalink.
+# Native filter: giữ nguyên thứ tự & ID (NATIVE_FILTER-01monthdate .. 07sellerstat) để tương thích permalink; thêm 08monthlabel.
 FILTERS = [
     ("Khoảng thời gian", "filter_time", None, "month_date", "Dữ liệu Olist: 2017-01-01 → 2018-08-31"),
     ("Bang khách hàng", "filter_select", "v_state_logistics", "customer_state", "Mã bang 2 ký tự (SP, RJ, ...) – tự thu hẹp khi chọn Vùng"),
@@ -662,6 +685,7 @@ FILTERS = [
     ("Phân khúc RFM", "filter_select", "v_rfm_segments", "rfm_segment", "Nhãn CRM theo luật RFM"),
     ("Phương thức thanh toán", "filter_select", "v_payment_mix", "main_payment_type", "Phương thức thanh toán chính của đơn"),
     ("Bang người bán", "filter_select", "v_seller_pareto", "seller_state", "Bang hoạt động của người bán"),
+    ("Tháng (chọn nhanh)", "filter_select", "v_kpi_monthly", "month_label", "Chọn nhanh 1 hoặc nhiều tháng (2017-01 → 2018-08) không cần mở lịch"),
 ]
 TIME_SCOPE = {"v_kpi_monthly", "v_orders", "v_all_orders", "v_category_monthly", "v_sales_items"}
 TEMPORAL_AXES = {"month_date", "purchase_date", "purchase_month"}
@@ -1135,7 +1159,16 @@ def main() -> None:
     info = {"dashboard_id": dash_id, "url": f"http://localhost:8088/superset/dashboard/{DASH_SLUG}/",
             "charts": {k: v["id"] for k, v in charts.items()}, "datasets": {k: v["id"] for k, v in datasets.items()},
             "filters": [f["id"] for f in filters], "tabs": [f"TAB-t{i}" for i in range(1, len(TABS) + 1)]}
-    info_path.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    info_bytes = json.dumps(info, ensure_ascii=False, indent=2).encode("utf-8")
+    try:
+        info_path.write_bytes(info_bytes)
+    except OSError:
+        try:
+            info_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        with open(info_path, "wb") as f:
+            f.write(info_bytes)
     print(f"Dashboard id={dash_id}: {info['url']}")
     print(f"{len(charts)} chart, {len(datasets)} dataset, {len(filters)} native filter; export -> {out.relative_to(ROOT)}")
 

@@ -1,6 +1,6 @@
 # Kết quả kiểm thử QA (tự động)
 
-Chạy lúc 01/12/2026 07:03 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
+Chạy lúc 01/12/2026 07:48 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
 
 **Tổng: 41 ca – PASS 41, FAIL 0, KNOWN 0.**
 
@@ -46,7 +46,7 @@ Chạy lúc 01/12/2026 07:03 bằng `scripts/qa_run.ps1` (Playwright Chromium tr
 | TC38 | Landing responsive 390 px | Mở landing với viewport 390×844 (mobile) | Không cuộn ngang (scrollWidth ≤ 390), không lỗi JS | **PASS** | scrollWidth=390, innerWidth=390, lỗi console=0 |
 | TC39 | ZIP export dashboard đầy đủ | Đọc superset/export/dashboard_olist_presentation.zip | 1 dashboard (có CSS) + 50 chart | **PASS** | 50 chart, 1 dashboard, css Olist Insight trong YAML=True |
 | TC40 | Import dashboard từ ZIP (import_dashboard.py) | docker compose run --rm tools python superset/import_dashboard.py | HTTP 200, rồi dashboard vẫn chạy (TC04–TC30 chạy sau import) | **PASS** | 200 {"message":"OK"} |
-| TC41 | Lệnh chạy trong README hợp lệ | Kiểm script/service README nhắc tới; docker compose config -q (mọi profile) | Mọi tệp tồn tại, service có trong compose, config hợp lệ | **PASS** | 12 script được README nhắc đều tồn tại; docker compose config: 0/0 (0 = hợp lệ); service: ['screenshots', 'superset', 'superset-db', 'tools', 'web'] |
+| TC41 | Lệnh chạy trong README hợp lệ | Kiểm script/service README nhắc tới; docker compose config -q (mọi profile) | Mọi tệp tồn tại, service có trong compose, config hợp lệ | **PASS** | 12 script được README nhắc đều tồn tại; docker compose config: 0/0 (0 = hợp lệ); service: ['screenshots', 'superset', 'superset-db', 'tools', 'web', 'web-api'] |
 
 ## Lỗi console được bỏ qua (vô hại)
 

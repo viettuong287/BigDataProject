@@ -136,6 +136,14 @@
     if (first && last) {
       $("f-scale").textContent = `×${last.factor}: ${nf(0).format(first.raw_month_category_ms)} → ${nf(0).format(last.raw_month_category_ms)} ms thô · ${nf(1).format(last.preaggregated_view_ms)} ms view`;
     }
+    if ($("v-tables")) $("v-tables").textContent = `${q.tables_matched}/${q.tables_total} bảng khớp Parquet`;
+    if ($("v-anchors")) $("v-anchors").textContent = `${q.anchors_passed}/${q.anchors_total} số neo ĐẠT`;
+    if ($("v-scale") && first && last) {
+      $("v-scale").textContent = `${nf(0).format(first.raw_month_category_ms)} → ${nf(0).format(last.raw_month_category_ms)} ms thô · ${nf(1).format(last.preaggregated_view_ms)} ms view`;
+    }
+    if ($("v-latency") && p.query_server_median_ms != null) {
+      $("v-latency").textContent = `${nf(2).format(p.query_server_median_ms)} ms server · ${nf(1).format(p.query_client_median_ms)} ms client`;
+    }
     const gen = new Date(d.generated_at).toLocaleString("vi-VN", { dateStyle: "medium", timeStyle: "short" });
     $("gen-at").textContent = gen;
     $("foot-gen").textContent = gen;
@@ -542,6 +550,12 @@
     document.querySelectorAll(".lookup-chips .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         triggerLookup({ q: chip.dataset.q || "", type: chip.dataset.type || "all", scroll: false });
+      });
+    });
+
+    document.querySelectorAll("[data-demo-q]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        triggerLookup({ q: btn.dataset.demoQ || "", type: btn.dataset.demoType || "all", scroll: true });
       });
     });
 

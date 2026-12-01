@@ -109,7 +109,8 @@
     "NATIVE_FILTER-04category",
     "NATIVE_FILTER-05rfmsegment",
     "NATIVE_FILTER-06mainpaymen",
-    "NATIVE_FILTER-07sellerstat"
+    "NATIVE_FILTER-07sellerstat",
+    "NATIVE_FILTER-08monthlabel"
   ],
   "tabs": [
     "TAB-t1",

@@ -12,10 +12,10 @@
 
 **Ranh giới kết thúc (output của nhóm em).**
 
-- Cơ sở dữ liệu phục vụ trên Neon Postgres (database `olist_analytics`): schema `analytics` (16 bảng + `load_log`), `gold` (7 bảng), `presentation` (22 view + bảng `dim_state`).
-- Dashboard Apache Superset "Thương mại điện tử Olist · Phân tích → Trình bày" tại `http://localhost:8088/superset/dashboard/olist-presentation/`: 7 tab, 45 biểu đồ, 7 bộ lọc native.
+- Cơ sở dữ liệu phục vụ trên Neon Postgres (database `olist_analytics`): schema `analytics` (16 bảng + `load_log`), `gold` (7 bảng), `presentation` ({{var:n_views}} view gồm `v_all_orders` + bảng `dim_state`).
+- Dashboard Apache Superset "Thương mại điện tử Olist · Phân tích → Trình bày" (trạng thái `Published`) tại `http://localhost:8088/superset/dashboard/olist-presentation/`: **8 tab, 50 biểu đồ, 8 bộ lọc native** (bổ sung `Tháng (chọn nhanh)` `month_label`, cascading `Vùng → Bang`, đồng bộ động biểu đồ Tab 1/4/6 và cross-filter an toàn qua `chart_configuration`), **47 tập dữ liệu** (`presentation.*`, `gold.*`, `analytics.*`) và **6 truy vấn mẫu đã lưu** trong SQL Lab.
 - View `presentation.v_decision_hints` (7 luật có ngưỡng và hành động) và `presentation.v_seller_watchlist` (153 người bán, mức ĐỎ/VÀNG) — giao diện cho giai đoạn Decision/Action đọc bằng SQL.
-- Phụ trợ: landing page giới thiệu `http://localhost:8090` (đọc `web/data/kpi.json` xuất từ Neon) và bộ minh chứng trong `evidence/`.
+- Cổng Web & Tra cứu toàn sàn `http://localhost:8090/#tra-cuu` (`web` nginx + `web-api` lập chỉ mục 505.592 dòng Parquet trong RAM) và bộ minh chứng trong `evidence/`.
 
 **Không thuộc phạm vi.** Nhóm em không đọc lại CSV thô, không làm sạch dữ liệu, không chạy lại Spark, không tính lại các phân tích của nhóm Analytics (Pareto, RFM, K-Means, watchlist) và không sửa số liệu của họ. Nhóm em cũng không tự thực thi hành động (gửi email, gọi webhook) — đó là việc của giai đoạn Decision/Action.
 

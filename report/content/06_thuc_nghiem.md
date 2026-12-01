@@ -10,10 +10,10 @@ Bảng: Các kịch bản thực nghiệm
 | E1 | Đối chiếu Parquet ↔ Neon | `validate.py`: đếm dòng 23 bảng; 19 truy vấn số neo/nhất quán | Số kiểm tra đạt |
 | E2 | Hiệu năng nạp | `load_to_neon.py` ghi thời gian từng pha mỗi bảng | Giây, dòng/s, MB/s |
 | E3 | Độ trễ truy vấn | `measure_latency.py`: 21 truy vấn của dashboard qua endpoint pooled, 5 lần sau 1 lần làm nóng | Trung vị, p95 client; thời gian server |
-| E4 | Thời gian tải dashboard | Playwright mở 7 tab sau khi xoá cache (cold) và mở lại (cache); replay 44 chart qua REST API | Giây/tab, ms/chart |
+| E4 | Thời gian tải dashboard | Playwright mở 7 tab phân tích sau khi xoá cache (cold) và mở lại (cache); replay 44 chart qua REST API (trước khi bổ sung Tab 8 tra cứu) | Giây/tab, ms/chart |
 | E5 | Bộ lọc native | 6 kịch bản lọc trên 6 tab, chụp ảnh và đo thời gian | Đạt/không, giây |
 | E6 | Mở rộng ×1 → ×10 | `scale_experiment.py`: nhân bản `fact_order_items` trên Neon, `EXPLAIN ANALYZE` | ms server theo hệ số |
-| E7 | Kiểm thử QA chức năng | `qa_run.ps1` + `qa_check.py` (Playwright): {{var:qa_total}} ca tự động | PASS / FAIL / KNOWN |
+| E7 | Kiểm thử QA chức năng | `qa_run.ps1` + `qa_check.py` (Playwright): {{var:qa_total}} ca tự động (gồm xác nhận 8 tab và 50 chart) | PASS / FAIL / KNOWN |
 
 **Môi trường.** Client là các container Docker trên máy Windows 11 tại Việt Nam; Neon ở Singapore với {{var:neon_cu}} CU (gói miễn phí). Mọi số đo phía client gồm cả độ trễ mạng (RTT `SELECT 1` ≈ {{var:latency_rtt_ms}} ms).
 
@@ -59,7 +59,7 @@ Khi dữ liệu tăng từ ×1 lên ×{{var:scale_max}} ({{var:scale_rows}} dòn
 
 ## 6.7. E7 – Kiểm thử QA chức năng
 
-`qa_check.py` kiểm cả giao diện lẫn dữ liệu: đọc response `/api/v1/chart/data` để kiểm giá trị sau lọc, đo hình học thẻ KPI ở 1440/1280 px, ghi lỗi console, kiểm đổi ngôn ngữ giữ URL, tab, bộ lọc; `qa_run.ps1` thêm `docker compose config` và import lại ZIP. Kết quả **{{var:qa_pass}}/{{var:qa_total}} PASS**, {{var:qa_fail}} FAIL, {{var:qa_known}} KNOWN sau khi sửa các lỗi lượt đầu (menu không sang English, tiêu đề KPI chồng/bị cắt khi lọc, menu xuống hai hàng ở 1280 px; Mục 5.4). Bảng đủ ở Phụ lục E.5.
+`qa_check.py` kiểm cả giao diện lẫn dữ liệu: đọc response `/api/v1/chart/data` để kiểm giá trị sau lọc, đo hình học thẻ KPI ở 1440/1280 px, ghi lỗi console, kiểm đổi ngôn ngữ giữ URL, tab, bộ lọc, đồng thời kiểm cổng web (`:8090`, `kpi.json`, *live replay*, 390 px), xác nhận dashboard mở đủ **8 tab** (TC36) và gói ZIP export chứa đủ **50 biểu đồ** (TC39); `qa_run.ps1` thêm `docker compose config` và kiểm import lại ZIP (TC40–TC41). Kết quả **{{var:qa_pass}}/{{var:qa_total}} PASS**, {{var:qa_fail}} FAIL, {{var:qa_known}} KNOWN sau khi sửa các lỗi lượt đầu (menu không sang English, tiêu đề KPI chồng/bị cắt khi lọc, menu xuống hai hàng ở 1280 px; Mục 5.4). Bảng đủ ở Phụ lục E.5.
 
 {{qa:summary}}
 

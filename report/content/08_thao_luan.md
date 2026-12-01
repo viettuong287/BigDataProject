@@ -4,7 +4,9 @@
 
 - **Ranh giới rõ ràng, data contract tường minh:** nhóm phục vụ chứ không tính lại phân tích của Analytics; mọi con số truy ngược được về một cột Parquet và được đối chiếu tự động. Nhóm trước đổi thuật toán, nhóm sau chỉ cần nạp lại.
 - **Tách tầng vật lý và ngữ nghĩa:** `analytics`/`gold` phản ánh Parquet, `presentation` phản ánh nghiệp vụ; định nghĩa KPI nằm ở một nơi, dùng chung cho dashboard và Decision/Action.
-- **Độ đo không cộng dồn và lọc chéo nhất quán:** AOV, % trễ, review trên thẻ KPI tính lại từ `v_orders` thay vì trung bình của tỷ lệ tháng; kiểm tra nhất quán chéo chứng minh tổng từ gold bằng đúng tổng của Analytics.
+- **Độ đo không cộng dồn và lọc chéo nhất quán:** AOV, % trễ, review trên thẻ KPI tính lại từ `v_orders` (Tab 1) và `v_rfm_customers` (Tab 4) thay vì trung bình của tỷ lệ tháng; `chart_configuration` ngăn cross-filter gửi nhầm cột sang biểu đồ khác dataset; kiểm tra nhất quán chéo chứng minh tổng từ gold bằng đúng tổng của Analytics.
+- **Lọc thời gian an toàn với dữ liệu lịch sử (Data-Anchored Time Range):** vì giao dịch Olist kết thúc ở `2018-08-29`, cơ chế vá `get_since_until` và căn đầu tháng cho `month_date` trong `FLASK_APP_MUTATOR` (`superset_config.py`) đảm bảo các mốc tương đối (*Ngày qua*, *Tuần qua*, *Tháng qua*, *Quý qua*, *Năm qua*) hay khoảng ngoài dữ liệu không rơi vào năm hiện tại (`2026`) gây trạng thái `"Không có dữ liệu"`.
+- **Tra cứu toàn diện ở cả hai kênh:** Superset Tab 8 (`server_table` trên `v_all_orders`, `v_sales_items`, `v_rfm_customers`) kết hợp 6 truy vấn mẫu SQL Lab và `web-api` (`:8090/#tra-cuu`, chỉ mục 505.592 dòng Parquet trong RAM) giúp vừa phân tích tổng hợp vừa tra cứu chi tiết cấp bản ghi mà không làm quá tải Neon khi gõ tìm kiếm.
 - **Đầu ra máy đọc được:** `v_decision_hints` chứa luật, ngưỡng, giá trị và hành động — giai đoạn sau dùng ngay bằng SQL.
 - **Tái lập bằng mã:** Docker Compose, DDL tự sinh, dashboard dựng qua REST API, ảnh chụp tự động, báo cáo này cũng sinh bằng script.
 - **Chi phí gần bằng không khi không dùng:** scale-to-zero cộng cache 10 phút của Superset.
@@ -33,7 +35,7 @@ Khi dữ liệu nguồn tăng 10–100 lần (1–10 triệu đơn):
 
 ## 8.4. Bài học kỹ thuật và hướng cải tiến
 
-**Bài học:** (1) tầng trình bày không chỉ "vẽ biểu đồ" — rủi ro lớn nhất nằm ở ngữ nghĩa số liệu (grain, độ đo không cộng dồn, phạm vi thời gian), nên data contract và đối chiếu tự động là bắt buộc; (2) với dịch vụ serverless, độ trễ người dùng cảm nhận chủ yếu đến từ mạng và cold start, cache ở tầng BI có tác dụng lớn hơn tối ưu SQL ở quy mô này; (3) PgBouncer chế độ transaction hợp với truy vấn ngắn của BI nhưng không hợp với DDL/COPY — phải phân biệt endpoint pooled và direct; (4) dashboard-as-code tốn công ban đầu nhưng trả lại bằng khả năng tái lập và quản lý phiên bản.
+**Bài học:** (1) tầng trình bày không chỉ "vẽ biểu đồ" — rủi ro lớn nhất nằm ở ngữ nghĩa số liệu (grain, độ đo không cộng dồn, phạm vi thời gian), nên data contract và đối chiếu tự động là bắt buộc; (2) công cụ BI mặc định neo bộ lọc thời gian tương đối theo đồng hồ hệ thống, nên với tập dữ liệu lịch sử tĩnh (`2017-01-01 → 2018-08-29`) cần cơ chế neo biên dữ liệu (`Data-Anchored Time Range`) và căn đầu tháng cho cột tổng hợp tháng (`month_date`) để trải nghiệm tương tác không bị đứt gãy; (3) với dịch vụ serverless, độ trễ người dùng cảm nhận chủ yếu đến từ mạng và cold start, cache ở tầng BI có tác dụng lớn hơn tối ưu SQL ở quy mô này; (4) PgBouncer chế độ transaction hợp với truy vấn ngắn của BI nhưng không hợp với DDL/COPY — phải phân biệt endpoint pooled và direct; (5) dashboard-as-code tốn công ban đầu nhưng trả lại bằng khả năng tái lập và quản lý phiên bản.
 
 **Hướng cải tiến:**
 

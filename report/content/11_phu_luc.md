@@ -19,17 +19,18 @@ docker compose run --rm tools python superset/build_dashboard.py
 #    mở http://localhost:8088/superset/dashboard/olist-presentation/  (admin / mật khẩu trong .env)
 #    dự phòng: docker compose run --rm tools python superset/import_dashboard.py
 
-# 3. Tái tạo minh chứng (tuỳ chọn)
+# 3. Tái tạo minh chứng và kiểm thử QA (tuỳ chọn)
 docker compose run --rm tools python scripts/measure_latency.py
 docker compose run --rm tools python scripts/scale_experiment.py
 docker compose run --rm tools python scripts/neon_inventory.py
 docker exec olist-superset bash -c 'rm -rf /app/superset_home/cache/*'
 docker compose run --rm screenshots                       # ảnh + thời gian tải cold/cache
 docker compose run --rm screenshots python scripts/render_diagrams.py
+powershell -ExecutionPolicy Bypass -File scripts\qa_run.ps1   # 41 ca QA tự động
 
-# 4. Landing page (tuỳ chọn): xuất số liệu từ Neon rồi mở http://localhost:8090
+# 4. Cổng Web & Tra cứu toàn sàn (http://localhost:8090/#tra-cuu)
 docker compose run --rm tools python scripts/export_landing_kpi.py
-docker compose up -d web
+docker compose up -d web-api web
 docker compose run --rm screenshots python scripts/screenshot_landing.py
 
 # 5. Sinh lại báo cáo (Python 3.12 trên máy hoặc trong Docker)
@@ -96,7 +97,7 @@ Mã SQL đầy đủ: `sql/10_presentation_views.sql` (tầng ngữ nghĩa) và 
 
 {{shot:evidence/landing_page_mobile.png|0,0,780,1600|Landing page trên điện thoại (390 px): hero, biểu đồ live replay và thẻ KPI xếp một cột|h=9}}
 
-{{shot:evidence/neon_tables_inventory.png||Kiểm kê Neon sinh từ catalog database: 25 bảng, 22 view, số dòng, dung lượng, 0,25 CU, PostgreSQL 18|h=13}}
+{{shot:evidence/neon_tables_inventory.png||Kiểm kê Neon sinh từ catalog database (tại thời điểm chụp 25 bảng, 22 view; hiện tầng ngữ nghĩa đã bổ sung v_all_orders thành 23 view): số dòng, dung lượng, 0,25 CU, PostgreSQL 18|h=13}}
 
 ## E.5. Kiểm thử QA chức năng
 
@@ -110,7 +111,7 @@ Mã SQL đầy đủ: `sql/10_presentation_views.sql` (tầng ngữ nghĩa) và 
 
 - Kho mã nguồn của nhóm: {{var:repo_url}}
 - Đầu vào upstream: repo `Analytics-main` do nhóm Analytics cung cấp (tài liệu bàn giao sao chép trong `docs/upstream/`); repo Processing: https://github.com/NguyenAlpha/big-data
-- `docker-compose.yml` gồm các dịch vụ `superset-db` (Postgres 16, metadata), `superset` (4.1.2, cổng 8088, 4 worker), `tools` (Python 3.12: loader, kiểm chứng, dựng dashboard, đo đạc, xuất `kpi.json`), `screenshots` (Playwright) và `web` (nginx 1.27, landing page, cổng 8090).
+- `docker-compose.yml` gồm **6 dịch vụ**: `superset-db` (Postgres 16, metadata), `superset` (4.1.2, cổng 8088, 4 worker), `tools` (Python 3.12: loader, kiểm chứng, dựng dashboard, đo đạc, xuất `kpi.json`), `screenshots` (Playwright), `web-api` (`scripts/web_lookup_api.py`, cổng nội bộ 8091, lập chỉ mục 505.592 dòng Parquet trong RAM) và `web` (nginx 1.27, cổng 8090, reverse proxy `/api/` sang `web-api`).
 
 {{source_tree}}
 
@@ -127,8 +128,8 @@ Bảng: Ma trận đóng góp theo sản phẩm bàn giao (C = chính, H = hỗ 
 |---|---|---|---|
 | Kiến trúc, ranh giới, data contract | C | H | H |
 | Project Neon, loader, `load_log`, `validate.py` | C | H | |
-| Tầng ngữ nghĩa: 22 view, KPI, luật quyết định | H | C | |
-| Superset Docker, dashboard 7 tab, 7 bộ lọc | H | C | H |
+| Tầng ngữ nghĩa: {{var:n_views}} view (`v_all_orders` + 22 view), KPI, luật quyết định | H | C | |
+| Superset Docker, dashboard 8 tab, 50 biểu đồ, 47 dataset, 6 saved query, 8 bộ lọc | H | C | H |
 | Đo độ trễ, tải dashboard, thí nghiệm ×10 | H | | C |
 | Ảnh minh chứng, kiểm thử bộ lọc, kiểm kê Neon | | H | C |
 | Báo cáo, README, tài liệu tham khảo | H | H | C |
