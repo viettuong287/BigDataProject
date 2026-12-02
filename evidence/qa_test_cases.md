@@ -1,6 +1,6 @@
 # Kết quả kiểm thử QA (tự động)
 
-Chạy lúc 01/12/2026 08:34 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
+Chạy lúc 02/12/2026 14:38 bằng `scripts/qa_run.ps1` (Playwright Chromium trong service `screenshots` + kiểm tra phía host). Superset 4.1.2 tại `:8088`, landing page tại `:8090`.
 
 **Tổng: 41 ca – PASS 41, FAIL 0, KNOWN 0.**
 
@@ -40,7 +40,7 @@ Chạy lúc 01/12/2026 08:34 bằng `scripts/qa_run.ps1` (Playwright Chromium tr
 | TC32 | Nút 'Trang giới thiệu' → landing page | Bấm nút 'Trang giới thiệu' ở thanh menu phải | Mở landing ở tab mới | **PASS** | href=http://localhost:8090/, nhãn="Trang giới thiệu", tab mới: http://localhost:8090/ |
 | TC33 | Landing page tải được, không lỗi JS | Mở http://localhost:8090/ (trong Docker: http://web/) | HTTP 200, tiêu đề Olist Insight, không lỗi console/pageerror | **PASS** | HTTP 200, title='Olist Insight · Từ Parquet đến quyết định kinh doa', lỗi console=0 |
 | TC34 | Landing tải data/kpi.json | Theo dõi request data/kpi.json khi mở trang | HTTP 200, JSON hợp lệ, phần Insight được điền số liệu | **PASS** | kpi.json HTTP 200, 75397 byte, 6 dòng top danh mục |
-| TC35 | Biểu đồ hero 'live replay' chạy | Đọc dòng ticker + số cột SVG, chờ 3,5 s, đọc lại | Ticker đổi tháng, số cột tăng/không giảm | **PASS** | ticker 'Tháng 3/2017 · doanh thu R$ ' → 'Tháng 7/2017 · doanh thu R$ '; số cột 20 → 20 |
+| TC35 | Biểu đồ hero 'live replay' chạy | Đọc dòng ticker + số cột SVG, chờ 3,5 s, đọc lại | Ticker đổi tháng, số cột tăng/không giảm | **PASS** | ticker 'Tháng 4/2017 · doanh thu R$ ' → 'Tháng 8/2017 · doanh thu R$ '; số cột 20 → 20 |
 | TC36 | Nút 'Mở dashboard' mở đúng dashboard Superset | Đọc href các nút dashboard, mở URL đó với phiên đã đăng nhập | href = http://localhost:8088/superset/dashboard/olist-presentation/; trang dashboard 8 tab hiển thị | **PASS** | 3 link 'dashboard' → ['http://localhost:8088/superset/dashboard/olist-presentation/']; mở link (đã đăng nhập) thấy 8 tab=True |
 | TC37 | Link GitHub đúng | Đọc mọi link github.com trên landing, GET thử | Mọi link = https://github.com/viettuong287/BigDataProject, HTTP 200 | **PASS** | href=['https://github.com/viettuong287/BigDataProject'], GET https://github.com/viettuong287/BigDataProject → 200 |
 | TC38 | Landing responsive 390 px | Mở landing với viewport 390×844 (mobile) | Không cuộn ngang (scrollWidth ≤ 390), không lỗi JS | **PASS** | scrollWidth=390, innerWidth=390, lỗi console=0 |

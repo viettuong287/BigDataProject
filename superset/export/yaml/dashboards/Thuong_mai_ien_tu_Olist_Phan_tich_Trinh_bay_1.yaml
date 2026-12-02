@@ -241,8 +241,71 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   i */\n::-webkit-scrollbar { width: 10px; height: 10px; }\n::-webkit-scrollbar-thumb\
   \ { background: rgba(148, 163, 184, 0.45); border-radius: 99px; border: 2px solid\
   \ transparent; background-clip: padding-box; }\n::-webkit-scrollbar-track { background:\
-  \ transparent; }\n\n.dashboard-component-tabs .ant-tabs-nav .ant-tabs-tab { padding:\
-  \ 4px 5px !important; font-size: 11.5px !important; margin: 0 !important; }\n"
+  \ transparent; }\n\n/* ---- B\u1EA3ng d\u1EEF li\u1EC7u: t\xECm ki\u1EBFm to\xE0\
+  n t\u1EADp ph\xEDa server, \u1EA9n input g\u1ED1c & ph\xE2n trang g\u1ECDn ----\
+  \ */\n.oi-orig-search-hidden,\n.oi-page-hidden {\n  display: none !important;\n\
+  }\n\n.dt-controls {\n  margin-bottom: 8px;\n}\n.dt-controls .row {\n  display: flex;\n\
+  \  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n\
+  \  gap: 8px;\n  margin: 0 !important;\n}\n.dt-controls .row > [class*=\"col-\"]\
+  \ {\n  width: auto !important;\n  float: none !important;\n  padding: 0 !important;\n\
+  }\n.dt-controls .row > [class*=\"col-\"]:last-child {\n  margin-left: auto;\n}\n\
+  \n.dt-select-page-size {\n  display: inline-flex;\n  align-items: center;\n  gap:\
+  \ 6px;\n  font-size: 12.5px;\n  color: #475569;\n  font-weight: 500;\n  white-space:\
+  \ nowrap;\n}\n.dt-select-page-size select.form-control {\n  height: 30px !important;\n\
+  \  padding: 2px 8px !important;\n  border-radius: 8px !important;\n  border: 1.5px\
+  \ solid #cbd5e1 !important;\n  background: #f8fafc !important;\n  color: #0f172a\
+  \ !important;\n  font-size: 12.5px;\n  font-weight: 600;\n  width: auto !important;\n\
+  \  display: inline-block !important;\n}\n.dt-select-page-size select.form-control:focus\
+  \ {\n  border-color: #6366f1 !important;\n  box-shadow: 0 0 0 3px rgba(99, 102,\
+  \ 241, 0.18) !important;\n  outline: none !important;\n}\n\n.dt-global-filter {\n\
+  \  float: none !important;\n  display: inline-flex !important;\n  align-items: center;\n\
+  \  gap: 8px;\n  flex-wrap: wrap;\n}\n.oi-srv-search-wrap {\n  display: inline-flex;\n\
+  \  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.oi-srv-search-box\
+  \ {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n\
+  .oi-srv-search-input {\n  min-width: 220px;\n  padding-right: 26px !important;\n\
+  \  font-size: 12.5px !important;\n}\n.oi-srv-search-clear {\n  position: absolute;\n\
+  \  right: 6px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 18px;\n  height:\
+  \ 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: rgba(100,\
+  \ 116, 139, 0.18);\n  color: #334155;\n  font-size: 13px;\n  line-height: 1;\n \
+  \ font-weight: 700;\n  display: inline-flex;\n  align-items: center;\n  justify-content:\
+  \ center;\n  cursor: pointer;\n}\n.oi-srv-search-clear:hover {\n  background: rgba(99,\
+  \ 102, 241, 0.22);\n  color: #4f46e5;\n}\n.oi-srv-search-badge {\n  display: inline-flex;\n\
+  \  align-items: center;\n  height: 24px;\n  padding: 0 9px;\n  border-radius: 999px;\n\
+  \  font-size: 11.5px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n\
+  \  background: #eef2ff;\n  color: #4f46e5;\n  border: 1px solid #c7d2fe;\n  white-space:\
+  \ nowrap;\n}\n.oi-srv-search-badge:empty {\n  display: none;\n}\n.oi-srv-search-badge.is-loading\
+  \ {\n  background: #f1f5f9;\n  color: #475569;\n  border-color: #cbd5e1;\n}\n.oi-srv-search-badge.is-empty\
+  \ {\n  background: #fef2f2;\n  color: #dc2626;\n  border-color: #fecaca;\n}\n\n\
+  .dt-pagination {\n  display: flex !important;\n  align-items: center;\n  justify-content:\
+  \ flex-end;\n  gap: 6px;\n  flex-wrap: wrap;\n  padding-top: 8px !important;\n \
+  \ text-align: right;\n}\n.oi-pager-info {\n  order: 1;\n  margin-right: auto;\n\
+  \  font-size: 12px;\n  color: #64748b;\n  font-weight: 500;\n  font-variant-numeric:\
+  \ tabular-nums;\n  white-space: nowrap;\n}\n.oi-pager-prev {\n  order: 2;\n}\n.dt-pagination\
+  \ > ul.pagination,\n.dt-pagination > ul.pagination.pagination-sm {\n  order: 3;\n\
+  \  display: inline-flex !important;\n  align-items: center;\n  gap: 3px;\n  margin:\
+  \ 0 !important;\n  padding: 0;\n}\n.oi-pager-next {\n  order: 4;\n}\n.dt-pagination\
+  \ ul.pagination > li {\n  display: inline-flex;\n}\n.dt-pagination ul.pagination\
+  \ > li > a,\n.dt-pagination ul.pagination > li > span,\n.oi-pager-btn {\n  display:\
+  \ inline-flex !important;\n  align-items: center;\n  justify-content: center;\n\
+  \  min-width: 28px;\n  height: 28px;\n  padding: 0 8px !important;\n  margin: 0\
+  \ !important;\n  float: none !important;\n  border-radius: 999px !important;\n \
+  \ border: 1px solid #e2e8f0 !important;\n  background: #ffffff !important;\n  color:\
+  \ #334155 !important;\n  font-size: 12px !important;\n  font-weight: 600 !important;\n\
+  \  line-height: 1 !important;\n  font-variant-numeric: tabular-nums;\n  text-decoration:\
+  \ none !important;\n  cursor: pointer;\n  transition: background-color 0.15s ease,\
+  \ border-color 0.15s ease, color 0.15s ease;\n}\n.dt-pagination ul.pagination >\
+  \ li > a:hover,\n.oi-pager-btn:not(:disabled):hover {\n  background: #eef2ff !important;\n\
+  \  border-color: #a5b4fc !important;\n  color: #4f46e5 !important;\n}\n.dt-pagination\
+  \ ul.pagination > li.active > a,\n.dt-pagination ul.pagination > li.active > a:hover,\n\
+  .dt-pagination ul.pagination > li.active > a:focus {\n  background: #6366f1 !important;\n\
+  \  border-color: #6366f1 !important;\n  color: #ffffff !important;\n  box-shadow:\
+  \ 0 4px 12px -4px rgba(99, 102, 241, 0.7);\n}\n.dt-pagination ul.pagination > li.dt-pagination-ellipsis\
+  \ > span,\n.dt-pagination ul.pagination > li.dt-pagination-ellipsis > span:hover\
+  \ {\n  border-color: transparent !important;\n  background: transparent !important;\n\
+  \  color: #94a3b8 !important;\n  min-width: 18px;\n  padding: 0 2px !important;\n\
+  \  cursor: default;\n}\n.oi-pager-btn:disabled {\n  opacity: 0.4;\n  cursor: not-allowed;\n\
+  }\n\n.dashboard-component-tabs .ant-tabs-nav .ant-tabs-tab { padding: 4px 5px !important;\
+  \ font-size: 11.5px !important; margin: 0 !important; }\n"
 slug: olist-presentation
 certified_by: null
 certification_details: null

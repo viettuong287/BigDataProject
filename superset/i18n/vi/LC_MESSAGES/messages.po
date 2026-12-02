@@ -1137,6 +1137,11 @@ msgstr "Tìm kiếm..."
 msgid "Search %s records"
 msgstr "Tìm trong %s dòng"
 
+msgid "search.num_records"
+msgid_plural "%s records..."
+msgstr[0] "%s dòng"
+msgstr[1] "%s dòng..."
+
 msgid "%s record"
 msgid_plural "%s records"
 msgstr[0] "%s dòng"
@@ -1150,6 +1155,24 @@ msgstr "dòng"
 
 msgid "Show"
 msgstr "Hiển thị"
+
+msgid "page_size.show"
+msgstr "Hiện"
+
+msgid "page_size.all"
+msgstr "Tất cả"
+
+msgid "page_size.entries"
+msgstr "dòng"
+
+msgid "all"
+msgstr "tất cả"
+
+msgid "table.previous_page"
+msgstr "Trước"
+
+msgid "table.next_page"
+msgstr "Sau"
 
 msgid "Showing %s of %s"
 msgstr "Hiển thị %s / %s"

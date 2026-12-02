@@ -224,3 +224,613 @@
   })();
 })();
 </script>
+<script nonce="{% if csp_nonce is defined %}{{ csp_nonce() }}{% endif %}">
+/* Cầu nối tìm kiếm toàn tập cho bảng phân trang phía server (X-Olist-Table-Search)
+   và phân trang gọn + tiếng Việt cho mọi Table chart trên Superset. */
+(function () {
+  if (window.__olistTableBridge) return;
+  window.__olistTableBridge = true;
+
+  var activeSearch = new Map();
+  var serverTableIds = new Set();
+  var rowCountBySlice = new Map();
+  var lastQueryRowCount = new Map();
+  var unfilteredRowCount = new Map();
+  var loadingSlices = new Set();
+  var isMutating = false;
+  var scanScheduled = false;
+
+  var IS_VI = (function () {
+    try {
+      var appEl = document.getElementById("app");
+      var bs = appEl && appEl.getAttribute("data-bootstrap");
+      if (bs) {
+        var parsed = JSON.parse(bs);
+        var loc = parsed && parsed.common && parsed.common.locale;
+        if (loc) return String(loc).indexOf("vi") === 0;
+      }
+    } catch (e) { /* bỏ qua lỗi parse bootstrap */ }
+    return document.documentElement && document.documentElement.lang
+      ? document.documentElement.lang.indexOf("vi") === 0
+      : true;
+  })();
+
+  function fmtInt(n) {
+    return typeof n === "number" && isFinite(n) ? Number(n).toLocaleString("vi-VN") : "";
+  }
+
+  function getFiber(el) {
+    if (!el) return null;
+    var keys = Object.keys(el);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf("__reactFiber$") === 0 || keys[i].indexOf("__reactInternalInstance$") === 0) {
+        return el[keys[i]];
+      }
+    }
+    return null;
+  }
+
+  function inspectTableFiber(el) {
+    var info = {
+      sliceId: "",
+      serverPagination: false,
+      setDataMask: null,
+      pageSize: 15,
+      rowCount: null
+    };
+    var inner = (el && el.querySelector && el.querySelector(".dt-global-filter, .dt-pagination, .dt-controls, table")) || el;
+    var fiber = getFiber(inner);
+    var hops = 0;
+    while (fiber && hops < 45) {
+      var props = fiber.memoizedProps;
+      if (props && typeof props === "object") {
+        if (!info.setDataMask && typeof props.setDataMask === "function") {
+          info.setDataMask = props.setDataMask;
+        }
+        if (props.serverPagination === true) {
+          info.serverPagination = true;
+        }
+        if (props.serverPaginationData && typeof props.serverPaginationData.pageSize === "number") {
+          info.pageSize = props.serverPaginationData.pageSize;
+        } else if (typeof props.pageSize === "number" && props.pageSize > 0 && info.pageSize === 15) {
+          info.pageSize = props.pageSize;
+        }
+        if (typeof props.rowCount === "number" && info.rowCount === null) {
+          info.rowCount = props.rowCount;
+        }
+        var fd = props.rawFormData || props.formData;
+        if (fd && typeof fd === "object") {
+          if (fd.server_pagination === true) info.serverPagination = true;
+          if (!info.sliceId && fd.slice_id != null) info.sliceId = String(fd.slice_id);
+          if (typeof fd.server_page_length === "number" && fd.server_page_length > 0 && !props.serverPaginationData) {
+            info.pageSize = fd.server_page_length;
+          }
+        }
+        if (!info.sliceId) {
+          if (props.sliceId != null) info.sliceId = String(props.sliceId);
+          else if (props.chartId != null) info.sliceId = String(props.chartId);
+        }
+      }
+      fiber = fiber.return;
+      hops++;
+    }
+    return info;
+  }
+
+  function resolveSliceId(container, fiberInfo) {
+    if (!container) return "";
+    var byTest = container.closest && container.closest("[data-test-chart-id]");
+    if (byTest) {
+      var v = byTest.getAttribute("data-test-chart-id");
+      if (v) return String(v);
+    }
+    var byId = container.closest && container.closest('[id^="chart-id-"]');
+    if (byId && byId.id) {
+      var m1 = byId.id.match(/^chart-id-(\d+)/);
+      if (m1) return m1[1];
+    }
+    var holder = container.closest && container.closest(".dashboard-component-chart-holder, .chart-container");
+    if (holder) {
+      var link = holder.querySelector('.header-title a[href*="slice_id="]');
+      if (link && link.href) {
+        var m2 = link.href.match(/[?&]slice_id=(\d+)/);
+        if (m2) return m2[1];
+      }
+    }
+    return (fiberInfo && fiberInfo.sliceId) || "";
+  }
+
+  function cloneHeadersWithSearch(origHeaders, input, q, sliceId) {
+    var enc = encodeURIComponent(q);
+    if (origHeaders instanceof Headers) {
+      var h = new Headers(origHeaders);
+      h.set("X-Olist-Table-Search", enc);
+      h.set("X-Olist-Table-Slice", sliceId);
+      return h;
+    }
+    if (Array.isArray(origHeaders)) {
+      var arr = origHeaders.filter(function (pair) {
+        return pair && pair[0] && !/^x-olist-table-(search|slice)$/i.test(String(pair[0]));
+      });
+      arr.push(["X-Olist-Table-Search", enc], ["X-Olist-Table-Slice", sliceId]);
+      return arr;
+    }
+    if (origHeaders && typeof origHeaders === "object") {
+      var obj = Object.assign({}, origHeaders);
+      obj["X-Olist-Table-Search"] = enc;
+      obj["X-Olist-Table-Slice"] = sliceId;
+      return obj;
+    }
+    if (typeof Request !== "undefined" && input instanceof Request) {
+      var rh = new Headers(input.headers);
+      rh.set("X-Olist-Table-Search", enc);
+      rh.set("X-Olist-Table-Slice", sliceId);
+      return rh;
+    }
+    return { "X-Olist-Table-Search": enc, "X-Olist-Table-Slice": sliceId };
+  }
+
+  function extractRowcount(data) {
+    if (!data || !Array.isArray(data.result)) return null;
+    for (var i = 0; i < data.result.length; i++) {
+      var entry = data.result[i];
+      if (entry && Array.isArray(entry.data) && entry.data.length && typeof entry.data[0].rowcount === "number") {
+        return entry.data[0].rowcount;
+      }
+    }
+    return null;
+  }
+
+  function scheduleScan() {
+    if (scanScheduled) return;
+    scanScheduled = true;
+    setTimeout(function () {
+      scanScheduled = false;
+      scanTables();
+    }, 50);
+  }
+
+  if (typeof window.fetch === "function") {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      var method = ((init && init.method) || (input && typeof input !== "string" && input.method) || "GET").toUpperCase();
+      var sliceId = "";
+      var q = "";
+      var nextInit = init;
+
+      if (method === "POST" && url.indexOf("/api/v1/chart/data") !== -1 && init && typeof init.body === "string") {
+        try {
+          var body = JSON.parse(init.body);
+          if (body && body.form_data && body.form_data.viz_type === "table" && body.form_data.server_pagination === true) {
+            sliceId = String(body.form_data.slice_id || "");
+            if (sliceId) {
+              serverTableIds.add(sliceId);
+              q = activeSearch.get(sliceId) || "";
+              if (q) {
+                nextInit = Object.assign({}, init);
+                nextInit.headers = cloneHeadersWithSearch(init.headers, input, q, sliceId);
+                loadingSlices.add(sliceId);
+                scheduleScan();
+              }
+            }
+          }
+        } catch (e) { /* không phải JSON hợp lệ */ }
+      }
+
+      var p = origFetch.call(this, input, nextInit);
+      if (!sliceId) return p;
+
+      return p.then(
+        function (res) {
+          loadingSlices.delete(sliceId);
+          try {
+            res.clone().json().then(function (data) {
+              var count = extractRowcount(data);
+              if (typeof count === "number") {
+                rowCountBySlice.set(sliceId, count);
+                lastQueryRowCount.set(sliceId, count);
+                if (!q) unfilteredRowCount.set(sliceId, count);
+              }
+              scheduleScan();
+            }).catch(function () { scheduleScan(); });
+          } catch (e) {
+            scheduleScan();
+          }
+          return res;
+        },
+        function (err) {
+          loadingSlices.delete(sliceId);
+          scheduleScan();
+          throw err;
+        }
+      );
+    };
+  }
+
+  function applyServerSearch(sliceId, container, rawVal) {
+    var val = String(rawVal || "").trim();
+    if (val) activeSearch.set(sliceId, val);
+    else activeSearch.delete(sliceId);
+
+    var fiberInfo = inspectTableFiber(container);
+    if (typeof fiberInfo.setDataMask === "function") {
+      if (val) loadingSlices.add(sliceId);
+      fiberInfo.setDataMask({
+        ownState: {
+          currentPage: 0,
+          pageSize: fiberInfo.pageSize || 15,
+          olistSearch: val,
+          _olistNonce: Date.now()
+        }
+      });
+    }
+    scheduleScan();
+  }
+
+  function translateTextNodes(el, map) {
+    if (!el || !IS_VI) return;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue) {
+        var trimmed = n.nodeValue.trim();
+        if (Object.prototype.hasOwnProperty.call(map, trimmed)) {
+          n.nodeValue = n.nodeValue.replace(trimmed, map[trimmed]);
+        }
+      }
+    }
+  }
+
+  function enhanceTableI18n(container) {
+    if (!IS_VI) return;
+    var sizeWrap = container.querySelector(".dt-select-page-size");
+    if (sizeWrap) {
+      translateTextNodes(sizeWrap, {
+        "Show": "Hiện",
+        "entries": "dòng",
+        "page_size.show": "Hiện",
+        "page_size.entries": "dòng"
+      });
+      var allOpt = sizeWrap.querySelector('option[value="0"]');
+      if (allOpt && (allOpt.textContent === "All" || allOpt.textContent === "page_size.all")) {
+        allOpt.textContent = "Tất cả";
+      }
+    }
+    var filterWrap = container.querySelector(".dt-global-filter");
+    if (filterWrap) {
+      translateTextNodes(filterWrap, { "Search": "Tìm kiếm" });
+      var origInput = filterWrap.querySelector("input.form-control:not(.oi-srv-search-input)");
+      if (origInput && origInput.placeholder) {
+        var m = origInput.placeholder.match(/^(\d[\d,.]*)\s+records?\.{0,3}$/i);
+        if (m) {
+          var num = Number(m[1].replace(/[,.]/g, ""));
+          origInput.placeholder = isFinite(num) && num > 0
+            ? "Tìm trong " + fmtInt(num) + " dòng..."
+            : "Tìm kiếm...";
+        }
+      }
+    }
+  }
+
+  function enhanceServerSearch(container, sliceId, fiberInfo) {
+    var filterWrap = container.querySelector(".dt-global-filter");
+    if (!filterWrap) return;
+
+    var origInput = filterWrap.querySelector("input.form-control:not(.oi-srv-search-input)");
+    if (origInput && !origInput.classList.contains("oi-orig-search-hidden")) {
+      origInput.classList.add("oi-orig-search-hidden");
+    }
+
+    var wrap = filterWrap.querySelector(".oi-srv-search-wrap");
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "oi-srv-search-wrap";
+
+      var box = document.createElement("span");
+      box.className = "oi-srv-search-box";
+
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "form-control input-sm oi-srv-search-input";
+      input.setAttribute("aria-label", "Tìm toàn bộ dữ liệu");
+
+      var clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "oi-srv-search-clear";
+      clearBtn.title = "Xoá tìm kiếm";
+      clearBtn.setAttribute("aria-label", "Xoá tìm kiếm");
+      clearBtn.textContent = "×";
+      clearBtn.style.display = "none";
+
+      var badge = document.createElement("span");
+      badge.className = "oi-srv-search-badge";
+
+      box.appendChild(input);
+      box.appendChild(clearBtn);
+      wrap.appendChild(box);
+      wrap.appendChild(badge);
+      filterWrap.appendChild(wrap);
+
+      var timer = null;
+      input.addEventListener("input", function () {
+        var sid = wrap.dataset.sliceId || sliceId;
+        clearBtn.style.display = input.value ? "inline-flex" : "none";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var cur = activeSearch.get(sid) || "";
+          if (input.value.trim() !== cur) {
+            applyServerSearch(sid, container, input.value);
+          }
+        }, 350);
+      });
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          clearTimeout(timer);
+          var sid = wrap.dataset.sliceId || sliceId;
+          applyServerSearch(sid, container, input.value);
+        } else if (ev.key === "Escape" && input.value) {
+          ev.preventDefault();
+          clearTimeout(timer);
+          input.value = "";
+          clearBtn.style.display = "none";
+          var sid = wrap.dataset.sliceId || sliceId;
+          applyServerSearch(sid, container, "");
+        }
+      });
+      clearBtn.addEventListener("click", function () {
+        clearTimeout(timer);
+        input.value = "";
+        clearBtn.style.display = "none";
+        var sid = wrap.dataset.sliceId || sliceId;
+        applyServerSearch(sid, container, "");
+        input.focus();
+      });
+    }
+
+    wrap.dataset.sliceId = sliceId;
+    var srvInput = wrap.querySelector(".oi-srv-search-input");
+    var srvClear = wrap.querySelector(".oi-srv-search-clear");
+    var srvBadge = wrap.querySelector(".oi-srv-search-badge");
+
+    var totalRows = unfilteredRowCount.get(sliceId);
+    if (typeof totalRows !== "number") totalRows = rowCountBySlice.get(sliceId);
+    if (typeof totalRows !== "number" && typeof fiberInfo.rowCount === "number") totalRows = fiberInfo.rowCount;
+    srvInput.placeholder = typeof totalRows === "number" && totalRows > 0
+      ? "Tìm trong " + fmtInt(totalRows) + " dòng..."
+      : "Tìm toàn bộ dữ liệu...";
+
+    var q = activeSearch.get(sliceId) || "";
+    if (document.activeElement !== srvInput && srvInput.value !== q) {
+      srvInput.value = q;
+    }
+    srvClear.style.display = (srvInput.value || q) ? "inline-flex" : "none";
+
+    if (loadingSlices.has(sliceId)) {
+      srvBadge.textContent = "Đang tìm...";
+      srvBadge.className = "oi-srv-search-badge is-loading";
+    } else if (q) {
+      var cnt = lastQueryRowCount.has(sliceId)
+        ? lastQueryRowCount.get(sliceId)
+        : (typeof fiberInfo.rowCount === "number" ? fiberInfo.rowCount : rowCountBySlice.get(sliceId));
+      if (typeof cnt === "number") {
+        srvBadge.textContent = fmtInt(cnt) + " kết quả";
+        srvBadge.className = "oi-srv-search-badge" + (cnt === 0 ? " is-empty" : "");
+      } else {
+        srvBadge.textContent = "";
+        srvBadge.className = "oi-srv-search-badge";
+      }
+    } else {
+      srvBadge.textContent = "";
+      srvBadge.className = "oi-srv-search-badge";
+    }
+  }
+
+  function getPaginationFiber(dtPag) {
+    var inner = (dtPag && dtPag.querySelector && dtPag.querySelector("ul.pagination")) || dtPag;
+    var f = getFiber(inner);
+    var hops = 0;
+    while (f && hops < 12) {
+      var p = f.memoizedProps;
+      if (p && typeof p.onPageChange === "function" && typeof p.pageCount === "number") {
+        return {
+          pageCount: p.pageCount,
+          currentPage: typeof p.currentPage === "number" ? p.currentPage : 0,
+          onPageChange: p.onPageChange
+        };
+      }
+      f = f.return;
+      hops++;
+    }
+    return null;
+  }
+
+  function goToPage(dtPag, targetPage) {
+    var pf = getPaginationFiber(dtPag);
+    if (pf && typeof pf.onPageChange === "function") {
+      if (targetPage >= 0 && targetPage < pf.pageCount) {
+        pf.onPageChange(targetPage);
+      }
+      return;
+    }
+    var link = dtPag.querySelector('ul.pagination a[href="#page-' + targetPage + '"]');
+    if (link) link.click();
+  }
+
+  function enhancePagination(container, isServer, sliceId, fiberInfo) {
+    var dtPag = container.querySelector(".dt-pagination");
+    if (!dtPag) return;
+    var ul = dtPag.querySelector("ul.pagination");
+    if (!ul) return;
+
+    var pf = getPaginationFiber(dtPag);
+    var lis = Array.prototype.slice.call(ul.children);
+    var numItems = [];
+    var activeDomPage = 0;
+
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i];
+      var a = li.querySelector('a[href^="#page-"]');
+      if (a) {
+        var m = (a.getAttribute("href") || "").match(/^#page-(\d+)$/);
+        if (m) {
+          var pageIdx = Number(m[1]);
+          numItems.push({ li: li, page: pageIdx, pos: i });
+          if (li.classList.contains("active")) activeDomPage = pageIdx;
+        }
+      }
+    }
+
+    var currentPage = pf ? pf.currentPage : activeDomPage;
+    var pageCount = pf ? pf.pageCount : (numItems.length ? numItems[numItems.length - 1].page + 1 : 1);
+
+    if (numItems.length > 5) {
+      var firstPage = numItems[0].page;
+      var lastPage = numItems[numItems.length - 1].page;
+      var keep = {};
+      keep[firstPage] = true;
+      keep[lastPage] = true;
+
+      if (currentPage <= firstPage + 2) {
+        for (var k1 = 1; k1 <= 3; k1++) {
+          if (firstPage + k1 < lastPage) keep[firstPage + k1] = true;
+        }
+      } else if (currentPage >= lastPage - 2) {
+        for (var k2 = 1; k2 <= 3; k2++) {
+          if (lastPage - k2 > firstPage) keep[lastPage - k2] = true;
+        }
+      } else {
+        if (currentPage - 1 > firstPage) keep[currentPage - 1] = true;
+        keep[currentPage] = true;
+        if (currentPage + 1 < lastPage) keep[currentPage + 1] = true;
+      }
+
+      var keptMiddle = [];
+      for (var j = 0; j < numItems.length; j++) {
+        var item = numItems[j];
+        var visible = !!keep[item.page];
+        item.li.classList.toggle("oi-page-hidden", !visible);
+        if (visible && item.page !== firstPage && item.page !== lastPage) {
+          keptMiddle.push(item.page);
+        }
+      }
+
+      var minMid = keptMiddle.length ? keptMiddle[0] : lastPage;
+      var maxMid = keptMiddle.length ? keptMiddle[keptMiddle.length - 1] : firstPage;
+      var activePos = -1;
+      for (var p = 0; p < lis.length; p++) {
+        if (lis[p].classList.contains("active")) { activePos = p; break; }
+      }
+
+      for (var e = 0; e < lis.length; e++) {
+        if (lis[e].classList.contains("dt-pagination-ellipsis")) {
+          var isBeforeMid = activePos !== -1 ? e < activePos : e < lis.length / 2;
+          var showEllipsis = isBeforeMid ? (minMid > firstPage + 1) : (maxMid < lastPage - 1);
+          lis[e].classList.toggle("oi-page-hidden", !showEllipsis);
+        }
+      }
+    } else {
+      for (var u = 0; u < lis.length; u++) {
+        lis[u].classList.remove("oi-page-hidden");
+      }
+    }
+
+    var infoEl = dtPag.querySelector(".oi-pager-info");
+    if (!infoEl) {
+      infoEl = document.createElement("span");
+      infoEl.className = "oi-pager-info";
+      dtPag.appendChild(infoEl);
+    }
+
+    var prevBtn = dtPag.querySelector(".oi-pager-prev");
+    if (!prevBtn) {
+      prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "oi-pager-btn oi-pager-prev";
+      prevBtn.title = "Trang trước";
+      prevBtn.setAttribute("aria-label", "Trang trước");
+      prevBtn.textContent = "‹";
+      prevBtn.addEventListener("click", function () {
+        var cur = getPaginationFiber(dtPag);
+        var cp = cur ? cur.currentPage : activeDomPage;
+        if (cp > 0) goToPage(dtPag, cp - 1);
+      });
+      dtPag.appendChild(prevBtn);
+    }
+
+    var nextBtn = dtPag.querySelector(".oi-pager-next");
+    if (!nextBtn) {
+      nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "oi-pager-btn oi-pager-next";
+      nextBtn.title = "Trang sau";
+      nextBtn.setAttribute("aria-label", "Trang sau");
+      nextBtn.textContent = "›";
+      nextBtn.addEventListener("click", function () {
+        var cur = getPaginationFiber(dtPag);
+        var cp = cur ? cur.currentPage : activeDomPage;
+        var pc = cur ? cur.pageCount : pageCount;
+        if (cp < pc - 1) goToPage(dtPag, cp + 1);
+      });
+      dtPag.appendChild(nextBtn);
+    }
+
+    prevBtn.disabled = currentPage <= 0;
+    nextBtn.disabled = currentPage >= pageCount - 1;
+
+    var summary = "Trang " + fmtInt(currentPage + 1) + " / " + fmtInt(Math.max(1, pageCount));
+    if (isServer) {
+      var totalRows = lastQueryRowCount.has(sliceId)
+        ? lastQueryRowCount.get(sliceId)
+        : (rowCountBySlice.has(sliceId) ? rowCountBySlice.get(sliceId) : fiberInfo.rowCount);
+      if (typeof totalRows === "number") {
+        summary += " · " + fmtInt(totalRows) + " dòng";
+      }
+    }
+    if (infoEl.textContent !== summary) infoEl.textContent = summary;
+  }
+
+  function scanTables() {
+    if (isMutating) return;
+    isMutating = true;
+    try {
+      var tables = document.querySelectorAll('[data-test-viz-type="table"]');
+      for (var i = 0; i < tables.length; i++) {
+        var container = tables[i];
+        var fiberInfo = inspectTableFiber(container);
+        var sliceId = resolveSliceId(container, fiberInfo);
+        var isServer = fiberInfo.serverPagination || (!!sliceId && serverTableIds.has(sliceId));
+        if (isServer && sliceId) serverTableIds.add(sliceId);
+
+        enhanceTableI18n(container);
+        if (isServer && sliceId) {
+          enhanceServerSearch(container, sliceId, fiberInfo);
+        }
+        enhancePagination(container, isServer, sliceId, fiberInfo);
+      }
+    } finally {
+      isMutating = false;
+    }
+  }
+
+  var observer = new MutationObserver(function (mutations) {
+    if (isMutating) return;
+    for (var i = 0; i < mutations.length; i++) {
+      var t = mutations[i].target;
+      if (t && t.closest && t.closest(".oi-srv-search-wrap, .oi-pager-info, .oi-pager-btn")) continue;
+      scheduleScan();
+      break;
+    }
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+    scheduleScan();
+  } else {
+    document.addEventListener("DOMContentLoaded", function () {
+      observer.observe(document.body, { childList: true, subtree: true });
+      scheduleScan();
+    });
+  }
+})();
+</script>

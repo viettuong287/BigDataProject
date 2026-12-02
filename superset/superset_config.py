@@ -46,7 +46,11 @@ DEFAULT_UI_LOCALE = "vi"
 def FLASK_APP_MUTATOR(app):  # noqa: N802
     from datetime import datetime, timedelta
     import importlib
-    from flask import request, session
+    import logging
+    import urllib.parse
+    from flask import has_request_context, request, session
+
+    _logger = logging.getLogger("olist.table_search")
 
     @app.before_request
     def _default_ui_locale():
@@ -117,6 +121,72 @@ def FLASK_APP_MUTATOR(app):  # noqa: N802
 
         _olist_get_time_filter._olist_patched = True  # type: ignore[attr-defined]
         ExploreMixin.get_time_filter = _olist_get_time_filter
+
+    from superset.common.query_context_factory import QueryContextFactory
+
+    if not getattr(QueryContextFactory.create, "_olist_patched", False):
+        _orig_qc_create = QueryContextFactory.create
+
+        def _olist_qc_create(self, *, datasource, queries, form_data=None, **kwargs):
+            try:
+                if has_request_context():
+                    raw_q = request.headers.get("X-Olist-Table-Search", "")
+                    target_slice = request.headers.get("X-Olist-Table-Slice", "").strip()
+                    search_q = urllib.parse.unquote(raw_q).strip()
+                    if (
+                        search_q
+                        and datasource
+                        and isinstance(form_data, dict)
+                        and form_data.get("viz_type") == "table"
+                        and (not target_slice or str(form_data.get("slice_id", "")) == target_slice)
+                    ):
+                        clean_q = search_q.replace("\x00", "")[:120]
+                        if clean_q:
+                            ds = self._convert_to_model(datasource)
+                            valid_cols = {c.column_name for c in ds.columns}
+                            raw_cols = (
+                                (queries[0].get("columns") if queries and isinstance(queries[0], dict) else None)
+                                or form_data.get("all_columns")
+                                or []
+                            )
+                            search_cols = [c for c in raw_cols if isinstance(c, str) and c in valid_cols]
+                            if not search_cols:
+                                search_cols = sorted(valid_cols)
+                            if search_cols:
+                                safe = (
+                                    clean_q.replace("\\", "\\\\")
+                                    .replace("%", "\\%")
+                                    .replace("_", "\\_")
+                                    .replace("'", "''")
+                                )
+                                pred = "(" + " OR ".join(
+                                    f'CAST("{col}" AS TEXT) ILIKE \'%{safe}%\' ESCAPE \'\\\''
+                                    for col in search_cols
+                                ) + ")"
+                                new_queries = []
+                                for q in queries:
+                                    if isinstance(q, dict):
+                                        q_copy = dict(q)
+                                        extras = dict(q_copy.get("extras") or {})
+                                        existing_where = (extras.get("where") or "").strip()
+                                        extras["where"] = (
+                                            f"({existing_where}) AND {pred}" if existing_where else pred
+                                        )
+                                        q_copy["extras"] = extras
+                                        new_queries.append(q_copy)
+                                    else:
+                                        new_queries.append(q)
+                                queries = new_queries
+            except Exception as exc:  # noqa: BLE001
+                _logger.warning("Failed to inject Olist table search predicate: %s", exc)
+            qc = _orig_qc_create(self, datasource=datasource, queries=queries, form_data=form_data, **kwargs)
+            for qo in getattr(qc, "queries", ()) or ():
+                if getattr(qo, "is_rowcount", False):
+                    qo.row_limit = None
+            return qc
+
+        _olist_qc_create._olist_patched = True  # type: ignore[attr-defined]
+        QueryContextFactory.create = _olist_qc_create
 
 
 LANGUAGES = {

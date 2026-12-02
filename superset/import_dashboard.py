@@ -39,6 +39,16 @@ def main() -> None:
                    data={"overwrite": "true", "passwords": json.dumps({db_file: password})})
     print(r.status_code, r.text[:300])
     r.raise_for_status()
+    res = api.get(
+        "/api/v1/dashboard/",
+        q=Superset.dumps({"filters": [{"col": "slug", "opr": "eq", "value": "olist-presentation"}]}),
+    )
+    rows = res.get("result") or []
+    if not rows:
+        raise RuntimeError("Không tìm thấy dashboard slug 'olist-presentation' sau khi import")
+    dash_id = rows[0]["id"]
+    api.put(f"/api/v1/dashboard/{dash_id}", {"published": True})
+    print(f"Published dashboard id={dash_id} (slug=olist-presentation)")
 
 
 if __name__ == "__main__":
