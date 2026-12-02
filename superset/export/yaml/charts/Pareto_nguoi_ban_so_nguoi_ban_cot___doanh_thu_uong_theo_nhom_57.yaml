@@ -46,7 +46,43 @@ params:
   x_axis_sort: pareto_group
   x_axis_sort_asc: true
   datasource: 20__table
-query_context: null
+query_context: "{\"datasource\":{\"id\":20,\"type\":\"table\"},\"force\":false,\"\
+  queries\":[{\"filters\":[],\"extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\"\
+  :{},\"columns\":[{\"columnType\":\"BASE_AXIS\",\"sqlExpression\":\"pareto_group\"\
+  ,\"label\":\"pareto_group\",\"expressionType\":\"SQL\"}],\"metrics\":[{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"S\u1ED1 ng\u01B0\u1EDDi b\xE1n\",\"\
+  optionName\":\"metric_s\u1ED1_ng\u01B0\u1EDDi_b\xE1n\",\"sqlExpression\":\"COUNT(*)\"\
+  }],\"annotation_layers\":[],\"row_limit\":10000,\"series_columns\":[],\"series_limit\"\
+  :0,\"url_params\":{},\"custom_params\":{},\"custom_form_data\":{},\"time_offsets\"\
+  :[],\"post_processing\":[{\"operation\":\"pivot\",\"options\":{\"index\":[\"pareto_group\"\
+  ],\"columns\":[],\"aggregates\":{\"S\u1ED1 ng\u01B0\u1EDDi b\xE1n\":{\"operator\"\
+  :\"mean\"}},\"drop_missing_columns\":true}},{\"operation\":\"flatten\"}],\"orderby\"\
+  :[[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"S\u1ED1 ng\u01B0\
+  \u1EDDi b\xE1n\",\"optionName\":\"metric_s\u1ED1_ng\u01B0\u1EDDi_b\xE1n\",\"sqlExpression\"\
+  :\"COUNT(*)\"},false]]},{\"filters\":[],\"extras\":{\"having\":\"\",\"where\":\"\
+  \"},\"applied_time_extras\":{},\"columns\":[{\"columnType\":\"BASE_AXIS\",\"sqlExpression\"\
+  :\"pareto_group\",\"label\":\"pareto_group\",\"expressionType\":\"SQL\"}],\"metrics\"\
+  :[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"% doanh thu\"\
+  ,\"optionName\":\"metric__doanh_thu\",\"sqlExpression\":\"SUM(revenue_share_pct)\"\
+  }],\"annotation_layers\":[],\"row_limit\":10000,\"series_columns\":[],\"series_limit\"\
+  :0,\"url_params\":{},\"custom_params\":{},\"custom_form_data\":{},\"time_offsets\"\
+  :[],\"post_processing\":[{\"operation\":\"pivot\",\"options\":{\"index\":[\"pareto_group\"\
+  ],\"columns\":[],\"aggregates\":{\"% doanh thu\":{\"operator\":\"mean\"}},\"drop_missing_columns\"\
+  :true}},{\"operation\":\"flatten\"}],\"orderby\":[[{\"expressionType\":\"SQL\",\"\
+  hasCustomLabel\":true,\"label\":\"% doanh thu\",\"optionName\":\"metric__doanh_thu\"\
+  ,\"sqlExpression\":\"SUM(revenue_share_pct)\"},false]]}],\"form_data\":{\"adhoc_filters\"\
+  :[],\"cache_timeout\":600,\"color_scheme\":\"olistInsight\",\"datasource\":\"20__table\"\
+  ,\"groupby\":[],\"legendOrientation\":\"top\",\"markerEnabled\":true,\"metrics\"\
+  :[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"S\u1ED1 ng\u01B0\
+  \u1EDDi b\xE1n\",\"optionName\":\"metric_s\u1ED1_ng\u01B0\u1EDDi_b\xE1n\",\"sqlExpression\"\
+  :\"COUNT(*)\"}],\"order_desc\":true,\"rich_tooltip\":true,\"row_limit\":10000,\"\
+  seriesType\":\"bar\",\"seriesTypeB\":\"line\",\"show_legend\":true,\"show_value\"\
+  :true,\"show_valueB\":true,\"slice_id\":57,\"truncate_metric\":true,\"viz_type\"\
+  :\"mixed_timeseries\",\"x_axis\":\"pareto_group\",\"x_axis_sort\":\"pareto_group\"\
+  ,\"x_axis_sort_asc\":true,\"x_axis_time_format\":\"%Y-%m\",\"yAxisIndex\":0,\"yAxisIndexB\"\
+  :1,\"y_axis_format\":\",.0f\",\"y_axis_format_secondary\":\",.1f\",\"zoomable\"\
+  :false,\"force\":false,\"result_format\":\"json\",\"result_type\":\"full\"},\"result_format\"\
+  :\"json\",\"result_type\":\"full\"}"
 cache_timeout: 600
 uuid: a8b9335e-9765-44bd-9e42-400528d281e0
 version: 1.0.0

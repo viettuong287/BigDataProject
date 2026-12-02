@@ -33,23 +33,35 @@
   #main-menu .ant-menu:not(.ant-dropdown-menu):not(.ant-menu-sub) {
     background: transparent !important; border-bottom: 0 !important; color: var(--oi-muted);
   }
-  #main-menu :is(.ant-menu-item, .ant-menu-item a, .ant-menu-submenu-title, .ant-menu-submenu-title span, .anticon, a, .fa):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-popover *) {
+  #main-menu :is(.ant-menu-item, .ant-menu-item a, .ant-menu-submenu-title, .ant-menu-submenu-title span, .anticon, a, .fa):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-menu-sub *):not(.ant-popover *) {
     color: #c7cfe6 !important;
   }
-  #main-menu :is(.ant-menu-item:hover a, .ant-menu-submenu:hover > .ant-menu-submenu-title, .ant-menu-submenu:hover > .ant-menu-submenu-title span, a:hover):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-popover *) {
+  #main-menu :is(.ant-menu-item:hover a, .ant-menu-submenu:hover > .ant-menu-submenu-title, .ant-menu-submenu:hover > .ant-menu-submenu-title span, a:hover):not(.ant-dropdown *):not(.ant-dropdown-menu *):not(.ant-menu-submenu-popup *):not(.ant-menu-sub *):not(.ant-popover *) {
     color: #fff !important;
   }
-  #main-menu :is(.ant-dropdown-menu, .ant-menu-submenu-popup .ant-menu) {
+  #main-menu :is(.ant-dropdown-menu, .ant-menu-sub, .ant-menu-submenu-popup .ant-menu),
+  .ant-menu-submenu-popup .ant-menu {
     background: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 10px !important;
     box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.22) !important;
   }
-  #main-menu :is(.ant-dropdown-menu, .ant-menu-submenu-popup) :is(li, a, span, .anticon, .fa) {
+  #main-menu :is(.ant-dropdown-menu, .ant-menu-sub, .ant-menu-submenu-popup) :is(li, a, span, .anticon, .fa),
+  .ant-menu-submenu-popup :is(li, a, span, .anticon, .fa) {
     color: #0f172a !important;
   }
-  #main-menu :is(.ant-dropdown-menu-item:hover, .ant-menu-submenu-popup .ant-menu-item:hover) :is(a, span, .anticon, .fa) {
+  #main-menu :is(.ant-dropdown-menu-item:hover, .ant-menu-sub .ant-menu-item:hover, .ant-menu-submenu-popup .ant-menu-item:hover) :is(a, span, .anticon, .fa),
+  .ant-menu-submenu-popup .ant-menu-item:hover :is(a, span, .anticon, .fa) {
     color: #4f46e5 !important;
+  }
+  #main-menu :is(.ant-menu-sub, .ant-menu-submenu-popup) .ant-menu-item-selected,
+  .ant-menu-submenu-popup .ant-menu-item-selected {
+    background: #eef2ff !important;
+  }
+  #main-menu :is(.ant-menu-sub, .ant-menu-submenu-popup) .ant-menu-item-selected :is(a, span, .anticon, .fa),
+  .ant-menu-submenu-popup .ant-menu-item-selected :is(a, span, .anticon, .fa) {
+    color: #4338ca !important;
+    font-weight: 600 !important;
   }
   #main-menu .ant-menu-horizontal > .ant-menu-item::after,
   #main-menu .ant-menu-horizontal > .ant-menu-submenu::after { border-bottom-color: var(--oi-green) !important; }
@@ -236,6 +248,8 @@
   var rowCountBySlice = new Map();
   var lastQueryRowCount = new Map();
   var unfilteredRowCount = new Map();
+  var lastSetDataMaskBySlice = new Map();
+  var lastPageSizeBySlice = new Map();
   var loadingSlices = new Set();
   var isMutating = false;
   var scanScheduled = false;
@@ -270,13 +284,31 @@
     return null;
   }
 
+  function findPageSizeHook(fiber) {
+    var s = fiber && fiber.memoizedState;
+    var steps = 0;
+    while (s && steps < 40) {
+      var ms = s.memoizedState;
+      if (ms && typeof ms === "object" && "pageSize" in ms && "pageIndex" in ms &&
+          s.queue && typeof s.queue.dispatch === "function") {
+        return { current: ms.pageSize, dispatch: s.queue.dispatch };
+      }
+      s = s.next;
+      steps++;
+    }
+    return null;
+  }
+
   function inspectTableFiber(el) {
     var info = {
       sliceId: "",
       serverPagination: false,
       setDataMask: null,
       pageSize: 15,
-      rowCount: null
+      serverPageSize: null,
+      dataLength: 0,
+      rowCount: null,
+      pageSizeHook: null
     };
     var inner = (el && el.querySelector && el.querySelector(".dt-global-filter, .dt-pagination, .dt-controls, table")) || el;
     var fiber = getFiber(inner);
@@ -291,7 +323,10 @@
           info.serverPagination = true;
         }
         if (props.serverPaginationData && typeof props.serverPaginationData.pageSize === "number") {
+          info.serverPageSize = props.serverPaginationData.pageSize;
           info.pageSize = props.serverPaginationData.pageSize;
+          if (!info.pageSizeHook) info.pageSizeHook = findPageSizeHook(fiber);
+          if (Array.isArray(props.data)) info.dataLength = props.data.length;
         } else if (typeof props.pageSize === "number" && props.pageSize > 0 && info.pageSize === 15) {
           info.pageSize = props.pageSize;
         }
@@ -454,12 +489,15 @@
     else activeSearch.delete(sliceId);
 
     var fiberInfo = inspectTableFiber(container);
-    if (typeof fiberInfo.setDataMask === "function") {
-      if (val) loadingSlices.add(sliceId);
-      fiberInfo.setDataMask({
+    var setMaskFn = fiberInfo.setDataMask || lastSetDataMaskBySlice.get(sliceId);
+    var pageSize = (fiberInfo.pageSize != null ? fiberInfo.pageSize : lastPageSizeBySlice.get(sliceId));
+    if (pageSize == null) pageSize = 15;
+    if (typeof setMaskFn === "function") {
+      loadingSlices.add(sliceId);
+      setMaskFn({
         ownState: {
           currentPage: 0,
-          pageSize: fiberInfo.pageSize || 15,
+          pageSize: pageSize,
           olistSearch: val,
           _olistNonce: Date.now()
         }
@@ -790,6 +828,118 @@
     if (infoEl.textContent !== summary) infoEl.textContent = summary;
   }
 
+  function syncServerPageSize(fiberInfo) {
+    if (!fiberInfo || !fiberInfo.pageSizeHook || typeof fiberInfo.serverPageSize !== "number") return;
+    var expected = fiberInfo.serverPageSize > 0
+      ? fiberInfo.serverPageSize
+      : (fiberInfo.dataLength > 0 ? fiberInfo.dataLength : (fiberInfo.rowCount || 0));
+    if (expected > 0 && fiberInfo.pageSizeHook.current !== expected) {
+      fiberInfo.pageSizeHook.dispatch({ type: "setPageSize", pageSize: expected });
+    }
+  }
+
+  function createEmptySearchBar(holder, sliceId) {
+    var bar = document.createElement("div");
+    bar.className = "oi-srv-empty-bar";
+
+    var box = document.createElement("span");
+    box.className = "oi-srv-search-box";
+
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "form-control input-sm oi-srv-search-input";
+    input.setAttribute("aria-label", "Tìm toàn bộ dữ liệu");
+
+    var clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "oi-srv-search-clear";
+    clearBtn.title = "Xoá tìm kiếm";
+    clearBtn.setAttribute("aria-label", "Xoá tìm kiếm");
+    clearBtn.textContent = "×";
+
+    var badge = document.createElement("span");
+    badge.className = "oi-srv-search-badge is-empty";
+
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "oi-srv-empty-reset";
+    resetBtn.textContent = "Xoá tìm kiếm";
+
+    box.appendChild(input);
+    box.appendChild(clearBtn);
+
+    var leftGroup = document.createElement("span");
+    leftGroup.className = "oi-srv-search-wrap";
+    leftGroup.appendChild(box);
+    leftGroup.appendChild(badge);
+
+    bar.appendChild(leftGroup);
+    bar.appendChild(resetBtn);
+    holder.appendChild(bar);
+
+    var timer = null;
+    input.addEventListener("input", function () {
+      var sid = bar.dataset.sliceId || sliceId;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var cur = activeSearch.get(sid) || "";
+        if (input.value.trim() !== cur) applyServerSearch(sid, holder, input.value);
+      }, 350);
+    });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        clearTimeout(timer);
+        applyServerSearch(bar.dataset.sliceId || sliceId, holder, input.value);
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        clearTimeout(timer);
+        applyServerSearch(bar.dataset.sliceId || sliceId, holder, "");
+      }
+    });
+    var doClear = function () {
+      clearTimeout(timer);
+      applyServerSearch(bar.dataset.sliceId || sliceId, holder, "");
+    };
+    clearBtn.addEventListener("click", doClear);
+    resetBtn.addEventListener("click", doClear);
+    return bar;
+  }
+
+  function enhanceEmptyServerHolders() {
+    var holders = document.querySelectorAll(".dashboard-component-chart-holder");
+    for (var i = 0; i < holders.length; i++) {
+      var holder = holders[i];
+      var hasTableFilter = !!holder.querySelector('[data-test-viz-type="table"] .dt-global-filter');
+      var existingBar = holder.querySelector(".oi-srv-empty-bar");
+      if (hasTableFilter) {
+        if (existingBar) existingBar.remove();
+        continue;
+      }
+      var sliceId = resolveSliceId(holder, null);
+      var q = sliceId ? (activeSearch.get(sliceId) || "") : "";
+      if (!sliceId || !q) {
+        if (existingBar) existingBar.remove();
+        continue;
+      }
+      if (!existingBar) {
+        existingBar = createEmptySearchBar(holder, sliceId);
+      }
+
+      existingBar.dataset.sliceId = sliceId;
+      var eInput = existingBar.querySelector(".oi-srv-search-input");
+      var eBadge = existingBar.querySelector(".oi-srv-search-badge");
+      if (document.activeElement !== eInput && eInput.value !== q) eInput.value = q;
+      if (loadingSlices.has(sliceId)) {
+        eBadge.textContent = "Đang tìm...";
+        eBadge.className = "oi-srv-search-badge is-loading";
+      } else {
+        eBadge.textContent = "0 kết quả";
+        eBadge.className = "oi-srv-search-badge is-empty";
+      }
+    }
+  }
+
   function scanTables() {
     if (isMutating) return;
     isMutating = true;
@@ -800,14 +950,24 @@
         var fiberInfo = inspectTableFiber(container);
         var sliceId = resolveSliceId(container, fiberInfo);
         var isServer = fiberInfo.serverPagination || (!!sliceId && serverTableIds.has(sliceId));
-        if (isServer && sliceId) serverTableIds.add(sliceId);
+        if (isServer && sliceId) {
+          serverTableIds.add(sliceId);
+          if (typeof fiberInfo.setDataMask === "function") {
+            lastSetDataMaskBySlice.set(sliceId, fiberInfo.setDataMask);
+          }
+          if (typeof fiberInfo.pageSize === "number") {
+            lastPageSizeBySlice.set(sliceId, fiberInfo.pageSize);
+          }
+        }
 
+        if (isServer) syncServerPageSize(fiberInfo);
         enhanceTableI18n(container);
         if (isServer && sliceId) {
           enhanceServerSearch(container, sliceId, fiberInfo);
         }
         enhancePagination(container, isServer, sliceId, fiberInfo);
       }
+      enhanceEmptyServerHolders();
     } finally {
       isMutating = false;
     }
@@ -817,7 +977,7 @@
     if (isMutating) return;
     for (var i = 0; i < mutations.length; i++) {
       var t = mutations[i].target;
-      if (t && t.closest && t.closest(".oi-srv-search-wrap, .oi-pager-info, .oi-pager-btn")) continue;
+      if (t && t.closest && t.closest(".oi-srv-search-wrap, .oi-srv-empty-bar, .oi-pager-info, .oi-pager-btn")) continue;
       scheduleScan();
       break;
     }

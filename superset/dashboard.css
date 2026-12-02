@@ -618,3 +618,38 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.dashboard-component-chart-holder {
+  position: relative;
+}
+.oi-srv-empty-bar {
+  position: absolute;
+  top: 52px;
+  left: 16px;
+  right: 16px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.16);
+}
+.oi-srv-empty-reset {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #4338ca !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oi-srv-empty-reset:hover {
+  background: #e0e7ff;
+}

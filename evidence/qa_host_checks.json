@@ -4,12 +4,12 @@
                            "exit_all_profiles":  0
                        },
     "services":  [
+                     "screenshots",
                      "superset-db",
+                     "superset",
                      "tools",
                      "web-api",
-                     "web",
-                     "screenshots",
-                     "superset"
+                     "web"
                  ],
     "import":  {
                    "exit":  0,

@@ -304,6 +304,15 @@ css: "/* Olist Insight \u2013 CSS dashboard \u0111\u1ED3ng b\u1ED9 v\u1EDBi land
   \ {\n  border-color: transparent !important;\n  background: transparent !important;\n\
   \  color: #94a3b8 !important;\n  min-width: 18px;\n  padding: 0 2px !important;\n\
   \  cursor: default;\n}\n.oi-pager-btn:disabled {\n  opacity: 0.4;\n  cursor: not-allowed;\n\
+  }\n\n.dashboard-component-chart-holder {\n  position: relative;\n}\n.oi-srv-empty-bar\
+  \ {\n  position: absolute;\n  top: 52px;\n  left: 16px;\n  right: 16px;\n  z-index:\
+  \ 25;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n\
+  \  flex-wrap: wrap;\n  gap: 8px;\n  padding: 10px 14px;\n  border-radius: 12px;\n\
+  \  background: rgba(248, 250, 252, 0.96);\n  border: 1px solid #e2e8f0;\n  box-shadow:\
+  \ 0 8px 24px -10px rgba(15, 23, 42, 0.16);\n}\n.oi-srv-empty-reset {\n  height:\
+  \ 30px;\n  padding: 0 12px;\n  border-radius: 999px;\n  border: 1px solid #c7d2fe;\n\
+  \  background: #eef2ff;\n  color: #4338ca !important;\n  font-size: 12.5px;\n  font-weight:\
+  \ 600;\n  cursor: pointer;\n}\n.oi-srv-empty-reset:hover {\n  background: #e0e7ff;\n\
   }\n\n.dashboard-component-tabs .ant-tabs-nav .ant-tabs-tab { padding: 4px 5px !important;\
   \ font-size: 11.5px !important; margin: 0 !important; }\n"
 slug: olist-presentation
