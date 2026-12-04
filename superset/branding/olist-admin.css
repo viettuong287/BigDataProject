@@ -1,0 +1,975 @@
+/* Olist Insight Admin Design System (ui-ux-pro-max: Dark Glassmorphism + Motion 7/10 + Density 8/10)
+   Đồng bộ hoàn toàn với #main-menu và superset/dashboard.css cho 4 trang:
+   Trang chủ (/superset/welcome/), Bảng điều khiển (/dashboard/list/), Biểu đồ (/chart/list/), Tập dữ liệu (/tablemodelview/list/).
+   Giữ nguyên #main-menu cao 54px, cô lập portal sáng, không ảnh hưởng dashboard chính hay SQL Lab. */
+
+:root {
+  --oi-bg: #070b1a;
+  --oi-bg-2: #0b1024;
+  --oi-card-dark: rgba(27, 35, 54, 0.86);
+  --oi-glass: rgba(255, 255, 255, 0.06);
+  --oi-glass-strong: rgba(255, 255, 255, 0.11);
+  --oi-line: rgba(255, 255, 255, 0.15);
+  --oi-text: #f8fafc;
+  --oi-text-2: #cbd5e1;
+  --oi-muted: #9aa5c4;
+  --oi-green: #34d399;
+  --oi-green-base: #10b981;
+  --oi-indigo: #818cf8;
+  --oi-indigo-base: #6366f1;
+  --oi-radius: 20px;
+  --oi-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes oiRouteReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oiCardSpring {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes oiShimmerBar {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.95;
+  }
+  80% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(25%);
+    opacity: 0;
+  }
+}
+
+/* ---- 0. Thanh tiến trình chuyển trang SPA mảnh 2px ở đỉnh ---- */
+.oi-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, #34d399, #818cf8, #f472b6);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+}
+
+.oi-route-bar.is-running {
+  animation: oiShimmerBar 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---- 1. Thanh điều hướng trên (#main-menu cao đúng 54px, nổi bật mục đang chọn) ---- */
+#main-menu .ant-menu-horizontal > li.ant-menu-item,
+#main-menu .ant-menu-horizontal > li.ant-menu-submenu {
+  position: relative;
+  border-radius: 999px !important;
+  transition: background-color 0.2s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+#main-menu .ant-menu-horizontal > li.oi-nav-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.36), rgba(99, 102, 241, 0.52)) !important;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.72), 0 6px 18px -6px rgba(99, 102, 241, 0.9) !important;
+}
+
+#main-menu .ant-menu-horizontal > li.oi-nav-active > a,
+#main-menu .ant-menu-horizontal > li.oi-nav-active > .ant-menu-submenu-title,
+#main-menu .ant-menu-horizontal > li.oi-nav-active > .ant-menu-submenu-title span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+#main-menu .ant-menu-horizontal > li.oi-nav-active::after {
+  border-bottom: 2px solid #34d399 !important;
+  left: 16px !important;
+  right: 16px !important;
+}
+
+/* ---- 2. Nền vũ trụ kính tối đồng bộ tuyệt đối với superset/dashboard.css ---- */
+body.oi-admin-page {
+  background:
+    radial-gradient(520px 520px at 6% 4%, rgba(99, 102, 241, 0.42) 0%, transparent 70%),
+    radial-gradient(480px 480px at 98% 28%, rgba(16, 185, 129, 0.34) 0%, transparent 70%),
+    radial-gradient(440px 440px at 40% 88%, rgba(219, 39, 119, 0.20) 0%, transparent 70%),
+    radial-gradient(1200px 700px at 10% 0, #1e1b4b 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 300px, #064e3b 0%, transparent 55%),
+    linear-gradient(180deg, var(--oi-bg) 0%, var(--oi-bg-2) 100%) fixed !important;
+  background-attachment: fixed !important;
+  color: var(--oi-text);
+  min-height: 100vh;
+}
+
+body.oi-admin-page #app,
+body.oi-admin-page #app > div {
+  background: transparent !important;
+}
+
+body.oi-admin-page .superset-list-view {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.oi-admin-page.oi-route-enter #app > div > .ant-collapse,
+body.oi-admin-page.oi-route-enter .superset-list-view {
+  animation: oiRouteReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- 3. Thanh sub-header kính tối liền mạch với #main-menu ---- */
+body.oi-admin-page #app .ant-row.menu {
+  background: rgba(7, 11, 26, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--oi-line) !important;
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.75);
+  padding: 12px 24px !important;
+  margin: 0 !important;
+  align-items: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.oi-admin-page #app .ant-row.menu > .header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+}
+
+body.oi-admin-page #app .ant-row.menu > .header::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--oi-green), var(--oi-indigo));
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+  flex: none;
+}
+
+body.oi-admin-page #app .ant-row.menu .nav-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Focus ring chuẩn khả năng truy cập trên nền tối (tránh viền vuông lồng bên trong pill/input) */
+body.oi-admin-page :is(button, select, [role="button"], [tabindex]):not(input):not(.ant-input):focus-visible {
+  outline: 2px solid var(--oi-green) !important;
+  outline-offset: 2px !important;
+}
+#main-menu a:focus-visible,
+#main-menu button:focus-visible,
+#main-menu [role="button"]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--oi-green) !important;
+  border-radius: 999px !important;
+}
+
+/* Nút CTA chính & phụ dạng kính tối / gradient */
+body.oi-admin-page .superset-button-primary {
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 0 18px !important;
+  height: 36px !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.02em;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #10b981, #6366f1) !important;
+  box-shadow: 0 10px 26px -10px rgba(99, 102, 241, 0.85) !important;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease !important;
+}
+
+body.oi-admin-page .superset-button-primary:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 30px -10px rgba(52, 211, 153, 0.65), 0 10px 24px -10px rgba(99, 102, 241, 0.85) !important;
+}
+
+body.oi-admin-page .superset-button-primary:active {
+  transform: scale(0.97);
+}
+
+body.oi-admin-page .superset-button-primary span,
+body.oi-admin-page .superset-button-primary svg {
+  color: #ffffff !important;
+}
+
+body.oi-admin-page .superset-button-secondary,
+body.oi-admin-page .superset-button-tertiary {
+  border-radius: 999px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  background: var(--oi-glass-strong) !important;
+  border: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+body.oi-admin-page .superset-button-secondary:hover,
+body.oi-admin-page .superset-button-tertiary:hover {
+  transform: translateY(-1px);
+  background: rgba(129, 140, 248, 0.22) !important;
+  border-color: rgba(129, 140, 248, 0.55) !important;
+  color: #ffffff !important;
+}
+
+body.oi-admin-page .superset-button-secondary span,
+body.oi-admin-page .superset-button-tertiary span,
+body.oi-admin-page .ant-row.menu .nav-right .anticon {
+  color: var(--oi-text) !important;
+}
+
+/* Nút chuyển chế độ Xem thẻ / Xem danh sách (nổi bật mục đang chọn) */
+body.oi-admin-page .toggle-button,
+body.oi-admin-page .view-menu a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px !important;
+  padding: 7px 9px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--oi-text-2) !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+
+body.oi-admin-page .toggle-button *,
+body.oi-admin-page .view-menu a * {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-admin-page .toggle-button:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(129, 140, 248, 0.45) !important;
+  color: #ffffff !important;
+}
+
+body.oi-admin-page .toggle-button.active,
+body.oi-admin-page .view-menu a.active,
+body.oi-admin-page .ant-row.menu button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #10b981, #6366f1) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.85) !important;
+  transform: translateY(-1px);
+}
+
+body.oi-admin-page .toggle-button.active *,
+body.oi-admin-page .view-menu a.active *,
+body.oi-admin-page .ant-row.menu button[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
+
+/* ---- 4. Trang chủ (/superset/welcome/): Kính tối đồng bộ Dashboard ---- */
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost {
+  padding: 16px 24px 40px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost > .ant-collapse-item {
+  background:
+    radial-gradient(360px 180px at 0% 0%, rgba(99, 102, 241, 0.14), transparent 70%),
+    rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: var(--oi-radius) !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+  animation: oiRouteReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost > .ant-collapse-item:nth-child(2) { animation-delay: 0.05s; }
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost > .ant-collapse-item:nth-child(3) { animation-delay: 0.10s; }
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost > .ant-collapse-item:nth-child(4) { animation-delay: 0.15s; }
+
+body.oi-page-welcome .ant-collapse.ant-collapse-ghost > .ant-collapse-item-active {
+  border-color: rgba(129, 140, 248, 0.44) !important;
+  box-shadow: var(--oi-shadow), 0 0 0 1px rgba(129, 140, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body.oi-page-welcome .ant-collapse-icon-position-left > .ant-collapse-item > .ant-collapse-header {
+  padding: 16px 20px 16px 46px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  transition: background-color 0.2s ease;
+}
+
+body.oi-page-welcome .ant-collapse-header:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+body.oi-page-welcome .ant-collapse-header .ant-collapse-arrow,
+body.oi-page-welcome .ant-collapse-header .anticon {
+  color: var(--oi-green) !important;
+}
+
+body.oi-page-welcome .ant-collapse-item-active > .ant-collapse-header {
+  border-bottom: 1px solid var(--oi-line) !important;
+}
+
+body.oi-page-welcome .ant-collapse-content,
+body.oi-page-welcome .ant-collapse-content-box {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+  padding: 16px 20px 22px !important;
+}
+
+/* Gỡ hoàn toàn nền hộp tối & đường kẻ ngang 1px dưới tab con trên Trang chủ (cao hơn #app specificity) */
+body.oi-page-welcome #app .ant-collapse-content .ant-row.menu,
+body.oi-page-welcome #app .ant-collapse-content .ant-menu,
+body.oi-page-welcome #app .ant-collapse-content .ant-menu-horizontal,
+body.oi-page-welcome #app .ant-collapse-content ul.ant-menu-root {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 12px !important;
+  padding: 0 0 6px 0 !important;
+}
+
+body.oi-page-welcome #app .ant-collapse-content .ant-row.menu::before,
+body.oi-page-welcome #app .ant-collapse-content .ant-row.menu::after {
+  display: none !important;
+  border: 0 !important;
+  content: none !important;
+}
+
+body.oi-page-welcome .ant-collapse-content .ant-card-body,
+body.oi-page-welcome .ant-collapse-content .ant-card {
+  opacity: 1 !important;
+}
+
+body.oi-page-welcome .ant-collapse-content a {
+  color: #f8fafc !important;
+}
+
+/* Thẻ hoạt động Gần đây (Đã xem / Đã sửa / Đã tạo): tăng tương phản chữ sáng trên kính tối */
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box a .ant-card,
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box a > div {
+  color: #f8fafc !important;
+}
+
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box .ant-card * {
+  opacity: 1 !important;
+}
+
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box a span,
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box a div {
+  color: #e2e8f0;
+}
+
+body.oi-page-welcome .ant-collapse-item:first-child .ant-collapse-content-box a:hover .ant-card {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+}
+
+body.oi-page-welcome .ant-collapse-content ul.ant-menu-horizontal::before,
+body.oi-page-welcome .ant-collapse-content ul.ant-menu-horizontal::after,
+body.oi-page-welcome .ant-collapse-content .ant-menu-horizontal > li::before,
+body.oi-page-welcome .ant-collapse-content .ant-menu-horizontal > li::after {
+  display: none !important;
+  border: 0 !important;
+  content: none !important;
+}
+
+/* Nút "XEM TẤT CẢ »" bên phải tab con */
+body.oi-page-welcome .superset-button-link,
+body.oi-page-welcome .superset-button-link span {
+  color: var(--oi-green) !important;
+  font-weight: 600 !important;
+}
+
+/* Tab con (Yêu thích / Của tôi / Tất cả / Đã xem / Đã sửa): pill kính tối & active gradient sáng */
+body.oi-page-welcome .no-router {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 15px !important;
+  margin-right: 8px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--oi-text-2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body.oi-page-welcome .no-router a,
+body.oi-page-welcome .no-router span {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-welcome .no-router:hover:not(.active) {
+  background: rgba(129, 140, 248, 0.20) !important;
+  border-color: rgba(129, 140, 248, 0.5) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+body.oi-page-welcome .no-router.active {
+  background: linear-gradient(135deg, #10b981, #6366f1) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.9) !important;
+  transform: translateY(-1px);
+}
+
+body.oi-page-welcome .no-router.active a,
+body.oi-page-welcome .no-router.active span {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* Card trên Trang chủ: Kính tối #1B2336 + vạch sáng đỉnh thẻ + hiệu ứng nảy khi hover */
+body.oi-page-welcome .ant-card {
+  position: relative;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background:
+    radial-gradient(240px 140px at 100% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
+    var(--oi-card-dark) !important;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: var(--oi-text) !important;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1), border-color 0.22s ease, box-shadow 0.24s ease !important;
+  animation: oiCardSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.oi-page-welcome .ant-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--oi-green), var(--oi-indigo));
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2;
+}
+
+body.oi-page-welcome .ant-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(129, 140, 248, 0.58) !important;
+  box-shadow: 0 22px 42px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(129, 140, 248, 0.25) !important;
+}
+
+body.oi-page-welcome .ant-card:hover::before {
+  opacity: 1;
+}
+
+body.oi-page-welcome .ant-card-cover {
+  background: rgba(7, 11, 26, 0.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body.oi-page-welcome .ant-card-meta-title,
+body.oi-page-welcome .ant-card-meta-title *,
+body.oi-page-welcome .ant-card a {
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-welcome .ant-card-meta-description,
+body.oi-page-welcome .ant-card-meta-description *,
+body.oi-page-welcome .ant-card small {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-welcome .ant-card .ant-tag {
+  background: rgba(52, 211, 153, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+body.oi-page-welcome .fave-unfave-icon .anticon svg {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-welcome .fave-unfave-icon [aria-label="favorite-selected"] svg {
+  color: #fbbf24 !important;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.55));
+}
+
+body.oi-page-welcome .ant-empty-description {
+  color: var(--oi-muted) !important;
+}
+
+/* ---- 5. Bảng điều khiển / Biểu đồ / Tập dữ liệu: Đồng bộ 100% Dark Glassmorphism ---- */
+body.oi-page-list .superset-list-view > .header {
+  margin: 16px 24px 12px !important;
+  padding: 16px 20px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.22s ease;
+}
+
+body.oi-page-list .superset-list-view > .header label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  color: var(--oi-muted) !important;
+  margin-bottom: 5px !important;
+}
+
+/* Ô nhập & select lọc kiểu kính tối giống thanh Bộ lọc của Dashboard chính */
+body.oi-page-list .superset-list-view > .header .ant-input-affix-wrapper,
+body.oi-page-list .superset-list-view > .header .ant-select:not(.ant-select-borderless) > .ant-select-selector {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  color: var(--oi-text) !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-input-affix-wrapper > input.ant-input,
+body.oi-page-list .superset-list-view > .header .ant-select-selection-search-input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--oi-text) !important;
+  caret-color: var(--oi-green) !important;
+}
+
+body.oi-page-list .superset-list-view > .header input.ant-input::placeholder,
+body.oi-page-list .superset-list-view > .header .ant-select-selection-placeholder {
+  color: var(--oi-muted) !important;
+  opacity: 1 !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-input-prefix .anticon,
+body.oi-page-list .superset-list-view > .header .ant-select-arrow,
+body.oi-page-list .superset-list-view > .header .ant-select-clear,
+body.oi-page-list .superset-list-view > .header .ant-input-clear-icon {
+  color: var(--oi-muted) !important;
+  background: transparent !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-input-affix-wrapper:focus-within,
+body.oi-page-list .superset-list-view > .header .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector {
+  background: rgba(7, 11, 26, 0.65) !important;
+  border-color: var(--oi-indigo) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.26) !important;
+}
+
+/* Làm nổi bật rực rỡ bộ lọc / ô tìm kiếm ĐANG ĐƯỢC CHỌN hoặc CÓ TỪ KHOÁ */
+body.oi-page-list .superset-list-view > .header .ant-select:has(.ant-select-selection-item) > .ant-select-selector,
+body.oi-page-list .superset-list-view > .header .ant-input-affix-wrapper:has(input:not(:placeholder-shown)) {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: var(--oi-green) !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.20) !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-select:has(.ant-select-selection-item) .ant-select-selection-item {
+  color: #a7f3d0 !important;
+  font-weight: 700 !important;
+}
+
+/* Thanh chọn nhiều (Bulk Select banner kính tối tương phản cao) */
+body.oi-page-list [data-test="bulk-select-controls"],
+body.oi-page-list .superset-list-view [role="alert"] {
+  margin: 0 0 12px !important;
+  padding: 10px 18px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(99, 102, 241, 0.24)) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(52, 211, 153, 0.5) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.75);
+  animation: oiRouteReveal 0.22s ease both;
+}
+
+body.oi-page-list .superset-list-view [role="alert"] *,
+body.oi-page-list .superset-list-view [role="alert"] span,
+body.oi-page-list .superset-list-view [role="alert"] button:not(.superset-button-primary):not(.superset-button-danger) {
+  color: #f8fafc !important;
+}
+
+body.oi-page-list .superset-list-view [role="alert"] .superset-button-danger {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* Căn lề 24px đồng bộ tuyệt đối: Filter (24..1416), Table (24..1416), Pagination (24..1416) */
+body.oi-page-list .superset-list-view > .body {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 24px 14px !important;
+  padding: 0 !important;
+}
+
+/* Khung bảng dữ liệu: Kính TỐI bo 20px đồng bộ 100% với bộ lọc & phân trang */
+body.oi-page-list .superset-list-view > .body:has(> table.table),
+body.oi-page-list .superset-list-view > .body > div:not([role="alert"]):has(table.table),
+body.oi-page-list .superset-list-view .table-responsive {
+  background:
+    radial-gradient(480px 220px at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
+    radial-gradient(480px 220px at 0% 100%, rgba(99, 102, 241, 0.10), transparent 70%),
+    rgba(15, 23, 42, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: var(--oi-radius) !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow-x: auto;
+}
+
+body.oi-page-list table.table,
+body.oi-page-list table.table > thead,
+body.oi-page-list table.table > tbody,
+body.oi-page-list table.table > tbody > tr {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body.oi-page-list table.table {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-list table.table thead th {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--oi-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 13px 10px !important;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+body.oi-page-list table.table thead th .anticon,
+body.oi-page-list table.table thead th svg {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-list table.table thead th:has([aria-label="sort-asc"]),
+body.oi-page-list table.table thead th:has([aria-label="sort-desc"]) {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.22)) !important;
+  color: #a7f3d0 !important;
+}
+
+body.oi-page-list table.table thead th:has([aria-label="sort-asc"]) svg,
+body.oi-page-list table.table thead th:has([aria-label="sort-desc"]) svg {
+  color: var(--oi-green) !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row {
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.oi-page-list table.table tbody tr.table-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row td {
+  padding: 12px 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  vertical-align: middle !important;
+  font-size: 13px;
+  color: #e2e8f0 !important;
+  background: transparent !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row:hover {
+  background: rgba(129, 140, 248, 0.13) !important;
+  box-shadow: inset 3px 0 0 var(--oi-green);
+}
+
+/* Hàng được chọn bằng checkbox nổi bật ngay */
+body.oi-page-list table.table tbody tr.table-row:has(input[type="checkbox"]:checked),
+body.oi-page-list table.table tbody tr.table-row-selected {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(99, 102, 241, 0.20)) !important;
+  box-shadow: inset 4px 0 0 var(--oi-green) !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row a {
+  font-weight: 600;
+  color: #f8fafc !important;
+  transition: color 0.15s ease;
+}
+
+body.oi-page-list table.table tbody tr.table-row a:hover {
+  color: var(--oi-green) !important;
+}
+
+body.oi-page-list table.table .fave-unfave-icon .anticon svg,
+body.oi-page-list table.table [aria-label="info-solid"] svg {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-list table.table .fave-unfave-icon [aria-label="favorite-selected"] svg {
+  color: #fbbf24 !important;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+}
+
+body.oi-page-list table.table .ant-tag,
+body.oi-page-list [data-test="status-badge"] {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  padding: 2px 10px !important;
+  background: rgba(52, 211, 153, 0.15) !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+  color: #a7f3d0 !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row .actions {
+  opacity: 0.72;
+  transition: opacity 0.16s ease;
+}
+
+body.oi-page-list table.table tbody tr.table-row:hover .actions {
+  opacity: 1;
+}
+
+body.oi-page-list table.table .actions .action-button,
+body.oi-page-list table.table td .ant-btn-link,
+body.oi-page-list table.table td [role="button"].action-button,
+body.oi-page-list table.table .actions [role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--oi-text-2) !important;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
+}
+
+body.oi-page-list table.table .actions .action-button svg,
+body.oi-page-list table.table .actions [role="button"] svg {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-list table.table .actions .action-button:hover,
+body.oi-page-list table.table td [role="button"].action-button:hover,
+body.oi-page-list table.table .actions [role="button"]:hover {
+  background: rgba(129, 140, 248, 0.25) !important;
+  color: #ffffff !important;
+  transform: scale(1.08);
+}
+
+body.oi-page-list table.table .actions .action-button:hover svg,
+body.oi-page-list table.table .actions [role="button"]:hover svg {
+  color: #ffffff !important;
+}
+
+body.oi-page-list .superset-list-view .empty-container,
+body.oi-page-list .superset-list-view .ant-empty-description {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-list table.table .ant-checkbox-inner {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+body.oi-page-list table.table .ant-checkbox-checked .ant-checkbox-inner {
+  background: var(--oi-green-base) !important;
+  border-color: var(--oi-green) !important;
+}
+
+/* Chế độ xem dạng thẻ (Card Grid) trên ListView: đồng bộ kính tối #1B2336 */
+body.oi-page-list .superset-list-view > .body .ant-row,
+body.oi-page-list .card-view-container {
+  padding: 4px 0 18px !important;
+}
+
+body.oi-page-list .superset-list-view > .body .ant-card,
+body.oi-page-list .card-view-container .ant-card {
+  border-radius: 16px !important;
+  border: 1px solid var(--oi-line) !important;
+  background:
+    radial-gradient(240px 140px at 100% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
+    var(--oi-card-dark) !important;
+  color: var(--oi-text) !important;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.7) !important;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+  animation: oiCardSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.oi-page-list .superset-list-view > .body .ant-card:hover,
+body.oi-page-list .card-view-container .ant-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(129, 140, 248, 0.55) !important;
+  box-shadow: 0 20px 36px -16px rgba(0, 0, 0, 0.85) !important;
+}
+
+body.oi-page-list .superset-list-view > .body .ant-card *,
+body.oi-page-list .superset-list-view > .body .ant-card a,
+body.oi-page-list .card-view-container .ant-card *,
+body.oi-page-list .card-view-container .ant-card a {
+  color: var(--oi-text);
+}
+
+body.oi-page-list .superset-list-view > .body .ant-card .ant-card-meta-description,
+body.oi-page-list .superset-list-view > .body .ant-card small,
+body.oi-page-list .card-view-container .ant-card .ant-card-meta-description,
+body.oi-page-list .card-view-container .ant-card small {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-list .superset-list-view > .body .ant-card.card-selected,
+body.oi-page-list .superset-list-view > .body .ant-card:has(input[type="checkbox"]:checked),
+body.oi-page-list .card-view-container .ant-card.card-selected,
+body.oi-page-list .card-view-container .ant-card:has(input[type="checkbox"]:checked) {
+  border-color: var(--oi-green) !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), 0 18px 34px -14px rgba(16, 185, 129, 0.35) !important;
+}
+
+/* ---- 6. Phân trang Kính tối dạng Pill + Nổi bật trang hiện tại ---- */
+body.oi-page-list .pagination-container {
+  margin: 0 24px 32px !important;
+  padding: 12px 18px !important;
+  background: var(--oi-glass) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.oi-page-list .pagination-container ul {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+body.oi-page-list .pagination-container ul > li > span,
+body.oi-page-list .pagination-container ul > li > a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--oi-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+
+body.oi-page-list .pagination-container ul > li.disabled > span {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+body.oi-page-list .pagination-container ul > li:not(.disabled):not(.active) > span:hover,
+body.oi-page-list .pagination-container ul > li:not(.disabled):not(.active) > a:hover {
+  background: rgba(129, 140, 248, 0.24) !important;
+  border-color: rgba(129, 140, 248, 0.6) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+body.oi-page-list .pagination-container ul > li.active > span,
+body.oi-page-list .pagination-container ul > li.active > a {
+  background: linear-gradient(135deg, #10b981, #6366f1) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.9) !important;
+}
+
+body.oi-page-list .pagination-container .row-count-container {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--oi-text-2) !important;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--oi-line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cô lập dropdown / modal / popover của Ant Design luôn nền sáng chữ đậm */
+body.oi-admin-page .ant-select-dropdown,
+body.oi-admin-page .ant-dropdown-menu,
+body.oi-admin-page .ant-modal-content,
+body.oi-admin-page .ant-popover-inner {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Thanh cuộn đồng bộ tông tối với dashboard.css */
+body.oi-admin-page ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.oi-admin-page ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+body.oi-admin-page ::-webkit-scrollbar-track { background: transparent; }
+
+/* Tôn trọng tuỳ chọn giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  .oi-route-bar,
+  body.oi-admin-page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

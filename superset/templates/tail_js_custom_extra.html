@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/assets/images/olist/olist-admin.css?v=8">
 <style id="olist-insight-global">
   :root {
     --oi-bg: #070b1a;
@@ -82,9 +83,9 @@
   #main-menu a[title="Trang giới thiệu"]::after { content: "Trang giới thiệu"; }
   #main-menu a[title="Trang giới thiệu"]:hover { background: rgba(255, 255, 255, 0.16); }
 
-  /* Ô tìm kiếm & thanh lọc ở các trang danh sách (/chart/list/, /tablemodelview/list/, /dashboard/list/) và /sqllab/ */
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper,
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:not(.ant-input-affix-wrapper > input),
+  /* Ô tìm kiếm & thanh lọc ở các trang không phải admin kính tối (/databaseview/list/, /savedqueryview/list/, /sqllab/) */
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:not(.ant-input-affix-wrapper > input),
   .SqlLab .ant-input-affix-wrapper,
   .SqlLab input.ant-input:not(.ant-input-affix-wrapper > input) {
     background: #f8fafc !important;
@@ -94,43 +95,43 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper > input.ant-input,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper > input.ant-input,
   .SqlLab .ant-input-affix-wrapper > input.ant-input {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     color: #0f172a !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input::placeholder,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input::placeholder,
   .SqlLab input.ant-input::placeholder {
     color: #64748b !important;
     opacity: 1 !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper:focus-within,
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:focus,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper:focus-within,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:focus,
   .SqlLab .ant-input-affix-wrapper:focus-within,
   .SqlLab input.ant-input:focus {
     background: #ffffff !important;
     border-color: #6366f1 !important;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select:not(.ant-select-borderless) > .ant-select-selector,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select:not(.ant-select-borderless) > .ant-select-selector,
   .SqlLab .ant-select:not(.ant-select-borderless) > .ant-select-selector {
     background: #f8fafc !important;
     border: 1.5px solid #cbd5e1 !important;
     border-radius: 8px !important;
     color: #0f172a !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-search-input,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-search-input,
   .SqlLab .ant-select-selection-search-input {
     color: #0f172a !important;
     caret-color: #6366f1 !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-placeholder,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-placeholder,
   .SqlLab .ant-select-selection-placeholder {
     color: #64748b !important;
   }
-  body:not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector,
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector,
   .SqlLab .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector {
     background: #ffffff !important;
     border-color: #6366f1 !important;
@@ -991,6 +992,169 @@
       observer.observe(document.body, { childList: true, subtree: true });
       scheduleScan();
     });
+  }
+})();
+</script>
+<script nonce="{% if csp_nonce is defined %}{{ csp_nonce() }}{% endif %}">
+/* Đồng bộ lớp CSS theo route SPA cho 4 trang admin & làm nổi bật mục đang chọn trên #main-menu. */
+(function () {
+  if (window.__olistAdminRouteSync) return;
+  window.__olistAdminRouteSync = true;
+
+  var ADMIN_CLASSES = [
+    "oi-admin-page",
+    "oi-page-list",
+    "oi-page-welcome",
+    "oi-page-dashboards",
+    "oi-page-charts",
+    "oi-page-datasets"
+  ];
+
+  function resolveRouteFlags(pathname) {
+    var p = String(pathname || "/").toLowerCase();
+    var bodyClasses = [];
+    var navPrefix = "";
+
+    if (p.indexOf("/superset/welcome") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-welcome"];
+      navPrefix = "/superset/welcome";
+    } else if (p.indexOf("/dashboard/list") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-dashboards"];
+      navPrefix = "/dashboard/list";
+    } else if (p.indexOf("/chart/list") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-charts"];
+      navPrefix = "/chart/list";
+    } else if (p.indexOf("/tablemodelview/list") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-datasets"];
+      navPrefix = "/tablemodelview/list";
+    } else if (p.indexOf("/superset/dashboard/") === 0 || p.indexOf("/dashboard/") === 0) {
+      navPrefix = "/dashboard/list";
+    } else if (p.indexOf("/explore") === 0 || p.indexOf("/chart/") === 0) {
+      navPrefix = "/chart/list";
+    } else if (p.indexOf("/sqllab") === 0 || p.indexOf("/savedqueryview") === 0) {
+      navPrefix = "__SQL__";
+    }
+
+    return { bodyClasses: bodyClasses, navPrefix: navPrefix };
+  }
+
+  function syncNavHighlight(navPrefix) {
+    var items = document.querySelectorAll("#main-menu .ant-menu-horizontal > li");
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var match = false;
+      if (navPrefix === "__SQL__") {
+        var titleEl = li.querySelector(".ant-menu-submenu-title");
+        if (titleEl && titleEl.textContent && titleEl.textContent.trim().indexOf("SQL") === 0) {
+          match = true;
+        }
+      } else if (navPrefix) {
+        var link = li.querySelector("a[href]");
+        if (link) {
+          try {
+            var linkPath = new URL(link.href, location.origin).pathname.toLowerCase();
+            if (linkPath.indexOf(navPrefix) === 0) match = true;
+          } catch (e) { /* bỏ qua href không hợp lệ */ }
+        }
+      }
+      if (li.classList.contains("oi-nav-active") !== match) {
+        li.classList.toggle("oi-nav-active", match);
+      }
+    }
+  }
+
+  var lastPath = "";
+  var enterTimer = null;
+  var barTimer = null;
+
+  function triggerRouteTransition() {
+    if (!document.body) return;
+    var bar = document.querySelector(".oi-route-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "oi-route-bar";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+    }
+    bar.classList.remove("is-running");
+    void bar.offsetWidth;
+    bar.classList.add("is-running");
+    clearTimeout(barTimer);
+    barTimer = setTimeout(function () { bar.classList.remove("is-running"); }, 600);
+
+    document.body.classList.remove("oi-route-enter");
+    void document.body.offsetWidth;
+    document.body.classList.add("oi-route-enter");
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(function () {
+      if (document.body) document.body.classList.remove("oi-route-enter");
+    }, 420);
+  }
+
+  function syncRouteUi() {
+    var curPath = location.pathname;
+    var changed = curPath !== lastPath;
+    if (changed) lastPath = curPath;
+
+    var info = resolveRouteFlags(curPath);
+    if (document.body) {
+      for (var i = 0; i < ADMIN_CLASSES.length; i++) {
+        var cls = ADMIN_CLASSES[i];
+        var want = info.bodyClasses.indexOf(cls) !== -1;
+        if (document.body.classList.contains(cls) !== want) {
+          document.body.classList.toggle(cls, want);
+        }
+      }
+      if (changed && info.bodyClasses.length) {
+        triggerRouteTransition();
+      }
+    }
+    syncNavHighlight(info.navPrefix);
+  }
+
+  var wrapHistory = function (fnName) {
+    var orig = history[fnName];
+    if (typeof orig !== "function") return;
+    history[fnName] = function () {
+      var res = orig.apply(this, arguments);
+      setTimeout(syncRouteUi, 0);
+      setTimeout(syncRouteUi, 120);
+      return res;
+    };
+  };
+  wrapHistory("pushState");
+  wrapHistory("replaceState");
+  window.addEventListener("popstate", function () {
+    setTimeout(syncRouteUi, 0);
+    setTimeout(syncRouteUi, 120);
+  });
+
+  var navObs = null;
+  function attachNavObserver() {
+    var menu = document.getElementById("main-menu");
+    if (!menu || navObs) return;
+    navObs = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].type === "childList") {
+          syncNavHighlight(resolveRouteFlags(location.pathname).navPrefix);
+          break;
+        }
+      }
+    });
+    navObs.observe(menu, { childList: true, subtree: true });
+  }
+
+  function init() {
+    syncRouteUi();
+    attachNavObserver();
+    setTimeout(function () { syncRouteUi(); attachNavObserver(); }, 300);
+    setTimeout(function () { syncRouteUi(); attachNavObserver(); }, 1000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
 </script>
