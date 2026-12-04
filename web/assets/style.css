@@ -270,9 +270,8 @@ h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.12; letter-spacing: -
 .chip-warn:hover { background: rgba(248, 113, 113, 0.24); border-color: var(--red); }
 
 .lookup-tabs {
-  display: flex; gap: 8px; overflow-x: auto; max-width: 100%;
+  display: flex; gap: 8px; flex-wrap: wrap; max-width: 100%;
   margin: 16px 0 14px; padding-bottom: 6px;
-  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
 }
 .ltab {
   flex: none; display: inline-flex; align-items: center; gap: 7px;
@@ -374,6 +373,7 @@ h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.12; letter-spacing: -
 .modal-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .modal-head h3 { margin: 0; font-size: 1.08rem; word-break: break-word; }
 .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: grid; gap: 18px; min-width: 0; }
+.modal-body > * { min-width: 0; }
 .modal-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 12px 20px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.02);
@@ -520,6 +520,7 @@ h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.12; letter-spacing: -
   .lookup-bar-btns .btn { flex: 1; }
   #lookup-q { font-size: 16px; }
   .lookup-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .lookup-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
   .chips-label { flex: none; }
   .pipe { grid-template-columns: 1fr; padding: 10px; }
   .step { flex-direction: row; text-align: left; gap: 12px; padding: 12px; }

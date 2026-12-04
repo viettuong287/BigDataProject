@@ -103,14 +103,20 @@
 }
 
 /* ---- 2. Nền vũ trụ kính tối đồng bộ tuyệt đối với superset/dashboard.css ---- */
+html:has(body.oi-admin-page) {
+  background-color: var(--oi-bg) !important;
+}
+
 body.oi-admin-page {
-  background:
+  color-scheme: dark;
+  background-color: var(--oi-bg) !important;
+  background-image:
     radial-gradient(520px 520px at 6% 4%, rgba(99, 102, 241, 0.42) 0%, transparent 70%),
     radial-gradient(480px 480px at 98% 28%, rgba(16, 185, 129, 0.34) 0%, transparent 70%),
     radial-gradient(440px 440px at 40% 88%, rgba(219, 39, 119, 0.20) 0%, transparent 70%),
     radial-gradient(1200px 700px at 10% 0, #1e1b4b 0%, transparent 60%),
     radial-gradient(900px 600px at 100% 300px, #064e3b 0%, transparent 55%),
-    linear-gradient(180deg, var(--oi-bg) 0%, var(--oi-bg-2) 100%) fixed !important;
+    linear-gradient(180deg, var(--oi-bg) 0%, var(--oi-bg-2) 100%) !important;
   background-attachment: fixed !important;
   color: var(--oi-text);
   min-height: 100vh;
@@ -128,7 +134,12 @@ body.oi-admin-page .superset-list-view {
 }
 
 body.oi-admin-page.oi-route-enter #app > div > .ant-collapse,
-body.oi-admin-page.oi-route-enter .superset-list-view {
+body.oi-admin-page.oi-route-enter .superset-list-view,
+body.oi-admin-page.oi-route-enter .SqlLab,
+body.oi-admin-page.oi-route-enter #explore-container,
+body.oi-page-chart-add.oi-route-enter #app > div:not(#main-menu),
+body.oi-page-dataset-add.oi-route-enter #app > div:not(#main-menu),
+body.oi-page-fab.oi-route-enter > .container {
   animation: oiRouteReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -171,6 +182,64 @@ body.oi-admin-page #app .ant-row.menu .nav-right {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Tab con trên thanh sub-header (vd: Truy vấn đã lưu / Lịch sử truy vấn, Tải tệp lên DB) */
+body.oi-page-list #app .ant-row.menu ul.ant-menu,
+body.oi-page-list #app .ant-row.menu ul.ant-menu-horizontal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-list #app .ant-row.menu ul.ant-menu-horizontal > li::before,
+body.oi-page-list #app .ant-row.menu ul.ant-menu-horizontal > li::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.oi-page-list #app .ant-row.menu li.ant-menu-item a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 15px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--oi-text-2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease !important;
+}
+
+body.oi-page-list #app .ant-row.menu li.ant-menu-item a:hover {
+  background: rgba(129, 140, 248, 0.22) !important;
+  border-color: rgba(129, 140, 248, 0.5) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-list #app .ant-row.menu li.ant-menu-item .active a,
+body.oi-page-list #app .ant-row.menu li.ant-menu-item-selected a {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.85) !important;
+}
+
+body.oi-page-list #app .ant-row.menu li.ant-menu-item > div.active,
+body.oi-page-list #app .ant-row.menu li.ant-menu-item > div.active > div {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-list #app .ant-row.menu .superset-button-link,
+body.oi-page-list #app .ant-row.menu .superset-button-link span {
+  color: #a5b4fc !important;
+  font-weight: 600 !important;
+}
+
+body.oi-page-list #app .ant-row.menu .superset-button-link:hover span {
+  color: #ffffff !important;
 }
 
 /* Focus ring chuẩn khả năng truy cập trên nền tối (tránh viền vuông lồng bên trong pill/input) */
@@ -671,23 +740,51 @@ body.oi-page-list table.table > tbody > tr {
 }
 
 body.oi-page-list table.table {
+  table-layout: auto !important;
   width: 100% !important;
+  max-width: 100%;
   margin-bottom: 0 !important;
   border-collapse: separate;
   border-spacing: 0;
   color: var(--oi-text) !important;
 }
 
+/* Gỡ min-width cứng 150-320px của Superset để mọi cột (kể cả Thao tác) vừa khít ở 1280px & 1440px */
+body.oi-page-list table.table th,
+body.oi-page-list table.table td,
+body.oi-page-list table.table th.xs,
+body.oi-page-list table.table th.sm,
+body.oi-page-list table.table th.md,
+body.oi-page-list table.table th.lg,
+body.oi-page-list table.table th.xl,
+body.oi-page-list table.table th.xxl,
+body.oi-page-list table.table td.xs,
+body.oi-page-list table.table td.sm,
+body.oi-page-list table.table td.md,
+body.oi-page-list table.table td.lg,
+body.oi-page-list table.table td.xl,
+body.oi-page-list table.table td.xxl {
+  min-width: 0 !important;
+  width: auto !important;
+  white-space: normal !important;
+  word-break: break-word;
+}
+
+body.oi-page-list table.table th:last-child,
+body.oi-page-list table.table td:last-child {
+  white-space: nowrap !important;
+}
+
 body.oi-page-list table.table thead th {
   background: rgba(255, 255, 255, 0.05) !important;
   color: var(--oi-text-2) !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border-top: 0 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-  padding: 13px 10px !important;
+  padding: 12px 8px !important;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
@@ -716,10 +813,10 @@ body.oi-page-list table.table tbody tr.table-row:nth-child(even) {
 }
 
 body.oi-page-list table.table tbody tr.table-row td {
-  padding: 12px 10px !important;
+  padding: 11px 8px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
   vertical-align: middle !important;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #e2e8f0 !important;
   background: transparent !important;
 }
@@ -757,18 +854,78 @@ body.oi-page-list table.table .fave-unfave-icon [aria-label="favorite-selected"]
 }
 
 body.oi-page-list table.table .ant-tag,
+body.oi-page-list .ant-card .ant-tag,
 body.oi-page-list [data-test="status-badge"] {
   border-radius: 999px !important;
   font-weight: 700 !important;
   font-size: 11.5px !important;
   padding: 2px 10px !important;
-  background: rgba(52, 211, 153, 0.15) !important;
-  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+  background: rgba(52, 211, 153, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.42) !important;
   color: #a7f3d0 !important;
 }
 
-body.oi-page-list table.table tbody tr.table-row .actions {
-  opacity: 0.72;
+/* Duration tag trên /sqllab/history/: giữ phân biệt xanh (thành công) vs đỏ (lỗi) đạt >= 4.5:1 */
+body.oi-page-query-history table.table tbody tr .ant-tag {
+  background: #047857 !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-query-history table.table tbody tr:has([aria-label*="close"], [aria-label*="error"], [aria-label*="x"]) .ant-tag {
+  background: #b91c1c !important;
+  border-color: rgba(248, 113, 113, 0.55) !important;
+  color: #ffffff !important;
+}
+
+/* Ô xem trước SQL & RangePicker trong Danh sách SQL / Lịch sử truy vấn */
+body.oi-page-list table.table pre {
+  background: rgba(7, 11, 26, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  color: #e2e8f0 !important;
+  max-width: 220px !important;
+  max-height: 78px !important;
+  overflow: auto !important;
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  font-size: 11.5px !important;
+}
+
+body.oi-page-list table.table pre code {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #e2e8f0 !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-picker {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-picker input,
+body.oi-page-list .superset-list-view > .header .ant-picker-separator,
+body.oi-page-list .superset-list-view > .header .ant-picker-suffix {
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-list .superset-list-view > .header .ant-picker input::placeholder {
+  color: var(--oi-muted) !important;
+  opacity: 1 !important;
+}
+
+body.oi-page-list table.table tbody tr.table-row .actions,
+body.oi-page-list table.table .actions {
+  opacity: 0.92 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  visibility: visible !important;
   transition: opacity 0.16s ease;
 }
 
@@ -809,9 +966,30 @@ body.oi-page-list table.table .actions [role="button"]:hover svg {
   color: #ffffff !important;
 }
 
+/* Trạng thái rỗng 0 dòng của ListView: thay nền trắng bằng kính tối bo góc 20px */
+body.oi-page-list .superset-list-view > .body > .table,
+body.oi-page-list .superset-list-view > .body div.table {
+  background:
+    radial-gradient(480px 220px at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
+    radial-gradient(480px 220px at 0% 100%, rgba(99, 102, 241, 0.10), transparent 70%),
+    rgba(15, 23, 42, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: var(--oi-radius) !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: var(--oi-text) !important;
+}
+
 body.oi-page-list .superset-list-view .empty-container,
+body.oi-page-list .superset-list-view .ant-empty,
+body.oi-page-list .superset-list-view .ant-empty p,
 body.oi-page-list .superset-list-view .ant-empty-description {
-  color: var(--oi-muted) !important;
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-list .superset-list-view .ant-empty-image svg {
+  opacity: 0.55;
 }
 
 body.oi-page-list table.table .ant-checkbox-inner {
@@ -951,12 +1129,899 @@ body.oi-page-list .pagination-container .row-count-container {
   font-variant-numeric: tabular-nums;
 }
 
-/* Cô lập dropdown / modal / popover của Ant Design luôn nền sáng chữ đậm */
+/* ---- 7. SQL Lab (/sqllab/): Kính tối toàn bộ + Ace Editor tối tương phản cao ---- */
+body.oi-page-sqllab .App.SqlLab,
+body.oi-page-sqllab .SqlLab,
+body.oi-page-sqllab .SqlLab .ant-tabs-content-holder,
+body.oi-page-sqllab .SqlLab .ant-tabs-content,
+body.oi-page-sqllab .SqlLab .ant-tabs-tabpane,
+body.oi-page-sqllab .SqlLab .SouthPane {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-sqllab #a11y-query-editor-tabs > .ant-tabs-nav {
+  background: rgba(7, 11, 26, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--oi-line) !important;
+  padding: 6px 14px 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body.oi-page-sqllab #a11y-query-editor-tabs > .ant-tabs-nav .ant-tabs-tab {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 0 !important;
+  border-radius: 12px 12px 0 0 !important;
+  margin-right: 6px !important;
+  color: var(--oi-text-2) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+body.oi-page-sqllab #a11y-query-editor-tabs > .ant-tabs-nav .ant-tabs-tab * {
+  color: inherit !important;
+}
+
+body.oi-page-sqllab #a11y-query-editor-tabs > .ant-tabs-nav .ant-tabs-tab-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(99, 102, 241, 0.40)) !important;
+  border-color: rgba(129, 140, 248, 0.65) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-sqllab #a11y-query-editor-tabs > .ant-tabs-nav .ant-tabs-nav-add {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 10px 10px 0 0 !important;
+  color: var(--oi-text) !important;
+}
+
+/* Thanh trái chọn DB/Schema/Table trong SQL Lab */
+body.oi-page-sqllab .schemaPane,
+body.oi-page-sqllab .SqlEditorLeftBar {
+  background: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-right: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-sqllab .SqlLab label {
+  color: var(--oi-text-2) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+}
+
+body.oi-page-sqllab .SqlLab .ant-select:not(.ant-select-borderless) > .ant-select-selector,
+body.oi-page-sqllab .SqlLab .ant-input-affix-wrapper {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  color: var(--oi-text) !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-sqllab .SqlLab .ant-select-selection-item,
+body.oi-page-sqllab .SqlLab .ant-select-selection-search-input,
+body.oi-page-sqllab .SqlLab .ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-sqllab .SqlLab .ant-select-selection-placeholder,
+body.oi-page-sqllab .SqlLab input.ant-input::placeholder,
+body.oi-page-sqllab .SqlLab .ant-select-arrow {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-sqllab .SqlLab .ant-tag {
+  background: rgba(99, 102, 241, 0.24) !important;
+  border: 1px solid rgba(129, 140, 248, 0.45) !important;
+  color: #e0e7ff !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Trình soạn thảo Ace Editor nền tối + syntax dễ đọc >= 4.5:1 */
+body.oi-page-sqllab .ace_editor {
+  background: #090f20 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(129, 140, 248, 0.30) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.oi-page-sqllab .ace_gutter {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: #94a3b8 !important;
+}
+
+body.oi-page-sqllab .ace_gutter-active-line {
+  background: rgba(52, 211, 153, 0.16) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-sqllab .ace_scroller {
+  background: #090f20 !important;
+}
+
+body.oi-page-sqllab .ace_marker-layer .ace_active-line {
+  background: rgba(99, 102, 241, 0.16) !important;
+}
+
+body.oi-page-sqllab .ace_marker-layer .ace_selection {
+  background: rgba(99, 102, 241, 0.38) !important;
+}
+
+body.oi-page-sqllab .ace_cursor {
+  color: #34d399 !important;
+}
+
+body.oi-page-sqllab .ace_print-margin {
+  display: none !important;
+}
+
+body.oi-page-sqllab .ace_keyword { color: #6ee7b7 !important; font-weight: 600; }
+body.oi-page-sqllab .ace_string { color: #fde68a !important; }
+body.oi-page-sqllab .ace_constant.ace_numeric { color: #c4b5fd !important; }
+body.oi-page-sqllab .ace_support.ace_function { color: #7dd3fc !important; }
+body.oi-page-sqllab .ace_comment { color: #94a3b8 !important; font-style: italic; }
+
+/* Thanh công cụ SQL Lab (#js-sql-toolbar) */
+body.oi-page-sqllab #js-sql-toolbar,
+body.oi-page-sqllab .sql-toolbar {
+  background: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 14px !important;
+  margin-top: 8px !important;
+  padding: 8px 12px !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-sqllab #js-sql-toolbar .superset-button-primary {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-sqllab #js-sql-toolbar .ant-btn-default,
+body.oi-page-sqllab #js-sql-toolbar .superset-button:not(.superset-button-primary) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: var(--oi-text) !important;
+  border-radius: 999px !important;
+}
+
+body.oi-page-sqllab #js-sql-toolbar button[disabled] {
+  opacity: 0.65 !important;
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-sqllab #js-sql-toolbar span,
+body.oi-page-sqllab #js-sql-toolbar .limitDropdown {
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-sqllab #js-sql-toolbar .ant-tag {
+  background: #047857 !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #ffffff !important;
+}
+
+/* Khung Kết quả & Lịch sử truy vấn (SouthPane) */
+body.oi-page-sqllab .SouthPane .ant-tabs-nav {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-bottom: 1px solid var(--oi-line) !important;
+  padding: 0 12px !important;
+}
+
+body.oi-page-sqllab .SouthPane .ant-tabs-tab {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-sqllab .SouthPane .ant-tabs-tab-active .ant-tabs-tab-btn,
+body.oi-page-sqllab .SouthPane .ant-tabs-tab-active span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-sqllab .SouthPane .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--oi-green), var(--oi-indigo)) !important;
+  height: 3px !important;
+}
+
+body.oi-page-sqllab .SouthPane .ant-empty,
+body.oi-page-sqllab .SouthPane p,
+body.oi-page-sqllab .SouthPane table,
+body.oi-page-sqllab .SouthPane th,
+body.oi-page-sqllab .SouthPane td,
+body.oi-page-sqllab .SouthPane .ReactVirtualized__Table,
+body.oi-page-sqllab .SouthPane .ReactVirtualized__Table__headerRow {
+  background: rgba(15, 23, 42, 0.58) !important;
+  color: var(--oi-text) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.oi-page-sqllab .SouthPane p {
+  background: transparent !important;
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-admin-page .ant-empty-image img,
+body.oi-page-sqllab .SouthPane img {
+  opacity: 0.28 !important;
+  filter: brightness(0.95) contrast(0.9);
+}
+
+/* ---- 8. Chart Explore (/explore/): Chrome Kính tối + Giữ khung Canvas ECharts nền sáng sắc nét ---- */
+body.oi-page-explore .header-with-actions {
+  background: rgba(7, 11, 26, 0.80) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .header-with-actions .dynamic-title-input,
+body.oi-page-explore .header-with-actions .editable-title input,
+body.oi-page-explore .header-with-actions .title-panel {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+body.oi-page-explore .header-with-actions .fave-unfave-icon svg {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-explore .header-with-actions .title-panel > div > div:last-child,
+body.oi-page-explore .header-with-actions div:has(> span.metadata-text),
+body.oi-page-explore .header-with-actions div:has(> div > span.metadata-text),
+body.oi-page-explore .header-with-actions [data-test="metadata-bar"],
+body.oi-page-explore .header-with-actions .ant-tag {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: var(--oi-text-2) !important;
+  border-radius: 999px !important;
+}
+
+body.oi-page-explore .header-with-actions .metadata-text {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-explore #explore-container {
+  background: transparent !important;
+  border-color: var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .explore-column.data-source-selection {
+  background: rgba(15, 23, 42, 0.68) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-right: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .explore-column.data-source-selection > div,
+body.oi-page-explore .explore-column.data-source-selection .title-container {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.oi-page-explore .DatasourceControl .title-select,
+body.oi-page-explore .data-source-selection .field-selections [draggable="true"],
+body.oi-page-explore .data-source-selection .column {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .data-source-selection .column > div {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .data-source-selection .column * {
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .data-source-selection .field-length,
+body.oi-page-explore .controls-column label,
+body.oi-page-explore .controls-column .ControlHeader {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-explore .controls-column {
+  background: rgba(15, 23, 42, 0.56) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-right: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore #controlSections .ant-tabs-nav {
+  border-bottom: 1px solid var(--oi-line) !important;
+}
+
+body.oi-page-explore #controlSections .ant-tabs-tab {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-explore #controlSections .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-explore #controlSections .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--oi-green), var(--oi-indigo)) !important;
+}
+
+body.oi-page-explore #controlSections .ant-collapse-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+body.oi-page-explore #controlSections .ant-collapse-header,
+body.oi-page-explore #controlSections .ant-collapse-header span,
+body.oi-page-explore #controlSections .ant-collapse-arrow {
+  color: #ffffff !important;
+}
+
+body.oi-page-explore #explore-container .ant-input-affix-wrapper,
+body.oi-page-explore #explore-container .ant-select:not(.ant-select-borderless) > .ant-select-selector {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  color: var(--oi-text) !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-explore #explore-container .ant-input-affix-wrapper > input.ant-input,
+body.oi-page-explore #explore-container .ant-select-selection-item,
+body.oi-page-explore #explore-container .ant-select-selection-search-input {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore #explore-container .ant-input-affix-wrapper input::placeholder,
+body.oi-page-explore #explore-container .ant-select-selection-placeholder,
+body.oi-page-explore #explore-container .ant-select-arrow {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-explore .controls-column .Control [role="button"],
+body.oi-page-explore .controls-column .Control [draggable="true"],
+body.oi-page-explore .controls-column .Control [draggable="true"] > div,
+body.oi-page-explore .controls-column .Control div:has(> [role="button"] > [aria-label="x-small"]),
+body.oi-page-explore .controls-column div:has(> [aria-label="check-square"]),
+body.oi-page-explore .controls-column .Control [data-test="dnd-labels-container"] > div > div,
+body.oi-page-explore .controls-column .Control div:has(> [aria-label="close"]),
+body.oi-page-explore .controls-column .Control div:has(> [aria-label="x-small"]),
+body.oi-page-explore .controls-column .Control div:has(> span > [aria-label="close"]),
+body.oi-page-explore .controls-column .Control div:has(> span > [aria-label="x-small"]),
+body.oi-page-explore .controls-column [data-test="fast-viz-switcher"] > div:first-child,
+body.oi-page-explore .controls-column [data-test="viz-type-control"] div:has(> span.anticon) {
+  background: rgba(99, 102, 241, 0.22) !important;
+  border: 1px solid rgba(129, 140, 248, 0.45) !important;
+  border-radius: 8px !important;
+  color: #f8fafc !important;
+}
+
+body.oi-page-explore .controls-column .Control [draggable="true"] > div {
+  border: 0 !important;
+}
+
+body.oi-page-explore .controls-column .Control [draggable="true"] *,
+body.oi-page-explore .controls-column div:has(> [aria-label="check-square"]) *,
+body.oi-page-explore .controls-column .Control div:has(> [aria-label="close"]) *,
+body.oi-page-explore .controls-column .Control div:has(> [aria-label="x-small"]) *,
+body.oi-page-explore .controls-column .Control [data-test="dnd-labels-container"] > div > div *,
+body.oi-page-explore .controls-column [data-test="fast-viz-switcher"] * {
+  color: #f8fafc !important;
+}
+
+body.oi-admin-page .ant-select-clear {
+  background: transparent !important;
+  color: var(--oi-muted) !important;
+}
+
+/* Thay gradient trắng dính dưới nút CẬP NHẬT BIỂU ĐỒ bằng gradient tối */
+body.oi-page-explore .controls-column > div > div:has(button.superset-button) {
+  background: linear-gradient(180deg, rgba(11, 16, 36, 0) 0%, rgba(11, 16, 36, 0.94) 36%) !important;
+}
+
+body.oi-page-explore .controls-column .superset-button-secondary,
+body.oi-page-explore .controls-column button.superset-button-primary {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.85) !important;
+}
+
+body.oi-page-explore .controls-column .superset-button-warning {
+  background: #b45309 !important;
+  border: 1px solid #fbbf24 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+/* Khung Explore phải: Vỏ kính tối + Riêng vùng chart (.panel-body .chart-container) nền sáng sắc nét cho ECharts */
+body.oi-page-explore .main-explore-content {
+  background: transparent !important;
+  padding: 14px 18px !important;
+}
+
+body.oi-page-explore .main-explore-content > .panel.panel-default.chart-container {
+  background: rgba(15, 23, 42, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--oi-shadow) !important;
+  color: var(--oi-text) !important;
+  overflow: hidden;
+}
+
+body.oi-page-explore .main-explore-content .panel-body {
+  background: transparent !important;
+  padding: 14px 18px !important;
+}
+
+body.oi-page-explore .main-explore-content .panel-body .ant-tag {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+  border-radius: 999px !important;
+}
+
+body.oi-page-explore .main-explore-content .panel-body .chart-container {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  color: #0b1024 !important;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Ngăn kéo Kết quả / Mẫu dữ liệu dưới Explore */
+body.oi-page-explore .main-explore-content div:has(> .ant-tabs),
+body.oi-page-explore .main-explore-content .ant-tabs {
+  background: rgba(7, 11, 26, 0.90) !important;
+  border-top: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-explore .main-explore-content .ant-tabs-tab,
+body.oi-page-explore .main-explore-content .ant-tabs-tab-btn,
+body.oi-page-explore .main-explore-content .ant-tabs-extra-content * {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-explore .main-explore-content .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-explore .main-explore-content .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--oi-green), var(--oi-indigo)) !important;
+}
+
+body.oi-page-explore .main-explore-content .ant-tabs-content-holder,
+body.oi-page-explore .main-explore-content .ant-tabs table,
+body.oi-page-explore .main-explore-content .ant-tabs th,
+body.oi-page-explore .main-explore-content .ant-tabs td {
+  background: rgba(15, 23, 42, 0.65) !important;
+  color: var(--oi-text) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---- 9. Wizard Tạo biểu đồ (/chart/add) & Tạo tập dữ liệu (/dataset/add/) ---- */
+body.oi-page-chart-add #app > div:not(#main-menu),
+body.oi-page-chart-add #app > div:has(.viz-gallery) {
+  background:
+    radial-gradient(480px 240px at 100% 0%, rgba(16, 185, 129, 0.10), transparent 70%),
+    rgba(15, 23, 42, 0.66) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--oi-shadow) !important;
+  color: var(--oi-text) !important;
+  margin-top: 18px !important;
+  margin-bottom: 28px !important;
+}
+
+body.oi-page-chart-add h3,
+body.oi-page-chart-add .ant-steps-item-title,
+body.oi-page-chart-add .ant-collapse-header,
+body.oi-page-chart-add .ant-collapse-header span {
+  color: #ffffff !important;
+}
+
+body.oi-page-chart-add .ant-steps-item-icon {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  border-color: transparent !important;
+}
+
+body.oi-page-chart-add .ant-steps-item-icon .ant-steps-icon {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-chart-add .dataset span,
+body.oi-page-chart-add .footer span {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-chart-add .dataset a,
+body.oi-page-dataset-add a {
+  color: #6ee7b7 !important;
+}
+
+body.oi-page-chart-add .ant-select-selector,
+body.oi-page-chart-add .ant-input-affix-wrapper,
+body.oi-page-dataset-add .ant-select-selector,
+body.oi-page-dataset-add .ant-input-affix-wrapper {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  color: var(--oi-text) !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-chart-add .ant-input-affix-wrapper > input.ant-input,
+body.oi-page-dataset-add .ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-chart-add .ant-select-selection-placeholder,
+body.oi-page-chart-add input.ant-input::placeholder,
+body.oi-page-dataset-add .ant-select-selection-placeholder,
+body.oi-page-dataset-add .ant-select-arrow {
+  color: var(--oi-muted) !important;
+}
+
+body.oi-page-chart-add .viz-gallery {
+  background: rgba(7, 11, 26, 0.42) !important;
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 18px !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-chart-add .viz-gallery button {
+  color: var(--oi-text-2) !important;
+  border-radius: 10px !important;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+
+body.oi-page-chart-add .viz-gallery button:hover:not(.selected) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-chart-add .viz-gallery button.selected {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.85) !important;
+}
+
+body.oi-page-chart-add .viz-gallery [role="button"],
+body.oi-page-chart-add .viz-gallery div:has(> img) {
+  border-radius: 14px !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.oi-page-chart-add .viz-gallery img {
+  background: rgba(248, 250, 252, 0.96) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  border: 2px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+body.oi-page-chart-add .viz-gallery div:has(> img):hover img {
+  border-color: var(--oi-indigo) !important;
+  box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.7) !important;
+}
+
+/* Tạo tập dữ liệu (/dataset/add/) */
+body.oi-page-dataset-add #app > div:not(#main-menu) {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-dataset-add #app > div:not(#main-menu) > div:first-child {
+  background: rgba(7, 11, 26, 0.76) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--oi-line) !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-dataset-add #app > div:not(#main-menu) > div:first-child * {
+  color: #ffffff !important;
+}
+
+body.oi-page-dataset-add div:has(> .sidebar-resizer) > div:first-child,
+body.oi-page-dataset-add div:has(> .sidebar-resizer) > div:first-child div:has(.section),
+body.oi-page-dataset-add div:has(> div > .section) {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: var(--oi-line) !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-dataset-add div:has(> .section) {
+  background: transparent !important;
+}
+
+body.oi-page-dataset-add label {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-dataset-add .ant-empty,
+body.oi-page-dataset-add .ant-empty p,
+body.oi-page-dataset-add p {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-dataset-add div:has(> button.superset-button),
+body.oi-page-dataset-add div:has(> span > button.superset-button-primary) {
+  background: rgba(7, 11, 26, 0.88) !important;
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--oi-line) !important;
+}
+
+body.oi-page-dataset-add button.superset-button:not(.superset-button-primary) {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid var(--oi-line) !important;
+  color: var(--oi-text) !important;
+  border-radius: 999px !important;
+}
+
+body.oi-page-chart-add button.superset-button-primary[disabled],
+body.oi-page-dataset-add button.superset-button-primary[disabled] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--oi-text-2) !important;
+}
+
+/* ---- 10. Trang Flask-AppBuilder (/users/*, /roles/*, /logmodelview/*, /resetmypassword/form) ---- */
+body.oi-page-fab {
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-fab .panel,
+body.oi-page-fab .panel-primary,
+body.oi-page-fab .panel-default {
+  background:
+    radial-gradient(420px 200px at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
+    rgba(15, 23, 42, 0.68) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--oi-line) !important;
+  border-radius: var(--oi-radius) !important;
+  box-shadow: var(--oi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: var(--oi-text) !important;
+  overflow: hidden;
+  margin-top: 18px !important;
+}
+
+body.oi-page-fab .panel-heading {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid var(--oi-line) !important;
+  padding: 16px 22px !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-fab .panel-title {
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+
+body.oi-page-fab .panel-body,
+body.oi-page-fab .list-container {
+  background: transparent !important;
+  color: var(--oi-text) !important;
+}
+
+body.oi-page-fab .well,
+body.oi-page-fab .well-sm {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--oi-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: var(--oi-text) !important;
+}
+
+/* Khôi phục font Font Awesome Solid cho các icon .caret & .fa-save bị render thành ô vuông □ */
+body.oi-page-fab .caret::before {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+}
+
+body.oi-page-fab .fa-save::before {
+  font-weight: 900 !important;
+}
+
+body.oi-page-fab table.table,
+body.oi-page-fab table.table-bordered,
+body.oi-page-fab table.table > thead > tr > th,
+body.oi-page-fab table.table > tbody > tr > td,
+body.oi-page-fab table.table > tbody > tr > th {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #e2e8f0 !important;
+}
+
+body.oi-page-fab table.table > thead > tr > th,
+body.oi-page-fab table.table > thead > tr > th a {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #a5b4fc !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-fab table.table.table-hover > tbody > tr:hover,
+body.oi-page-fab table.table.table-hover > tbody > tr:hover > td,
+body.oi-page-fab table.table.table-hover > tbody > tr:hover > th,
+body.oi-page-fab table.table > tbody > tr:hover,
+body.oi-page-fab table.table > tbody > tr:hover > td {
+  background-color: rgba(129, 140, 248, 0.16) !important;
+  background: rgba(129, 140, 248, 0.16) !important;
+  color: #ffffff !important;
+}
+
+/* Thay nút teal #20A7C9 mặc định bằng gradient Ngọc -> Chàm tương phản đạt WCAG AA */
+body.oi-page-fab .btn-primary,
+body.oi-page-fab button.btn-primary,
+body.oi-page-fab a.btn-primary {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 22px -8px rgba(99, 102, 241, 0.85) !important;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.oi-page-fab .btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+body.oi-page-fab .btn-default,
+body.oi-page-fab a.btn-default,
+body.oi-page-fab button.btn-default {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  color: #f8fafc !important;
+}
+
+body.oi-page-fab .btn-default:hover {
+  background: rgba(129, 140, 248, 0.24) !important;
+  border-color: rgba(129, 140, 248, 0.55) !important;
+}
+
+body.oi-page-fab .form-control,
+body.oi-page-fab .select2-container--bootstrap .select2-selection,
+body.oi-page-fab .select2-container--bootstrap .select2-selection--multiple,
+body.oi-page-fab .select2-container--bootstrap .select2-selection--single,
+body.oi-page-fab .select2-container--default .select2-selection--multiple,
+body.oi-page-fab .select2-container--default .select2-selection--single {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+body.oi-page-fab .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice,
+body.oi-page-fab .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: rgba(99, 102, 241, 0.32) !important;
+  border: 1px solid rgba(129, 140, 248, 0.55) !important;
+  color: #e0e7ff !important;
+  border-radius: 999px !important;
+}
+
+body.oi-page-fab .select2-container--bootstrap .select2-selection__choice__remove,
+body.oi-page-fab .select2-container--bootstrap .select2-selection__clear,
+body.oi-page-fab .select2-container--bootstrap .select2-search__field,
+body.oi-page-fab .select2-container--default .select2-selection__choice__remove,
+body.oi-page-fab .select2-container--default .select2-selection__clear {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.oi-page-fab .nav-tabs {
+  border-bottom: 1px solid var(--oi-line) !important;
+  margin-bottom: 14px !important;
+}
+
+body.oi-page-fab .nav-tabs > li > a {
+  border-radius: 10px 10px 0 0 !important;
+  color: var(--oi-text-2) !important;
+  border-color: transparent !important;
+}
+
+body.oi-page-fab .nav-tabs > li.active > a,
+body.oi-page-fab .nav-tabs > li.active > a:hover,
+body.oi-page-fab .nav-tabs > li.active > a:focus {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-fab .pagination > li > a,
+body.oi-page-fab .pagination > li > span {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-fab .pagination > .active > a,
+body.oi-page-fab .pagination > .active > span {
+  background: linear-gradient(135deg, #059669, #4f46e5) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.oi-page-fab label,
+body.oi-page-fab .control-label,
+body.oi-page-fab .help-block,
+body.oi-page-fab .text-muted {
+  color: var(--oi-text-2) !important;
+}
+
+body.oi-page-fab label strong,
+body.oi-page-fab .control-label strong {
+  color: #fb7185 !important;
+}
+
+body.oi-page-fab .text-primary {
+  color: var(--oi-green) !important;
+}
+
+body.oi-page-fab footer {
+  display: none !important;
+}
+
+/* Cô lập dropdown / modal / popover / Select2 luôn nền sáng chữ đậm dễ đọc */
 body.oi-admin-page .ant-select-dropdown,
 body.oi-admin-page .ant-dropdown-menu,
 body.oi-admin-page .ant-modal-content,
-body.oi-admin-page .ant-popover-inner {
+body.oi-admin-page .ant-popover-inner,
+body.oi-admin-page .ant-picker-dropdown,
+body.oi-admin-page .ant-picker-panel-container,
+body.oi-page-fab .select2-dropdown,
+body.oi-page-fab .modal-content {
   background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.oi-page-fab .modal-content .btn-default,
+body.oi-admin-page .ant-modal-content .ant-btn-default {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.oi-admin-page .ant-modal-content label,
+body.oi-admin-page .ant-modal-content .ant-input,
+body.oi-admin-page .ant-modal-content .ant-select-selector {
   color: #0f172a !important;
 }
 

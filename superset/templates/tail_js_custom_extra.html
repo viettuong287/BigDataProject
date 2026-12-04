@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/static/assets/images/olist/olist-admin.css?v=8">
+<link rel="stylesheet" href="/static/assets/images/olist/olist-admin.css?v=11">
 <style id="olist-insight-global">
   :root {
     --oi-bg: #070b1a;
@@ -74,20 +74,31 @@
   #main-menu .navbar-brand-text span { color: var(--oi-muted) !important; }
   /* Màn hình hẹp: bỏ dòng mô tả cạnh logo để thanh menu không xuống 2 hàng */
   @media (max-width: 1499px) { #main-menu .navbar-brand-text { display: none !important; } }
-  /* DOCUMENTATION_URL = landing page: Superset chỉ vẽ icon, thêm nhãn chữ như nút .btn-ghost của landing */
-  #main-menu a[title="Trang giới thiệu"] {
+  /* Nền tối dự phòng khi trang dài hơn 100vh để không lộ khoảng trắng khi cuộn */
+  html:has(body.oi-admin-page),
+  html:has(.dashboard),
+  html:has(#loginbox),
+  body:has(.dashboard),
+  body:has(#loginbox) {
+    background-color: #070b1a !important;
+  }
+
+  /* DOCUMENTATION_URL = landing page: Superset chỉ vẽ icon, giữ nhãn chữ kể cả khi Tooltip xoá attribute title */
+  #main-menu a[title="Trang giới thiệu"],
+  #main-menu a:has(i.fa-home) {
     display: inline-flex !important; align-items: center; gap: 6px; height: 32px; margin: 0 6px;
     padding: 0 14px !important; border-radius: 999px; border: 1px solid var(--oi-line);
     background: rgba(255, 255, 255, 0.08); font-size: 13px; font-weight: 600; text-decoration: none;
+    white-space: nowrap;
   }
-  #main-menu a[title="Trang giới thiệu"]::after { content: "Trang giới thiệu"; }
-  #main-menu a[title="Trang giới thiệu"]:hover { background: rgba(255, 255, 255, 0.16); }
+  #main-menu a[title="Trang giới thiệu"]::after,
+  #main-menu a:has(i.fa-home)::after { content: "Trang giới thiệu"; }
+  #main-menu a[title="Trang giới thiệu"]:hover,
+  #main-menu a:has(i.fa-home):hover { background: rgba(255, 255, 255, 0.16); }
 
-  /* Ô tìm kiếm & thanh lọc ở các trang không phải admin kính tối (/databaseview/list/, /savedqueryview/list/, /sqllab/) */
+  /* Ô tìm kiếm & thanh lọc dự phòng ở các trang chưa bật oi-admin-page */
   body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper,
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:not(.ant-input-affix-wrapper > input),
-  .SqlLab .ant-input-affix-wrapper,
-  .SqlLab input.ant-input:not(.ant-input-affix-wrapper > input) {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:not(.ant-input-affix-wrapper > input) {
     background: #f8fafc !important;
     border: 1.5px solid #cbd5e1 !important;
     border-radius: 8px !important;
@@ -95,44 +106,36 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper > input.ant-input,
-  .SqlLab .ant-input-affix-wrapper > input.ant-input {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper > input.ant-input {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     color: #0f172a !important;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input::placeholder,
-  .SqlLab input.ant-input::placeholder {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input::placeholder {
     color: #64748b !important;
     opacity: 1 !important;
   }
   body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-input-affix-wrapper:focus-within,
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:focus,
-  .SqlLab .ant-input-affix-wrapper:focus-within,
-  .SqlLab input.ant-input:focus {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app input.ant-input:focus {
     background: #ffffff !important;
     border-color: #6366f1 !important;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select:not(.ant-select-borderless) > .ant-select-selector,
-  .SqlLab .ant-select:not(.ant-select-borderless) > .ant-select-selector {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select:not(.ant-select-borderless) > .ant-select-selector {
     background: #f8fafc !important;
     border: 1.5px solid #cbd5e1 !important;
     border-radius: 8px !important;
     color: #0f172a !important;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-search-input,
-  .SqlLab .ant-select-selection-search-input {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-search-input {
     color: #0f172a !important;
     caret-color: #6366f1 !important;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-placeholder,
-  .SqlLab .ant-select-selection-placeholder {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-selection-placeholder {
     color: #64748b !important;
   }
-  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector,
-  .SqlLab .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector {
+  body:not(.oi-admin-page):not(:has(.dashboard)):not(:has(#loginbox)) #app .ant-select-focused:not(.ant-select-borderless) > .ant-select-selector {
     background: #ffffff !important;
     border-color: #6366f1 !important;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
@@ -996,7 +999,7 @@
 })();
 </script>
 <script nonce="{% if csp_nonce is defined %}{{ csp_nonce() }}{% endif %}">
-/* Đồng bộ lớp CSS theo route SPA cho 4 trang admin & làm nổi bật mục đang chọn trên #main-menu. */
+/* Đồng bộ lớp CSS theo route SPA & FAB cho toàn bộ các trang admin/SQL/Explore/Cài đặt & tô sáng mục đang chọn trên #main-menu. */
 (function () {
   if (window.__olistAdminRouteSync) return;
   window.__olistAdminRouteSync = true;
@@ -1007,8 +1010,46 @@
     "oi-page-welcome",
     "oi-page-dashboards",
     "oi-page-charts",
-    "oi-page-datasets"
+    "oi-page-datasets",
+    "oi-page-saved-queries",
+    "oi-page-query-history",
+    "oi-page-sqllab",
+    "oi-page-explore",
+    "oi-page-chart-add",
+    "oi-page-dataset-add",
+    "oi-page-settings",
+    "oi-page-fab",
+    "oi-page-profile"
   ];
+
+  var SETTINGS_PREFIXES = [
+    "/databaseview/list",
+    "/rowlevelsecurity/list",
+    "/annotationlayer/list",
+    "/csstemplatemodelview/list",
+    "/csstemplateasyncmodelview/list",
+    "/alert/list",
+    "/report/list",
+    "/tagview/list"
+  ];
+
+  var FAB_PREFIXES = [
+    "/users/",
+    "/roles/",
+    "/logmodelview/",
+    "/permissions/",
+    "/viewmenus/",
+    "/permissionviews/",
+    "/userstatschartview/",
+    "/resetmypassword"
+  ];
+
+  function startsWithAny(p, list) {
+    for (var i = 0; i < list.length; i++) {
+      if (p.indexOf(list[i]) === 0) return true;
+    }
+    return false;
+  }
 
   function resolveRouteFlags(pathname) {
     var p = String(pathname || "/").toLowerCase();
@@ -1027,12 +1068,47 @@
     } else if (p.indexOf("/tablemodelview/list") === 0) {
       bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-datasets"];
       navPrefix = "/tablemodelview/list";
+    } else if (p.indexOf("/savedqueryview/list") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-saved-queries"];
+      navPrefix = "__SQL__";
+    } else if (p.indexOf("/sqllab/history") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-query-history"];
+      navPrefix = "__SQL__";
+    } else if (p.indexOf("/sqllab") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-sqllab"];
+      navPrefix = "__SQL__";
+    } else if (p.indexOf("/explore") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-explore"];
+      navPrefix = "/chart/list";
+    } else if (p.indexOf("/chart/add") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-chart-add"];
+      navPrefix = "/chart/list";
+    } else if (p.indexOf("/dataset/add") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-dataset-add"];
+      navPrefix = "/tablemodelview/list";
+    } else if (startsWithAny(p, SETTINGS_PREFIXES)) {
+      bodyClasses = ["oi-admin-page", "oi-page-list", "oi-page-settings"];
+      navPrefix = "__SETTINGS__";
+    } else if (p.indexOf("/superset/profile") === 0) {
+      bodyClasses = ["oi-admin-page", "oi-page-profile"];
+      navPrefix = "__SETTINGS__";
+    } else if (startsWithAny(p, FAB_PREFIXES)) {
+      bodyClasses = ["oi-admin-page", "oi-page-fab"];
+      navPrefix = "__SETTINGS__";
     } else if (p.indexOf("/superset/dashboard/") === 0 || p.indexOf("/dashboard/") === 0) {
       navPrefix = "/dashboard/list";
-    } else if (p.indexOf("/explore") === 0 || p.indexOf("/chart/") === 0) {
+    } else if (p.indexOf("/chart/") === 0) {
       navPrefix = "/chart/list";
-    } else if (p.indexOf("/sqllab") === 0 || p.indexOf("/savedqueryview") === 0) {
+    } else if (p.indexOf("/savedqueryview") === 0) {
       navPrefix = "__SQL__";
+    } else if (p.indexOf("/login") === 0) {
+      bodyClasses = [];
+    }
+
+    if (!bodyClasses.length && p.indexOf("/superset/dashboard/") !== 0 && p.indexOf("/login") !== 0) {
+      if (document.querySelector(".superset-list-view")) {
+        bodyClasses = ["oi-admin-page", "oi-page-list"];
+      }
     }
 
     return { bodyClasses: bodyClasses, navPrefix: navPrefix };
@@ -1043,9 +1119,12 @@
     for (var i = 0; i < items.length; i++) {
       var li = items[i];
       var match = false;
-      if (navPrefix === "__SQL__") {
+      if (navPrefix === "__SQL__" || navPrefix === "__SETTINGS__") {
         var titleEl = li.querySelector(".ant-menu-submenu-title");
-        if (titleEl && titleEl.textContent && titleEl.textContent.trim().indexOf("SQL") === 0) {
+        var txt = titleEl && titleEl.textContent ? titleEl.textContent.trim() : "";
+        if (navPrefix === "__SQL__" && txt.indexOf("SQL") === 0) {
+          match = true;
+        } else if (navPrefix === "__SETTINGS__" && (txt.indexOf("Cài đặt") === 0 || txt.indexOf("Settings") === 0)) {
           match = true;
         }
       } else if (navPrefix) {
