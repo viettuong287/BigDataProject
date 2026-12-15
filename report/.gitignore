@@ -1,3 +1,7 @@
 .venv/
 __pycache__/
 ~$*.docx
+HoiDap_VanDap_DoAn.docx
+HoiDap_VanDap_DoAn.pdf
+build_qa.py
+content/qa/
